@@ -14,199 +14,173 @@
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <header class="site-header">
-      <div class="site-header__inner">
-        <a class="brand" href="#" aria-label="AI Lab Watch home">
-          <span class="brand__mark" aria-hidden="true">
-            <span></span><span></span><span></span>
-          </span>
-          <span>AI Lab Watch</span>
-        </a>
-        <nav class="site-nav" aria-label="Primary navigation">
-          <a href="#companies">Companies</a>
-          <a class="is-active" href="#main" aria-current="page">Commitments</a>
-          <a href="#methodology">Methodology</a>
-          <a href="#about">About</a>
-        </nav>
-        <button class="menu-button" type="button" aria-label="Open navigation" aria-expanded="false">
-          <span></span><span></span>
-        </button>
-      </div>
-    </header>
-
-    <main id="main">
+    <main class="page-layout" id="main">
       <section class="hero" aria-labelledby="page-title">
-        <div class="hero__eyebrow">
-          <span class="live-dot" aria-hidden="true"></span>
-          Research resource
-        </div>
-        <h1 id="page-title">Company commitments</h1>
+        <h1 id="page-title">Commitments</h1>
         <p class="hero__lede">
-          What leading AI companies have promised about safety and extreme risks—and what
-          their public record shows.
+          This page collects AI companies' commitments relevant to AI safety and extreme risks.
         </p>
-        <div class="hero__meta">
-          <span>Current published analysis</span>
-          <span aria-hidden="true">·</span>
-          <span>Sources linked throughout</span>
-        </div>
       </section>
 
       <section class="directory" id="companies" aria-labelledby="directory-title">
         <div class="section-heading">
-          <div>
-            <p class="section-kicker">Browse the record</p>
-            <h2 id="directory-title">Select a company</h2>
-          </div>
-          <p>
-            Open a company to see its commitments, relevant policy changes, and our current
-            analysis.
-          </p>
+          <h2 id="directory-title">Select a company</h2>
         </div>
 
         <ul class="company-grid">
           <li>
-          <button
+          <a
             class="company-card company-card--anthropic"
-            type="button"
+            href="#anthropic"
             data-company="anthropic"
             aria-expanded="false"
             aria-controls="company-analysis"
           >
             <span class="company-card__topline">
-              <span class="company-monogram" aria-hidden="true">A</span>
-              <span class="company-card__count">4 areas reviewed</span>
+              <img class="company-logo" src="https://www.google.com/s2/favicons?domain=anthropic.com&amp;sz=128" width="48" height="48" alt="">
             </span>
             <span class="company-card__name">Anthropic</span>
-            <span class="company-card__summary">
-              Scaling policy, frontier releases, research publication, and the Long-Term
-              Benefit Trust.
-            </span>
-            <span class="company-card__action">Open analysis <span aria-hidden="true">→</span></span>
-          </button>
+            <ul class="company-card__summary">
+              <li>Responsible Scaling Policy v3.4</li>
+              <li>Model cards</li>
+              <li>Long-Term Benefit Trust</li>
+            </ul>
+          </a>
           </li>
 
           <li>
-          <button
+          <a
             class="company-card company-card--google"
-            type="button"
+            href="#google"
             data-company="google"
             aria-expanded="false"
             aria-controls="company-analysis"
           >
             <span class="company-card__topline">
-              <span class="company-monogram" aria-hidden="true">G</span>
-              <span class="company-card__count">2 areas reviewed</span>
+              <img class="company-logo" src="https://www.google.com/s2/favicons?domain=deepmind.google&amp;sz=128" width="48" height="48" alt="">
             </span>
             <span class="company-card__name">Google / GDM</span>
-            <span class="company-card__summary">
-              Frontier safety planning and changes to Google’s public AI principles.
-            </span>
-            <span class="company-card__action">Open analysis <span aria-hidden="true">→</span></span>
-          </button>
+            <ul class="company-card__summary">
+              <li>Frontier Safety Framework</li>
+              <li>Google AI Principles</li>
+              <li>Weapons commitments</li>
+            </ul>
+          </a>
           </li>
 
           <li>
-          <button
+          <a
             class="company-card company-card--openai"
-            type="button"
+            href="#openai"
             data-company="openai"
             aria-expanded="false"
             aria-controls="company-analysis"
           >
             <span class="company-card__topline">
-              <span class="company-monogram" aria-hidden="true">O</span>
-              <span class="company-card__count">6 areas reviewed</span>
+              <img class="company-logo" src="https://www.google.com/s2/favicons?domain=openai.com&amp;sz=128" width="48" height="48" alt="">
             </span>
             <span class="company-card__name">OpenAI</span>
-            <span class="company-card__summary">
-              Preparedness, auditing, governance, alignment compute, and mission commitments.
-            </span>
-            <span class="company-card__action">Open analysis <span aria-hidden="true">→</span></span>
-          </button>
+            <ul class="company-card__summary">
+              <li>Preparedness Framework</li>
+              <li>Charter and mission</li>
+              <li>Superalignment compute</li>
+              <li>Independent audits and governance</li>
+            </ul>
+          </a>
           </li>
 
           <li>
-          <button
+          <a
             class="company-card company-card--microsoft"
-            type="button"
+            href="#microsoft"
             data-company="microsoft"
             aria-expanded="false"
             aria-controls="company-analysis"
           >
             <span class="company-card__topline">
-              <span class="company-monogram" aria-hidden="true">M</span>
-              <span class="company-card__count">2 areas reviewed</span>
+              <img class="company-logo" src="https://www.google.com/s2/favicons?domain=microsoft.com&amp;sz=128" width="48" height="48" alt="">
             </span>
             <span class="company-card__name">Microsoft</span>
-            <span class="company-card__summary">
-              Voluntary commitments and limited disclosure around deployment safety reviews.
-            </span>
-            <span class="company-card__action">Open analysis <span aria-hidden="true">→</span></span>
-          </button>
+            <ul class="company-card__summary">
+              <li>White House commitments</li>
+              <li>Deployment Safety Board</li>
+              <li>Responsible AI reporting</li>
+            </ul>
+          </a>
           </li>
 
           <li>
-          <button
+          <a
             class="company-card company-card--meta"
-            type="button"
+            href="#meta"
             data-company="meta"
             aria-expanded="false"
             aria-controls="company-analysis"
           >
             <span class="company-card__topline">
-              <span class="company-monogram" aria-hidden="true">∞</span>
-              <span class="company-card__count">1 area reviewed</span>
+              <img class="company-logo" src="https://www.google.com/s2/favicons?domain=meta.com&amp;sz=128" width="48" height="48" alt="">
             </span>
             <span class="company-card__name">Meta</span>
-            <span class="company-card__summary">
-              Cross-company voluntary commitments, with no additional extreme-risk promises found.
-            </span>
-            <span class="company-card__action">Open analysis <span aria-hidden="true">→</span></span>
-          </button>
+            <ul class="company-card__summary">
+              <li>White House commitments</li>
+              <li>AI Safety Summit policies</li>
+              <li>Responsible AI practices</li>
+            </ul>
+          </a>
           </li>
 
           <li>
-          <button
+          <a
             class="company-card company-card--xai"
-            type="button"
+            href="#xai"
             data-company="xai"
             aria-expanded="false"
             aria-controls="company-analysis"
           >
             <span class="company-card__topline">
-              <span class="company-monogram" aria-hidden="true">x</span>
-              <span class="company-card__count">4 areas reviewed</span>
+              <img class="company-logo" src="https://www.google.com/s2/favicons?domain=x.ai&amp;sz=128" width="48" height="48" alt="">
             </span>
             <span class="company-card__name">xAI</span>
-            <span class="company-card__summary">
-              Risk framework quality, a documented violation, publication delays, and system prompts.
-            </span>
-            <span class="company-card__action">Open analysis <span aria-hidden="true">→</span></span>
-          </button>
+            <ul class="company-card__summary">
+              <li>Risk Management Framework</li>
+              <li>Framework compliance</li>
+              <li>Publication timeline</li>
+              <li>System prompt transparency</li>
+            </ul>
+          </a>
           </li>
 
           <li>
-          <button
+          <a
             class="company-card company-card--other"
-            type="button"
+            href="#other"
             data-company="other"
             aria-expanded="false"
             aria-controls="company-analysis"
           >
             <span class="company-card__topline">
-              <span class="company-monogram" aria-hidden="true">+</span>
-              <span class="company-card__count">Shared &amp; smaller</span>
+              <span class="collection-mark" aria-hidden="true">+</span>
             </span>
             <span class="company-card__name">Other</span>
-            <span class="company-card__summary">
-              Multi-company agreements, safety summits, smaller labs, and open letters.
-            </span>
-            <span class="company-card__action">Open collection <span aria-hidden="true">→</span></span>
-          </button>
+            <ul class="company-card__summary">
+              <li>White House commitments</li>
+              <li>Seoul and UK summits</li>
+              <li>Frontier Model Forum</li>
+              <li>Open letters and smaller companies</li>
+            </ul>
+          </a>
           </li>
         </ul>
       </section>
+
+      <aside class="timeline-panel" aria-labelledby="timeline-title" aria-live="polite">
+        <div class="timeline-panel__sticky">
+          <header class="timeline-panel__header">
+            <h2 id="timeline-title">Timeline</h2>
+          </header>
+          <ol class="timeline-list"></ol>
+        </div>
+      </aside>
 
       <section
         class="analysis-shell"
@@ -217,40 +191,18 @@
       >
         <div class="analysis-shell__accent" aria-hidden="true"></div>
         <div class="analysis-shell__toolbar">
-          <p>Selected company</p>
           <button class="analysis-close" type="button">
             Close <span aria-hidden="true">×</span>
           </button>
         </div>
         <div class="analysis-shell__content"></div>
       </section>
-
-      <section class="reading-note" id="methodology">
-        <div class="reading-note__label">How to read this page</div>
-        <div>
-          <h2>Claims first, sources close at hand.</h2>
-          <p>
-            Underlined text links to primary material or relevant reporting. A blue
-            <span class="sample-ref">[*]</span> opens brief context without interrupting the analysis.
-            Hover it with a mouse, or focus and press it with a keyboard or touchscreen.
-          </p>
-        </div>
-      </section>
     </main>
-
-    <footer class="site-footer" id="about">
-      <div>
-        <a class="brand brand--footer" href="#">AI Lab Watch</a>
-        <p>Independent scrutiny of frontier AI companies.</p>
-      </div>
-      <p>This is a design prototype using the information currently published on the site.</p>
-    </footer>
 
     <template id="template-anthropic">
       <article class="analysis" data-accent="anthropic">
         <header class="analysis__header">
           <div>
-            <p class="section-kicker">Company record</p>
             <h2 id="analysis-title">Anthropic</h2>
           </div>
           <p class="analysis__summary">
@@ -261,7 +213,6 @@
 
         <div class="commitment-list">
           <section class="commitment">
-            <div class="commitment__meta"><span>Policy</span><span>Current framework</span></div>
             <h3>Responsible Scaling Policy</h3>
             <p>
               Anthropic’s <a href="http://anthropic.com/rsp">Responsible Scaling Policy</a>
@@ -270,7 +221,6 @@
           </section>
 
           <section class="commitment">
-            <div class="commitment__meta"><span>Frontier releases</span><span>Unclear</span></div>
             <h3>A disputed commitment not to advance the public frontier</h3>
             <p>
               Anthropic once gave some people the impression that it planned not to release
@@ -286,7 +236,6 @@
           </section>
 
           <section class="commitment">
-            <div class="commitment__meta"><span>Research</span><span>Case-by-case</span></div>
             <h3>Limiting capabilities research publication</h3>
             <p>
               Anthropic <a href="https://www.anthropic.com/index/core-views-on-ai-safety#:~:text=Capabilities%3A%20AI,art%20is%20smaller.">says</a>
@@ -297,7 +246,6 @@
           </section>
 
           <section class="commitment">
-            <div class="commitment__meta"><span>Governance</span><span>Not strictly a commitment</span></div>
             <h3>Long-Term Benefit Trust</h3>
             <p>
               Anthropic’s <a href="https://www.anthropic.com/news/the-long-term-benefit-trust">Long-Term Benefit Trust</a>
@@ -337,7 +285,6 @@
       <article class="analysis" data-accent="google">
         <header class="analysis__header">
           <div>
-            <p class="section-kicker">Company record</p>
             <h2 id="analysis-title">Google / Google DeepMind</h2>
           </div>
           <p class="analysis__summary">
@@ -348,7 +295,6 @@
 
         <div class="commitment-list">
           <section class="commitment">
-            <div class="commitment__meta"><span>Policy</span><span>Current framework</span></div>
             <h3>Frontier Safety Framework</h3>
             <p>
               DeepMind’s <a href="https://storage.googleapis.com/deepmind-media/DeepMind.com/Blog/updating-the-frontier-safety-framework/Frontier%20Safety%20Framework%202.0.pdf">Frontier Safety Framework</a>
@@ -357,7 +303,6 @@
           </section>
 
           <section class="commitment">
-            <div class="commitment__meta"><span>AI principles</span><span>Changed</span></div>
             <h3>Earlier limits on harmful and weapons applications</h3>
             <p>
               Google’s <a href="https://ai.google/responsibility/principles/">AI Principles</a>
@@ -386,7 +331,6 @@
       <article class="analysis" data-accent="openai">
         <header class="analysis__header">
           <div>
-            <p class="section-kicker">Company record</p>
             <h2 id="analysis-title">OpenAI</h2>
           </div>
           <p class="analysis__summary">
@@ -397,7 +341,6 @@
 
         <div class="commitment-list">
           <section class="commitment">
-            <div class="commitment__meta"><span>Policy</span><span>Current framework</span></div>
             <h3>Preparedness Framework</h3>
             <p>
               OpenAI’s <a href="https://cdn.openai.com/pdf/18a02b5d-6b67-4cec-ab64-68cdfbddebcd/preparedness-framework-v2.pdf">Preparedness Framework</a>
@@ -406,7 +349,6 @@
           </section>
 
           <section class="commitment">
-            <div class="commitment__meta"><span>Charter</span><span>Standing commitment</span></div>
             <h3>Stop-and-assist clause</h3>
             <blockquote>
               <p>
@@ -418,7 +360,6 @@
           </section>
 
           <section class="commitment">
-            <div class="commitment__meta"><span>Alignment compute</span><span>Unfulfilled / disputed</span></div>
             <h3>Twenty percent of secured compute</h3>
             <p>
               In July 2023, OpenAI <a href="https://openai.com/index/introducing-superalignment/">committed</a>
@@ -431,7 +372,6 @@
           </section>
 
           <section class="commitment">
-            <div class="commitment__meta"><span>Governance</span><span>Not strictly a commitment</span></div>
             <h3>Nonprofit control</h3>
             <p>
               OpenAI <a href="https://openai.com/our-structure">described itself as fully controlled by a nonprofit board</a>
@@ -441,7 +381,6 @@
           </section>
 
           <section class="commitment">
-            <div class="commitment__meta"><span>Independent auditing</span><span>Removed</span></div>
             <h3>Pre-release audits did not materialize</h3>
             <p>
               In February 2023, OpenAI <a href="https://openai.com/index/planning-for-agi-and-beyond#:~:text=We%20think%20it%E2%80%99s%20important%20that%20efforts,training%20runs%20above%20a%20certain%C2%A0scale.">said</a>
@@ -454,7 +393,6 @@
           </section>
 
           <section class="commitment">
-            <div class="commitment__meta"><span>Research &amp; mission</span><span>Broad / hard to evaluate</span></div>
             <h3>Open alignment research and benefiting humanity</h3>
             <p>
               OpenAI <a href="https://openai.com/blog/our-approach-to-alignment-research">committed to openly sharing alignment research</a>
@@ -494,7 +432,6 @@
       <article class="analysis" data-accent="microsoft">
         <header class="analysis__header">
           <div>
-            <p class="section-kicker">Company record</p>
             <h2 id="analysis-title">Microsoft</h2>
           </div>
           <p class="analysis__summary">
@@ -505,7 +442,6 @@
 
         <div class="commitment-list">
           <section class="commitment">
-            <div class="commitment__meta"><span>Voluntary commitments</span><span>Shared</span></div>
             <h3>White House commitments and additional promises</h3>
             <p>
               Microsoft <a href="https://blogs.microsoft.com/on-the-issues/2023/07/21/commitment-safe-secure-ai/">joined the White House voluntary commitments</a>
@@ -515,7 +451,6 @@
           </section>
 
           <section class="commitment">
-            <div class="commitment__meta"><span>Deployment review</span><span>Insufficient disclosure</span></div>
             <h3>Microsoft–OpenAI Deployment Safety Board</h3>
             <p>
               Microsoft’s <a href="https://blogs.microsoft.com/on-the-issues/2023/10/26/microsofts-ai-safety-policies/">2023 AI Safety Policies</a>
@@ -542,7 +477,6 @@
       <article class="analysis" data-accent="meta">
         <header class="analysis__header">
           <div>
-            <p class="section-kicker">Company record</p>
             <h2 id="analysis-title">Meta</h2>
           </div>
           <p class="analysis__summary">
@@ -553,7 +487,6 @@
 
         <div class="commitment-list">
           <section class="commitment">
-            <div class="commitment__meta"><span>Voluntary commitments</span><span>Shared</span></div>
             <h3>White House voluntary commitments</h3>
             <p>
               Meta joined the <a href="https://bidenwhitehouse.archives.gov/wp-content/uploads/2023/09/Voluntary-AI-Commitments-September-2023.pdf">White House voluntary commitments</a>.
@@ -577,7 +510,6 @@
       <article class="analysis" data-accent="xai">
         <header class="analysis__header">
           <div>
-            <p class="section-kicker">Company record</p>
             <h2 id="analysis-title">xAI</h2>
           </div>
           <p class="analysis__summary">
@@ -588,7 +520,6 @@
 
         <div class="commitment-list">
           <section class="commitment">
-            <div class="commitment__meta"><span>Risk framework</span><span>Inadequate</span></div>
             <h3>Risk Management Framework</h3>
             <p>
               The current review judges xAI’s Risk Management Framework to be
@@ -599,7 +530,6 @@
           </section>
 
           <section class="commitment">
-            <div class="commitment__meta"><span>Compliance</span><span>Violated</span></div>
             <h3>A model deployment violated the new framework</h3>
             <p>
               xAI deployed a model <a href="https://www.lesswrong.com/posts/hQyrTDuTXpqkxrnoH/xai-s-new-safety-framework-is-dreadful?commentId=GBoZggRFbjXN98ugq">in violation of its RMF</a>
@@ -609,7 +539,6 @@
           </section>
 
           <section class="commitment">
-            <div class="commitment__meta"><span>Publication</span><span>Late</span></div>
             <h3>Risk framework update missed its deadline</h3>
             <p>
               xAI’s <a href="https://data.x.ai/2025.02.20-RMF-Draft.pdf">February 2025 draft</a>
@@ -619,7 +548,6 @@
           </section>
 
           <section class="commitment">
-            <div class="commitment__meta"><span>Transparency</span><span>Partial</span></div>
             <h3>Publishing system prompts</h3>
             <p>
               After public system-prompt mistakes, xAI said it would
@@ -636,7 +564,6 @@
       <article class="analysis" data-accent="other">
         <header class="analysis__header">
           <div>
-            <p class="section-kicker">Collected record</p>
             <h2 id="analysis-title">Other commitments</h2>
           </div>
           <p class="analysis__summary">
@@ -647,7 +574,6 @@
 
         <div class="commitment-list">
           <section class="commitment">
-            <div class="commitment__meta"><span>July 2023 onward</span><span>Multi-company</span></div>
             <h3>White House voluntary commitments</h3>
             <p>
               Amazon, Anthropic, Google, Inflection, Meta, Microsoft, and OpenAI joined in July
@@ -688,7 +614,6 @@
           </section>
 
           <section class="commitment">
-            <div class="commitment__meta"><span>May 2024</span><span>Multi-company</span></div>
             <h3>AI Seoul Summit</h3>
             <p>
               Sixteen companies joined the <a href="https://www.gov.uk/government/publications/frontier-ai-safety-commitments-ai-seoul-summit-2024/frontier-ai-safety-commitments-ai-seoul-summit-2024">Frontier AI Safety Commitments</a>,
@@ -698,7 +623,6 @@
           </section>
 
           <section class="commitment">
-            <div class="commitment__meta"><span>November 2023</span><span>Government summit</span></div>
             <h3>UK AI Safety Summit</h3>
             <p>
               The UK published <a href="https://www.gov.uk/government/publications/emerging-processes-for-frontier-ai-safety">best practices for frontier AI safety</a>
@@ -710,7 +634,6 @@
           </section>
 
           <section class="commitment">
-            <div class="commitment__meta"><span>Industry forum</span><span>No substantive commitments found</span></div>
             <h3>Frontier Model Forum</h3>
             <p>
               The <a href="https://www.frontiermodelforum.org/">Frontier Model Forum</a> began as a
@@ -721,7 +644,6 @@
           </section>
 
           <section class="commitment">
-            <div class="commitment__meta"><span>Pre-deployment testing</span><span>Anthropic &amp; OpenAI</span></div>
             <h3>US AI Safety Institute access</h3>
             <p>
               Anthropic and OpenAI <a href="https://www.nist.gov/news-events/news/2024/08/us-ai-safety-institute-signs-agreements-regarding-ai-safety-research">committed to share models</a>
@@ -730,7 +652,6 @@
           </section>
 
           <section class="commitment">
-            <div class="commitment__meta"><span>Smaller companies</span><span>Collected references</span></div>
             <h3>Other policies, codes, and letters</h3>
             <p>
               Several other companies have published <a href="https://metr.org/faisc">frontier AI safety policies</a>
