@@ -1,0 +1,48 @@
+# Editing company records
+
+Each company has two Markdown files. Edit a file, save it, and refresh the
+page. There is no build command.
+
+- The concise formatted records are the company files directly in `content/`.
+- The archival records behind the `Full record` switch are in `content/full/`.
+
+## Concise record mapping
+
+The mapping is deliberately small:
+
+- `# Company name` becomes the large company heading.
+- The first paragraph becomes the introduction beside the heading.
+- Each `## Heading` becomes one commitment card.
+- `## Further reading` becomes the wide box below the commitment cards.
+- `[visible link text](https://example.com/source)` becomes a normal link, a
+  numbered inline citation, and an entry in the source drawer.
+- `**text**` makes text bold, and backticks make `inline code`.
+- Ordinary Markdown blockquotes (`> quoted text`) and bullet lists work.
+
+## Full record mapping
+
+The full-record files use the same links, lists, blockquotes, bold text, and
+hover notes. Their structure is even more direct:
+
+- `# Company name` becomes the large company heading.
+- Ordinary paragraphs and lists appear in order in the long record.
+- `## Heading` creates a full-record section.
+- `### Heading` creates a smaller heading within that section.
+
+In either kind of record, do not manually add citation numbers or edit the
+source drawer. The site creates both from the links in the Markdown.
+
+## Optional hover notes
+
+Use a Markdown footnote when a short detail should appear behind a `[*]` hover:
+
+```markdown
+This statement needs a short qualification.[^example]
+
+[^example]: **Qualification title**
+  First line shown in the hover box.
+  Second line shown in the hover box.
+```
+
+The definition can go at the bottom of the file. Its indented continuation
+lines must begin with at least two spaces.

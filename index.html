@@ -14,6 +14,15 @@
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
+    <label class="dev-toggle">
+      <span class="dev-toggle__name">Dev</span>
+      <input class="dev-toggle__input" id="full-record-toggle" type="checkbox">
+      <span class="dev-toggle__track" aria-hidden="true">
+        <span class="dev-toggle__thumb"></span>
+      </span>
+      <span class="dev-toggle__state">Current</span>
+    </label>
+
     <main class="page-layout" id="main">
       <section class="hero" aria-labelledby="page-title">
         <h1 id="page-title">Commitments</h1>
@@ -42,7 +51,8 @@
             <span class="company-card__name">Anthropic</span>
             <ul class="company-card__summary">
               <li>Responsible Scaling Policy v3.4</li>
-              <li>Model cards</li>
+              <li>Frontier Safety Roadmap</li>
+              <li>Risk reports and system cards</li>
               <li>Long-Term Benefit Trust</li>
             </ul>
           </a>
@@ -61,7 +71,8 @@
             </span>
             <span class="company-card__name">Google / GDM</span>
             <ul class="company-card__summary">
-              <li>Frontier Safety Framework</li>
+              <li>Frontier Safety Framework v3.1</li>
+              <li>FSF reports and model cards</li>
               <li>Google AI Principles</li>
               <li>Weapons commitments</li>
             </ul>
@@ -81,10 +92,10 @@
             </span>
             <span class="company-card__name">OpenAI</span>
             <ul class="company-card__summary">
-              <li>Preparedness Framework</li>
-              <li>Charter and mission</li>
-              <li>Superalignment compute</li>
-              <li>Independent audits and governance</li>
+              <li>Preparedness Framework v2</li>
+              <li>Frontier Governance Framework</li>
+              <li>System cards and safeguards reports</li>
+              <li>Charter, compute, and audit commitments</li>
             </ul>
           </a>
           </li>
@@ -102,9 +113,10 @@
             </span>
             <span class="company-card__name">Microsoft</span>
             <ul class="company-card__summary">
-              <li>White House commitments</li>
+              <li>Frontier Governance Framework</li>
+              <li>Responsible AI Standard</li>
+              <li>Transparency reports</li>
               <li>Deployment Safety Board</li>
-              <li>Responsible AI reporting</li>
             </ul>
           </a>
           </li>
@@ -122,9 +134,10 @@
             </span>
             <span class="company-card__name">Meta</span>
             <ul class="company-card__summary">
+              <li>Advanced AI Scaling Framework v2</li>
+              <li>Safety &amp; Preparedness Reports</li>
               <li>White House commitments</li>
-              <li>AI Safety Summit policies</li>
-              <li>Responsible AI practices</li>
+              <li>Responsible AI policies</li>
             </ul>
           </a>
           </li>
@@ -142,10 +155,10 @@
             </span>
             <span class="company-card__name">xAI</span>
             <ul class="company-card__summary">
-              <li>Risk Management Framework</li>
-              <li>Framework compliance</li>
-              <li>Publication timeline</li>
-              <li>System prompt transparency</li>
+              <li>Frontier Artificial Intelligence Framework</li>
+              <li>Model cards</li>
+              <li>System prompt repository</li>
+              <li>Framework compliance and delays</li>
             </ul>
           </a>
           </li>
@@ -163,10 +176,10 @@
             </span>
             <span class="company-card__name">Other</span>
             <ul class="company-card__summary">
-              <li>White House commitments</li>
-              <li>Seoul and UK summits</li>
-              <li>Frontier Model Forum</li>
-              <li>Open letters and smaller companies</li>
+              <li>Shared voluntary commitments</li>
+              <li>Frontier safety frameworks</li>
+              <li>Summit commitments</li>
+              <li>Open letters and codes</li>
             </ul>
           </a>
           </li>
@@ -191,479 +204,13 @@
       >
         <div class="analysis-shell__accent" aria-hidden="true"></div>
         <div class="analysis-shell__toolbar">
-          <button class="analysis-close" type="button">
-            Close <span aria-hidden="true">×</span>
+          <button class="analysis-close" type="button" aria-label="Close analysis">
+            <span aria-hidden="true">×</span>
           </button>
         </div>
         <div class="analysis-shell__content"></div>
       </section>
     </main>
 
-    <template id="template-anthropic">
-      <article class="analysis" data-accent="anthropic">
-        <header class="analysis__header">
-          <div>
-            <h2 id="analysis-title">Anthropic</h2>
-          </div>
-          <p class="analysis__summary">
-            Anthropic has a formal scaling policy and several unusual governance and publication
-            commitments. Important parts of the public record remain ambiguous.
-          </p>
-        </header>
-
-        <div class="commitment-list">
-          <section class="commitment">
-            <h3>Responsible Scaling Policy</h3>
-            <p>
-              Anthropic’s <a href="http://anthropic.com/rsp">Responsible Scaling Policy</a>
-              includes risk assessment and associated safety commitments.
-            </p>
-          </section>
-
-          <section class="commitment">
-            <h3>A disputed commitment not to advance the public frontier</h3>
-            <p>
-              Anthropic once gave some people the impression that it planned not to release
-              models that push the frontier of publicly available models. CEO Dario Amodei gave
-              Dustin Moskovitz the impression that Anthropic had committed
-              <a href="https://www.lesswrong.com/posts/JbE7KynwshwkXPJAJ/anthropic-release-claude-3-claims-greater-than-gpt-4?commentId=JhBNSujBa3c78Epdn">
-                “not to meaningfully advance the frontier with a launch.”
-              </a>
-              Anthropic has not clarified whether that commitment existed or its present status,
-              including after the <a href="https://www.anthropic.com/news/claude-3-family">Claude 3 launch</a>
-              prompted <a href="https://www.lesswrong.com/posts/JbE7KynwshwkXPJAJ/anthropic-release-claude-3-claims-greater-than-gpt-4#hwWB4yJyEGhEWud8C">public confusion</a>.
-            </p>
-          </section>
-
-          <section class="commitment">
-            <h3>Limiting capabilities research publication</h3>
-            <p>
-              Anthropic <a href="https://www.anthropic.com/index/core-views-on-ai-safety#:~:text=Capabilities%3A%20AI,art%20is%20smaller.">says</a>
-              it generally does not publish capabilities research because it does not wish to
-              advance the rate of AI capabilities progress. A cofounder says releases are reviewed
-              case by case, with a formal infohazard review process for difficult cases.
-            </p>
-          </section>
-
-          <section class="commitment">
-            <h3>Long-Term Benefit Trust</h3>
-            <p>
-              Anthropic’s <a href="https://www.anthropic.com/news/the-long-term-benefit-trust">Long-Term Benefit Trust</a>
-              is an independent group with a safety and benefit-sharing mandate and the power to
-              elect a majority of its board. Shareholders can abrogate the Trust, its details are
-              unclear, and it does not appear to be functioning well
-              <span class="ref">
-                <button class="ref__trigger" type="button" aria-label="Show Long-Term Benefit Trust timeline" aria-expanded="false">[*]</button>
-                <span class="ref__popover" role="tooltip">
-                  <strong>LTBT timeline</strong>
-                  <span>Mar 2023: added to Anthropic’s certificate of incorporation.</span>
-                  <span>Sep 2023: received its first board appointment power and was announced.</span>
-                  <span>Dec 2023–Apr 2024: Jason Matheny and Paul Christiano departed.</span>
-                  <span>May–Nov 2024: Jay Kreps joined the board; the Trust gained two more seats.</span>
-                  <span>May–Jun 2025: Reed Hastings and Richard Fontaine were announced.</span>
-                  <span>At the current page’s last review: 4 of 5 trustees and 2 of 3 board seats were filled.</span>
-                </span>
-              </span>.
-              <a href="/blog/anthropic-trust-powerless/">Read the full analysis.</a>
-            </p>
-          </section>
-        </div>
-
-        <aside class="sources-box" aria-label="Anthropic further reading">
-          <h3>Further reading</h3>
-          <p>
-            <a href="https://www.anthropic.com/news/core-views-on-ai-safety">Core Views on AI Safety</a>;
-            <a href="https://www.anthropic.com/uk-government-internal-ai-safety-policy-response">UK Government policy response</a>;
-            <a href="https://www-cdn.anthropic.com/fed9cc193a14b84131812372d8d5857f8f304c52/Model_Card_Claude_3_Addendum.pdf#page=6">Claude 3.5 Sonnet pre-deployment testing</a>;
-            and Anthropic’s <a href="https://www.anthropic.com/transparency/voluntary-commitments">Voluntary Commitments hub</a>.
-          </p>
-        </aside>
-      </article>
-    </template>
-
-    <template id="template-google">
-      <article class="analysis" data-accent="google">
-        <header class="analysis__header">
-          <div>
-            <h2 id="analysis-title">Google / Google DeepMind</h2>
-          </div>
-          <p class="analysis__summary">
-            Google DeepMind has a frontier safety framework, while Google’s broader public AI
-            principles have changed in ways relevant to harm and weapons.
-          </p>
-        </header>
-
-        <div class="commitment-list">
-          <section class="commitment">
-            <h3>Frontier Safety Framework</h3>
-            <p>
-              DeepMind’s <a href="https://storage.googleapis.com/deepmind-media/DeepMind.com/Blog/updating-the-frontier-safety-framework/Frontier%20Safety%20Framework%202.0.pdf">Frontier Safety Framework</a>
-              includes risk assessment and associated safety plans.
-            </p>
-          </section>
-
-          <section class="commitment">
-            <h3>Earlier limits on harmful and weapons applications</h3>
-            <p>
-              Google’s <a href="https://ai.google/responsibility/principles/">AI Principles</a>
-              <a href="https://web.archive.org/web/20250131081922/https://ai.google/responsibility/principles/">previously said</a>
-              the company would not design or deploy AI likely to cause overall harm unless benefits
-              substantially outweighed risks, and would not design or deploy AI as weapons. DeepMind
-              also signed the <a href="https://futureoflife.org/open-letter/lethal-autonomous-weapons-pledge/">Lethal Autonomous Weapons Pledge</a>.
-              The prior language and its removal were <a href="https://www.washingtonpost.com/technology/2025/02/04/google-ai-policies-weapons-harm/">reported in February 2025</a>.
-            </p>
-          </section>
-        </div>
-
-        <aside class="sources-box" aria-label="Google and Google DeepMind further reading">
-          <h3>Further reading</h3>
-          <p>
-            <a href="https://deepmind.google/public-policy/ai-summit-policies/">AI Safety Summit policy update</a>;
-            <a href="https://ai.google/static/documents/ai-principles-2023-progress-update.pdf">AI Principles Progress Update 2023</a>;
-            <a href="https://ai.google/responsibility/responsible-ai-practices/">Responsible AI Practices</a>;
-            and DeepMind’s <a href="https://deepmind.google/about/responsibility-safety/">Responsibility &amp; Safety</a> page.
-          </p>
-        </aside>
-      </article>
-    </template>
-
-    <template id="template-openai">
-      <article class="analysis" data-accent="openai">
-        <header class="analysis__header">
-          <div>
-            <h2 id="analysis-title">OpenAI</h2>
-          </div>
-          <p class="analysis__summary">
-            OpenAI has made unusually prominent safety, governance, compute, and auditing promises.
-            Several were later narrowed, removed, or left without public evidence of fulfillment.
-          </p>
-        </header>
-
-        <div class="commitment-list">
-          <section class="commitment">
-            <h3>Preparedness Framework</h3>
-            <p>
-              OpenAI’s <a href="https://cdn.openai.com/pdf/18a02b5d-6b67-4cec-ab64-68cdfbddebcd/preparedness-framework-v2.pdf">Preparedness Framework</a>
-              includes risk assessment and associated safety commitments.
-            </p>
-          </section>
-
-          <section class="commitment">
-            <h3>Stop-and-assist clause</h3>
-            <blockquote>
-              <p>
-                If a value-aligned, safety-conscious project comes close to building AGI before we
-                do, we commit to stop competing with and start assisting this project.
-              </p>
-              <cite><a href="https://openai.com/charter#:~:text=We%20are%20concerned,next%20two%C2%A0years.%E2%80%9D">OpenAI Charter</a></cite>
-            </blockquote>
-          </section>
-
-          <section class="commitment">
-            <h3>Twenty percent of secured compute</h3>
-            <p>
-              In July 2023, OpenAI <a href="https://openai.com/index/introducing-superalignment/">committed</a>
-              to give its superintelligence alignment effort “20% of the compute we’ve secured to
-              date” over four years. The amount was unclear and often interpreted as an ongoing share.
-              The Superalignment team <a href="https://www.bloomberg.com/news/articles/2024-05-17/openai-dissolves-key-safety-team-after-chief-scientist-ilya-sutskever-exit">dissolved in May 2024</a>;
-              reporting said its compute requests were repeatedly denied. OpenAI later argued that
-              the allocation was never intended for that team in particular.
-            </p>
-          </section>
-
-          <section class="commitment">
-            <h3>Nonprofit control</h3>
-            <p>
-              OpenAI <a href="https://openai.com/our-structure">described itself as fully controlled by a nonprofit board</a>
-              with a safety and benefit-sharing mandate. The prior board failed in its attempt to
-              remove CEO Sam Altman, and OpenAI later <a href="https://openai.com/index/why-our-structure-must-evolve-to-advance-our-mission/">announced plans to evolve the structure</a>.
-            </p>
-          </section>
-
-          <section class="commitment">
-            <h3>Pre-release audits did not materialize</h3>
-            <p>
-              In February 2023, OpenAI <a href="https://openai.com/index/planning-for-agi-and-beyond#:~:text=We%20think%20it%E2%80%99s%20important%20that%20efforts,training%20runs%20above%20a%20certain%C2%A0scale.">said</a>
-              frontier efforts should submit to independent audits before releases and promised
-              more detail that year. Its December 2023 framework said evaluations and mitigations
-              would be audited by qualified independent third parties. No audits occurred. In April
-              2025, OpenAI removed the provision without noting the removal in the framework’s
-              <a href="https://cdn.openai.com/pdf/18a02b5d-6b67-4cec-ab64-68cdfbddebcd/preparedness-framework-v2.pdf#page=15">changelog</a>.
-            </p>
-          </section>
-
-          <section class="commitment">
-            <h3>Open alignment research and benefiting humanity</h3>
-            <p>
-              OpenAI <a href="https://openai.com/blog/our-approach-to-alignment-research">committed to openly sharing alignment research</a>
-              when safe to do so. Its original
-              <span class="ref">
-                <button class="ref__trigger" type="button" aria-label="Show archived charter source" aria-expanded="false">[*]</button>
-                <span class="ref__popover" role="tooltip">
-                  <strong>Archived source</strong>
-                  <span><a href="https://web.archive.org/web/20180409161852/https://blog.openai.com/openai-charter/">View the 2018 archive of the OpenAI Charter.</a></span>
-                </span>
-              </span>
-              mission was to ensure AGI benefits all humanity. Other formal statements and legal
-              documents sometimes frame the mission as building AGI itself
-              <span class="ref">
-                <button class="ref__trigger" type="button" aria-label="Show an example" aria-expanded="false">[*]</button>
-                <span class="ref__popover" role="tooltip">
-                  <strong>One example</strong>
-                  <span>OpenAI staff have also described the mission this way in passing, including <a href="https://www.ft.com/content/34a7a082-e685-4e02-bca7-61ff89d99ed2">Anna Makanju in the Financial Times</a>.</span>
-                </span>
-              </span>.
-            </p>
-          </section>
-        </div>
-
-        <aside class="sources-box" aria-label="OpenAI further reading">
-          <h3>Further reading</h3>
-          <p>
-            <a href="https://openai.com/global-affairs/our-approach-to-frontier-risk">Approach to Frontier Risk</a> (2023);
-            <a href="https://openai.com/index/openai-safety-update/">OpenAI safety practices</a> (2024);
-            and <a href="https://txt.cohere.com/best-practices-for-deploying-language-models/">Best Practices for Deploying Language Models</a> (2022).
-          </p>
-        </aside>
-      </article>
-    </template>
-
-    <template id="template-microsoft">
-      <article class="analysis" data-accent="microsoft">
-        <header class="analysis__header">
-          <div>
-            <h2 id="analysis-title">Microsoft</h2>
-          </div>
-          <p class="analysis__summary">
-            Microsoft joined shared voluntary commitments and described an internal deployment
-            review process, but has published little detail that would make the process assessable.
-          </p>
-        </header>
-
-        <div class="commitment-list">
-          <section class="commitment">
-            <h3>White House commitments and additional promises</h3>
-            <p>
-              Microsoft <a href="https://blogs.microsoft.com/on-the-issues/2023/07/21/commitment-safe-secure-ai/">joined the White House voluntary commitments</a>
-              and simultaneously announced additional commitments. The current analysis does not
-              identify any of those additions as important enough to discuss separately.
-            </p>
-          </section>
-
-          <section class="commitment">
-            <h3>Microsoft–OpenAI Deployment Safety Board</h3>
-            <p>
-              Microsoft’s <a href="https://blogs.microsoft.com/on-the-issues/2023/10/26/microsofts-ai-safety-policies/">2023 AI Safety Policies</a>
-              describe capability thresholds that trigger pre-release review by a joint Deployment
-              Safety Board. Microsoft has not published the thresholds, details about the board, or
-              details of past reviews. Microsoft deployed GPT-4 as a test without telling the board
-              and <a href="https://x.com/kevinroose/status/1798414599152431278">initially denied doing so</a>.
-            </p>
-          </section>
-        </div>
-
-        <aside class="sources-box" aria-label="Microsoft further reading">
-          <h3>Further reading</h3>
-          <p>
-            Microsoft’s <a href="https://www.microsoft.com/en-us/ai/responsible-ai">Responsible AI</a> page;
-            <a href="https://blogs.microsoft.com/on-the-issues/2024/05/01/responsible-ai-transparency-report-2024/">Responsible AI Transparency Report 2024</a>;
-            and <a href="https://blogs.microsoft.com/on-the-issues/2022/06/21/microsofts-framework-for-building-ai-systems-responsibly/">Responsible AI Standard v2</a>.
-          </p>
-        </aside>
-      </article>
-    </template>
-
-    <template id="template-meta">
-      <article class="analysis" data-accent="meta">
-        <header class="analysis__header">
-          <div>
-            <h2 id="analysis-title">Meta</h2>
-          </div>
-          <p class="analysis__summary">
-            The current review found no Meta commitments relevant to AI safety and extreme risks
-            beyond the shared White House voluntary commitments.
-          </p>
-        </header>
-
-        <div class="commitment-list">
-          <section class="commitment">
-            <h3>White House voluntary commitments</h3>
-            <p>
-              Meta joined the <a href="https://bidenwhitehouse.archives.gov/wp-content/uploads/2023/09/Voluntary-AI-Commitments-September-2023.pdf">White House voluntary commitments</a>.
-              The current page identifies no additional commitments from Meta that are directly
-              relevant to extreme AI risks.
-            </p>
-          </section>
-        </div>
-
-        <aside class="sources-box" aria-label="Meta further reading">
-          <h3>Further reading</h3>
-          <p>
-            Meta’s <a href="https://transparency.meta.com/en-gb/policies/ai-safety-policies-for-safety-summit/">AI Safety Summit policy overview</a>
-            (2023) and <a href="https://ai.meta.com/responsible-ai/">Responsible AI</a> page.
-          </p>
-        </aside>
-      </article>
-    </template>
-
-    <template id="template-xai">
-      <article class="analysis" data-accent="xai">
-        <header class="analysis__header">
-          <div>
-            <h2 id="analysis-title">xAI</h2>
-          </div>
-          <p class="analysis__summary">
-            The current analysis finds xAI’s risk framework inadequate and documents an immediate
-            policy violation, a missed publication deadline, and incomplete prompt transparency.
-          </p>
-        </header>
-
-        <div class="commitment-list">
-          <section class="commitment">
-            <h3>Risk Management Framework</h3>
-            <p>
-              The current review judges xAI’s Risk Management Framework to be
-              <a href="https://www.lesswrong.com/posts/hQyrTDuTXpqkxrnoH/xai-s-new-safety-framework-is-dreadful">substantively poor and misleading</a>:
-              its misuse criterion is inadequate, its loss-of-control plan is confused, and its
-              security claims are not credible.
-            </p>
-          </section>
-
-          <section class="commitment">
-            <h3>A model deployment violated the new framework</h3>
-            <p>
-              xAI deployed a model <a href="https://www.lesswrong.com/posts/hQyrTDuTXpqkxrnoH/xai-s-new-safety-framework-is-dreadful?commentId=GBoZggRFbjXN98ugq">in violation of its RMF</a>
-              during the same week it published the framework. It did not draw attention to the
-              conflict and offered reasons the policy should not apply rather than changing it.
-            </p>
-          </section>
-
-          <section class="commitment">
-            <h3>Risk framework update missed its deadline</h3>
-            <p>
-              xAI’s <a href="https://data.x.ai/2025.02.20-RMF-Draft.pdf">February 2025 draft</a>
-              promised an updated policy within three months. The final framework appeared six
-              months later.
-            </p>
-          </section>
-
-          <section class="commitment">
-            <h3>Publishing system prompts</h3>
-            <p>
-              After public system-prompt mistakes, xAI said it would
-              <a href="https://github.com/xai-org/grok-prompts/">publish Grok’s prompts</a>. It has
-              done so to an extent, but the repository does not appear to be updated every time the
-              production prompt changes.
-            </p>
-          </section>
-        </div>
-      </article>
-    </template>
-
-    <template id="template-other">
-      <article class="analysis" data-accent="other">
-        <header class="analysis__header">
-          <div>
-            <h2 id="analysis-title">Other commitments</h2>
-          </div>
-          <p class="analysis__summary">
-            Cross-company agreements, safety summit statements, institutions, smaller companies,
-            and open letters collected in one place.
-          </p>
-        </header>
-
-        <div class="commitment-list">
-          <section class="commitment">
-            <h3>White House voluntary commitments</h3>
-            <p>
-              Amazon, Anthropic, Google, Inflection, Meta, Microsoft, and OpenAI joined in July
-              2023; eight more companies joined that September, and Apple joined in July 2024.
-              The commitments cover red-teaming, safety research, risk information-sharing, model
-              weight security, vulnerability reporting, and public reporting on significant releases.
-            </p>
-            <p>
-              In general, companies are technically meeting the red-teaming
-              <span class="ref">
-                <button class="ref__trigger" type="button" aria-label="Show risk assessment context" aria-expanded="false">[*]</button>
-                <span class="ref__popover" role="tooltip"><strong>Important qualification</strong><span>Only Anthropic, Google DeepMind, and OpenAI had decent risk assessment in the current review.</span></span>
-              </span>
-              and reporting commitments
-              <span class="ref">
-                <button class="ref__trigger" type="button" aria-label="Show reporting context" aria-expanded="false">[*]</button>
-                <span class="ref__popover" role="tooltip"><strong>Reporting gap</strong><span>Google DeepMind had been slow to publish evaluation results for Gemini 2.0 Flash and Gemini 2.5 Pro.</span></span>
-              </span>;
-              bug bounties are only partially met
-              <span class="ref">
-                <button class="ref__trigger" type="button" aria-label="Show bug bounty context" aria-expanded="false">[*]</button>
-                <span class="ref__popover" role="tooltip"><strong>Programs found</strong><span>Anthropic and sometimes OpenAI ran adversarial-attack bounties. Google DeepMind, Microsoft, and Meta included some AI issues in broader vulnerability programs.</span></span>
-              </span>;
-              and little is published about information-sharing or model-weight security. Some
-              companies conduct safety research
-              <span class="ref">
-                <button class="ref__trigger" type="button" aria-label="Show safety research context" aria-expanded="false">[*]</button>
-                <span class="ref__popover" role="tooltip"><strong>Current assessment</strong><span>Especially Anthropic and Google DeepMind; also OpenAI.</span></span>
-              </span>.
-            </p>
-            <p class="source-line">
-              <a href="https://bidenwhitehouse.archives.gov/wp-content/uploads/2023/07/Ensuring-Safe-Secure-and-Trustworthy-AI.pdf">Read the commitments</a>
-              <span>·</span>
-              <a href="https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2023/07/21/fact-sheet-biden-harris-administration-secures-voluntary-commitments-from-leading-artificial-intelligence-companies-to-manage-the-risks-posed-by-ai/">July 2023 signatories</a>
-              <span>·</span>
-              <a href="https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2023/09/12/fact-sheet-biden-harris-administration-secures-voluntary-commitments-from-eight-additional-artificial-intelligence-companies-to-manage-the-risks-posed-by-ai/">September 2023 signatories</a>
-            </p>
-          </section>
-
-          <section class="commitment">
-            <h3>AI Seoul Summit</h3>
-            <p>
-              Sixteen companies joined the <a href="https://www.gov.uk/government/publications/frontier-ai-safety-commitments-ai-seoul-summit-2024/frontier-ai-safety-commitments-ai-seoul-summit-2024">Frontier AI Safety Commitments</a>,
-              essentially promising to create responsible scaling policies by February 2025.
-              <a href="https://metr.org/faisc">Many did so.</a>
-            </p>
-          </section>
-
-          <section class="commitment">
-            <h3>UK AI Safety Summit</h3>
-            <p>
-              The UK published <a href="https://www.gov.uk/government/publications/emerging-processes-for-frontier-ai-safety">best practices for frontier AI safety</a>
-              and collected policy responses from Amazon, Anthropic, DeepMind, Inflection, Meta,
-              Microsoft, and OpenAI. Reporting suggested eight companies agreed to pre-release
-              government testing, but the current analysis finds no such agreement and treats that
-              claim as a misreading of the <a href="https://www.gov.uk/government/publications/ai-safety-summit-2023-chairs-statement-safety-testing-2-november/safety-testing-chairs-statement-of-session-outcomes-2-november-2023">session statement</a>.
-            </p>
-          </section>
-
-          <section class="commitment">
-            <h3>Frontier Model Forum</h3>
-            <p>
-              The <a href="https://www.frontiermodelforum.org/">Frontier Model Forum</a> began as a
-              joint effort between OpenAI, Anthropic, Google, and Microsoft; Amazon and Meta joined
-              later. The current review finds no substantive safety practices, standards, or
-              commitments associated with it.
-            </p>
-          </section>
-
-          <section class="commitment">
-            <h3>US AI Safety Institute access</h3>
-            <p>
-              Anthropic and OpenAI <a href="https://www.nist.gov/news-events/news/2024/08/us-ai-safety-institute-signs-agreements-regarding-ai-safety-research">committed to share models</a>
-              with the US AI Safety Institute before public deployment.
-            </p>
-          </section>
-
-          <section class="commitment">
-            <h3>Other policies, codes, and letters</h3>
-            <p>
-              Several other companies have published <a href="https://metr.org/faisc">frontier AI safety policies</a>
-              or failed to do so despite committing. Seventeen Chinese companies signed
-              <a href="https://carnegieendowment.org/research/2025/01/deepseek-and-other-chinese-firms-converge-with-western-companies-on-ai-promises?lang=en">China’s AI Safety Commitments</a>.
-              Cohere joined Canada’s <a href="https://ised-isde.canada.ca/site/ised/en/voluntary-code-conduct-responsible-development-and-management-advanced-generative-ai-systems">Voluntary Code of Conduct</a>.
-              Company leaders have also signed open letters, including FLI’s 2015 research priorities
-              and the 2017 <a href="https://futureoflife.org/open-letter/ai-principles/">Asilomar AI Principles</a>.
-            </p>
-          </section>
-        </div>
-      </article>
-    </template>
   </body>
 </html>

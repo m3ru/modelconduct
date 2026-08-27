@@ -5,8 +5,33 @@ const analysisAccent = analysisShell.querySelector(".analysis-shell__accent");
 const closeButton = analysisShell.querySelector(".analysis-close");
 const timelinePanel = document.querySelector(".timeline-panel");
 const timelineList = timelinePanel.querySelector(".timeline-list");
+const fullRecordToggle = document.querySelector("#full-record-toggle");
+const fullRecordState = document.querySelector(".dev-toggle__state");
 
 let activeCompany = null;
+let fullRecordMode = new URLSearchParams(location.search).get("record") === "full";
+let recordRequest = 0;
+
+const markdownRecordCache = new Map();
+
+const genericSourceLabels = new Set([
+  "claimed",
+  "committed",
+  "denied",
+  "joined",
+  "mention",
+  "previously",
+  "publish",
+  "reported",
+  "said",
+  "says",
+  "shared",
+  "signed",
+  "that",
+  "the",
+  "violating",
+  "was",
+]);
 
 const accentColors = {
   anthropic: "var(--anthropic)",
@@ -297,6 +322,320 @@ const timelineData = {
   },
 };
 
+function extractMarkdownNotes(markdown) {
+  const lines = markdown.replace(/\r\n?/g, "\n").split("\n");
+  const contentLines = [];
+  const notes = new Map();
+
+  for (let index = 0; index < lines.length; index += 1) {
+    const definition = lines[index].match(/^\[\^([\w-]+)\]:\s*(.*)$/);
+    if (!definition) {
+      contentLines.push(lines[index]);
+      continue;
+    }
+
+    const noteLines = [definition[2]];
+    while (index + 1 < lines.length && /^\s{2,}\S/.test(lines[index + 1])) {
+      index += 1;
+      noteLines.push(lines[index].trim());
+    }
+    notes.set(definition[1], noteLines);
+  }
+
+  return { lines: contentLines, notes };
+}
+
+function markdownReference(noteId, noteLines) {
+  const reference = document.createElement("span");
+  const trigger = document.createElement("button");
+  const popover = document.createElement("span");
+  const titleText = noteLines?.[0]?.replace(/^\*\*(.+)\*\*$/, "$1") || "Note";
+
+  reference.className = "ref";
+  trigger.className = "ref__trigger";
+  trigger.type = "button";
+  trigger.textContent = "[*]";
+  trigger.setAttribute("aria-label", `Show ${titleText}`);
+  trigger.setAttribute("aria-expanded", "false");
+  popover.className = "ref__popover";
+  popover.setAttribute("role", "tooltip");
+
+  if (!noteLines?.length) {
+    const missing = document.createElement("span");
+    missing.textContent = `Missing note: ${noteId}`;
+    popover.append(missing);
+  } else {
+    noteLines.forEach((line, index) => {
+      const row = document.createElement(index === 0 ? "strong" : "span");
+      appendMarkdownInline(row, index === 0 ? titleText : line, new Map());
+      popover.append(row);
+    });
+  }
+
+  reference.append(trigger, popover);
+  return reference;
+}
+
+function appendMarkdownInline(container, text, notes) {
+  const tokenPattern = /\[\^([\w-]+)\]|\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*|`([^`]+)`/g;
+  let cursor = 0;
+  let match;
+
+  while ((match = tokenPattern.exec(text))) {
+    if (match.index > cursor) container.append(text.slice(cursor, match.index));
+
+    if (match[1]) {
+      container.append(markdownReference(match[1], notes.get(match[1])));
+    } else if (match[2]) {
+      const link = document.createElement("a");
+      link.href = match[3].trim();
+      link.textContent = match[2];
+      container.append(link);
+    } else if (match[4]) {
+      const strong = document.createElement("strong");
+      strong.textContent = match[4];
+      container.append(strong);
+    } else if (match[5]) {
+      const code = document.createElement("code");
+      code.textContent = match[5];
+      container.append(code);
+    }
+
+    cursor = tokenPattern.lastIndex;
+  }
+
+  if (cursor < text.length) container.append(text.slice(cursor));
+}
+
+function appendMarkdownBlocks(container, lines, notes) {
+  let index = 0;
+
+  while (index < lines.length) {
+    if (!lines[index].trim()) {
+      index += 1;
+      continue;
+    }
+
+    if (lines[index].startsWith(">")) {
+      const quote = document.createElement("blockquote");
+      const quoteLines = [];
+      while (index < lines.length && lines[index].startsWith(">")) {
+        quoteLines.push(lines[index].replace(/^>\s?/, ""));
+        index += 1;
+      }
+
+      const groups = quoteLines.join("\n").split(/\n\s*\n/);
+      groups.forEach((group) => {
+        const trimmed = group.replace(/\s+/g, " ").trim();
+        if (!trimmed) return;
+        const element = trimmed.startsWith("— ") ? document.createElement("cite") : document.createElement("p");
+        appendMarkdownInline(element, trimmed.replace(/^—\s*/, ""), notes);
+        quote.append(element);
+      });
+      container.append(quote);
+      continue;
+    }
+
+    if (/^\s*[-*]\s+/.test(lines[index])) {
+      const parsedList = parseMarkdownList(lines, index, notes);
+      container.append(parsedList.list);
+      index = parsedList.nextIndex;
+      continue;
+    }
+
+    const paragraphLines = [];
+    while (
+      index < lines.length
+      && lines[index].trim()
+      && !lines[index].startsWith(">")
+      && !/^\s*[-*]\s+/.test(lines[index])
+    ) {
+      paragraphLines.push(lines[index].trim());
+      index += 1;
+    }
+    const paragraph = document.createElement("p");
+    appendMarkdownInline(paragraph, paragraphLines.join(" "), notes);
+    container.append(paragraph);
+  }
+}
+
+function parseMarkdownList(lines, startIndex, notes) {
+  const firstItem = lines[startIndex].match(/^(\s*)[-*]\s+(.+)$/);
+  const baseIndent = firstItem[1].length;
+  const list = document.createElement("ul");
+  let index = startIndex;
+  let lastItem = null;
+
+  while (index < lines.length) {
+    const itemMatch = lines[index].match(/^(\s*)[-*]\s+(.+)$/);
+    if (!itemMatch) {
+      const continuationIndent = lines[index].match(/^\s*/)[0].length;
+      if (lastItem && lines[index].trim() && continuationIndent > baseIndent) {
+        lastItem.append(" ");
+        appendMarkdownInline(lastItem, lines[index].trim(), notes);
+        index += 1;
+        continue;
+      }
+      break;
+    }
+
+    const itemIndent = itemMatch[1].length;
+    if (itemIndent < baseIndent) break;
+    if (itemIndent > baseIndent) {
+      if (!lastItem) break;
+      const nestedList = parseMarkdownList(lines, index, notes);
+      lastItem.append(nestedList.list);
+      index = nestedList.nextIndex;
+      continue;
+    }
+
+    lastItem = document.createElement("li");
+    appendMarkdownInline(lastItem, itemMatch[2], notes);
+    list.append(lastItem);
+    index += 1;
+  }
+
+  return { list, nextIndex: index };
+}
+
+function parseMarkdownRecord(markdown, company) {
+  const { lines, notes } = extractMarkdownNotes(markdown);
+  const titleLineIndex = lines.findIndex((line) => /^#\s+/.test(line));
+  if (titleLineIndex === -1) throw new Error(`content/${company}.md needs a # company name`);
+
+  const title = lines[titleLineIndex].replace(/^#\s+/, "").trim();
+  const sections = [];
+  let currentSection = { title: null, lines: [] };
+
+  lines.slice(titleLineIndex + 1).forEach((line) => {
+    const heading = line.match(/^##\s+(.+)$/);
+    if (heading) {
+      sections.push(currentSection);
+      currentSection = { title: heading[1].trim(), lines: [] };
+    } else {
+      currentSection.lines.push(line);
+    }
+  });
+  sections.push(currentSection);
+
+  const article = document.createElement("article");
+  const header = document.createElement("header");
+  const headingWrap = document.createElement("div");
+  const heading = document.createElement("h2");
+  const summary = document.createElement("p");
+  const commitmentList = document.createElement("div");
+
+  article.className = "analysis";
+  article.dataset.accent = company;
+  header.className = "analysis__header";
+  heading.id = "analysis-title";
+  heading.textContent = title;
+  summary.className = "analysis__summary";
+  appendMarkdownInline(summary, sections[0].lines.filter((line) => line.trim()).join(" "), notes);
+  commitmentList.className = "commitment-list";
+  headingWrap.append(heading);
+  header.append(headingWrap, summary);
+  article.append(header);
+
+  sections.slice(1).forEach((section) => {
+    if (!section.title) return;
+    const isFurtherReading = section.title.toLowerCase() === "further reading";
+    const element = document.createElement(isFurtherReading ? "aside" : "section");
+    const sectionHeading = document.createElement("h3");
+    const sectionBody = isFurtherReading ? document.createElement("div") : element;
+
+    element.className = isFurtherReading ? "sources-box" : "commitment";
+    if (isFurtherReading) sectionBody.className = "sources-box__content";
+    if (isFurtherReading) element.setAttribute("aria-label", `${title} further reading`);
+    sectionHeading.textContent = section.title;
+    element.append(sectionHeading);
+    appendMarkdownBlocks(sectionBody, section.lines, notes);
+    if (isFurtherReading) element.append(sectionBody);
+
+    if (isFurtherReading) article.append(element);
+    else commitmentList.append(element);
+  });
+
+  article.insertBefore(commitmentList, article.querySelector(".sources-box"));
+  return article;
+}
+
+function appendArchiveMarkdown(container, lines, notes) {
+  let currentContainer = container;
+  let pendingLines = [];
+
+  const flush = () => {
+    appendMarkdownBlocks(currentContainer, pendingLines, notes);
+    pendingLines = [];
+  };
+
+  lines.forEach((line) => {
+    const sectionHeading = line.match(/^##\s+(.+)$/);
+    const subsectionHeading = line.match(/^###\s+(.+)$/);
+
+    if (sectionHeading) {
+      flush();
+      const section = document.createElement("section");
+      const heading = document.createElement("h3");
+      section.className = "archive-section";
+      heading.textContent = sectionHeading[1].trim();
+      section.append(heading);
+      container.append(section);
+      currentContainer = section;
+    } else if (subsectionHeading) {
+      flush();
+      const heading = document.createElement("h4");
+      heading.textContent = subsectionHeading[1].trim();
+      currentContainer.append(heading);
+    } else {
+      pendingLines.push(line);
+    }
+  });
+  flush();
+}
+
+function parseFullMarkdownRecord(markdown, company) {
+  const { lines, notes } = extractMarkdownNotes(markdown);
+  const titleLineIndex = lines.findIndex((line) => /^#\s+/.test(line));
+  if (titleLineIndex === -1) throw new Error(`content/full/${company}.md needs a # company name`);
+
+  const article = document.createElement("article");
+  const header = document.createElement("header");
+  const headingWrap = document.createElement("div");
+  const heading = document.createElement("h2");
+  const archive = document.createElement("div");
+
+  article.className = "analysis analysis--full-record";
+  article.dataset.accent = company;
+  header.className = "analysis__header";
+  heading.id = "analysis-title";
+  heading.textContent = lines[titleLineIndex].replace(/^#\s+/, "").trim();
+  archive.className = "archive-record";
+  headingWrap.append(heading);
+  header.append(headingWrap);
+  appendArchiveMarkdown(archive, lines.slice(titleLineIndex + 1), notes);
+  article.append(header, archive);
+  return article;
+}
+
+async function loadMarkdownRecord(company, { full = false } = {}) {
+  const cacheKey = `${full ? "full" : "current"}:${company}`;
+  if (!markdownRecordCache.has(cacheKey)) {
+    const path = full ? `content/full/${company}.md` : `content/${company}.md`;
+    const record = fetch(path)
+      .then((response) => {
+        if (!response.ok) throw new Error(`Could not load ${path}`);
+        return response.text();
+      })
+      .then((markdown) => (
+        full ? parseFullMarkdownRecord(markdown, company) : parseMarkdownRecord(markdown, company)
+      ));
+    markdownRecordCache.set(cacheKey, record);
+  }
+
+  return (await markdownRecordCache.get(cacheKey)).cloneNode(true);
+}
+
 function renderTimeline(company = "overview") {
   const data = timelineData[company] || timelineData.overview;
   timelinePanel.style.setProperty(
@@ -350,16 +689,210 @@ function bindReferences() {
   });
 }
 
-function openCompany(company, options = {}) {
-  const template = document.querySelector(`#template-${company}`);
+function sourcePublisher(url) {
+  const hostname = url.hostname.replace(/^www\./, "");
+  const publisherNames = [
+    [/anthropic\.com$/, "Anthropic"],
+    [/openai\.com$/, "OpenAI"],
+    [/deepmind\.google$/, "Google DeepMind"],
+    [/(^|\.)google\.com$/, "Google"],
+    [/microsoft\.com$/, "Microsoft"],
+    [/meta\.com$/, "Meta"],
+    [/(^|\.)x\.ai$/, "xAI"],
+    [/lesswrong\.com$/, "LessWrong"],
+    [/bidenwhitehouse\.archives\.gov$/, "White House archive"],
+    [/gov\.uk$/, "UK Government"],
+    [/nist\.gov$/, "NIST"],
+    [/futureoflife\.org$/, "Future of Life Institute"],
+    [/web\.archive\.org$/, "Internet Archive"],
+    [/washingtonpost\.com$/, "The Washington Post"],
+    [/bloomberg\.com$/, "Bloomberg"],
+    [/fortune\.com$/, "Fortune"],
+    [/x\.com$/, "X"],
+  ];
+  return publisherNames.find(([pattern]) => pattern.test(hostname))?.[1] || hostname;
+}
+
+function sourceTitle(link, url) {
+  const text = link.textContent.replace(/\s+/g, " ").trim();
+  const normalizedText = text.toLowerCase().replace(/[.:]$/, "");
+
+  if (url.hostname === "x.com" || url.hostname === "www.x.com") {
+    const account = url.pathname.split("/").filter(Boolean)[0];
+    if (account) return `Post by @${account}`;
+  }
+
+  if (text.length >= 4 && !genericSourceLabels.has(normalizedText)) return text;
+
+  const section = link.closest(".commitment, .archive-section");
+  const sectionTitle = section?.querySelector("h3, h4")?.textContent.trim();
+  return sectionTitle ? `${sectionTitle} — supporting source` : "Supporting source";
+}
+
+function copyTextFallback(text) {
+  const textarea = document.createElement("textarea");
+  textarea.value = text;
+  textarea.setAttribute("readonly", "");
+  textarea.style.position = "fixed";
+  textarea.style.opacity = "0";
+  document.body.append(textarea);
+  textarea.select();
+  document.execCommand("copy");
+  textarea.remove();
+  return Promise.resolve();
+}
+
+function copyText(text) {
+  if (navigator.clipboard?.writeText) {
+    return navigator.clipboard.writeText(text).catch(() => copyTextFallback(text));
+  }
+  return copyTextFallback(text);
+}
+
+function enhanceSources(company) {
+  const article = analysisContent.querySelector(".analysis");
+  if (!article) return;
+
+  const links = [...article.querySelectorAll("a[href]")];
+  const sourceByUrl = new Map();
+  const sources = [];
+
+  links.forEach((link) => {
+    const url = new URL(link.getAttribute("href"), location.href);
+    const key = url.href;
+    let source = sourceByUrl.get(key);
+
+    if (!source) {
+      source = {
+        number: sources.length + 1,
+        href: key,
+        title: sourceTitle(link, url),
+        publisher: sourcePublisher(url),
+      };
+      sources.push(source);
+      sourceByUrl.set(key, source);
+    }
+
+    if (link.closest(".ref__popover")) return;
+
+    const marker = document.createElement("button");
+    marker.className = "inline-citation";
+    marker.type = "button";
+    marker.textContent = `[${source.number}]`;
+    marker.dataset.sourceTarget = `source-${company}-${source.number}`;
+    marker.setAttribute("aria-label", `Show source ${source.number}: ${source.title}`);
+    link.after(marker);
+  });
+
+  if (!sources.length) return;
+
+  const footer = document.createElement("footer");
+  const header = document.createElement("div");
+  const toggle = document.createElement("button");
+  const actions = document.createElement("div");
+  const citeButton = document.createElement("button");
+  const permalink = document.createElement("a");
+  const list = document.createElement("ol");
+
+  footer.className = "record-sources";
+  footer.setAttribute("aria-label", "Sources and citation tools");
+  header.className = "record-sources__header";
+  toggle.className = "record-sources__toggle";
+  toggle.type = "button";
+  toggle.setAttribute("aria-expanded", "false");
+  toggle.setAttribute("aria-controls", `source-list-${company}`);
+  toggle.textContent = `Sources (${sources.length})`;
+
+  actions.className = "record-sources__actions";
+  citeButton.className = "record-sources__action record-sources__cite";
+  citeButton.type = "button";
+  citeButton.textContent = "Cite this record";
+
+  const permanentUrl = new URL(location.href);
+  permanentUrl.hash = company;
+  permalink.className = "record-sources__action";
+  permalink.href = permanentUrl.href;
+  permalink.textContent = "Permanent link";
+
+  list.className = "record-sources__list";
+  list.id = `source-list-${company}`;
+  list.hidden = true;
+
+  sources.forEach((source) => {
+    const item = document.createElement("li");
+    const number = document.createElement("span");
+    const body = document.createElement("span");
+    const link = document.createElement("a");
+    const publisher = document.createElement("span");
+
+    item.id = `source-${company}-${source.number}`;
+    number.className = "record-source__number";
+    number.textContent = `[${source.number}]`;
+    body.className = "record-source__body";
+    link.href = source.href;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = source.title;
+    publisher.className = "record-source__publisher";
+    publisher.textContent = source.publisher;
+    body.append(link, publisher);
+    item.append(number, body);
+    list.append(item);
+  });
+
+  toggle.addEventListener("click", () => {
+    const willOpen = list.hidden;
+    list.hidden = !willOpen;
+    toggle.setAttribute("aria-expanded", String(willOpen));
+  });
+
+  article.addEventListener("click", (event) => {
+    const marker = event.target.closest(".inline-citation");
+    if (!marker) return;
+    list.hidden = false;
+    toggle.setAttribute("aria-expanded", "true");
+    list.querySelectorAll("li").forEach((item) => item.removeAttribute("data-targeted"));
+    const target = list.querySelector(`#${marker.dataset.sourceTarget}`);
+    target?.setAttribute("data-targeted", "true");
+    target?.scrollIntoView({ behavior: "auto", block: "center" });
+  });
+
+  const recordName = article.querySelector(".analysis__header h2")?.textContent.trim() || company;
+  const citationTitle = /commitments/i.test(recordName) ? recordName : `${recordName} commitments`;
+  const citation = `AI Lab Watch, “${citationTitle},” Commitments, last reviewed September 2025, ${permanentUrl.href}.`;
+  citeButton.addEventListener("click", async () => {
+    await copyText(citation);
+    citeButton.textContent = "Citation copied";
+  });
+
+  actions.append(citeButton, permalink);
+  header.append(toggle, actions);
+  footer.append(header, list);
+  article.append(footer);
+}
+
+async function openCompany(company, options = {}) {
+  const requestId = ++recordRequest;
+  const requestedFullRecord = fullRecordMode;
   const card = document.querySelector(`[data-company="${company}"]`);
-  if (!template || !card) return;
+  if (!card) return;
+
+  let record;
+  try {
+    record = await loadMarkdownRecord(company, { full: requestedFullRecord });
+  } catch (error) {
+    console.error(error);
+    return;
+  }
+
+  if (requestId !== recordRequest || requestedFullRecord !== fullRecordMode) return;
 
   cards.forEach((item) => item.setAttribute("aria-expanded", String(item === card)));
-  analysisContent.replaceChildren(template.content.cloneNode(true));
+  analysisContent.replaceChildren(record);
   analysisAccent.style.background = accentColors[company];
   analysisShell.hidden = false;
   activeCompany = company;
+  enhanceSources(company);
   bindReferences();
   renderTimeline(company);
 
@@ -369,12 +902,34 @@ function openCompany(company, options = {}) {
 
   if (options.scroll !== false) {
     requestAnimationFrame(() => {
-      analysisShell.scrollIntoView({ behavior: "smooth", block: "start" });
+      analysisShell.scrollIntoView({ behavior: "auto", block: "start" });
     });
   }
 }
 
+function setFullRecordMode(enabled, { updateUrl = true } = {}) {
+  fullRecordMode = enabled;
+  fullRecordToggle.checked = enabled;
+  fullRecordState.textContent = enabled ? "Full record" : "Current";
+  document.body.dataset.recordMode = enabled ? "full" : "current";
+
+  if (updateUrl) {
+    const url = new URL(location.href);
+    if (enabled) {
+      url.searchParams.set("record", "full");
+    } else {
+      url.searchParams.delete("record");
+    }
+    history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
+  }
+
+  if (activeCompany) {
+    openCompany(activeCompany, { scroll: false, updateHash: false });
+  }
+}
+
 function closeCompany({ restoreFocus = true } = {}) {
+  recordRequest += 1;
   const activeCard = document.querySelector(`[data-company="${activeCompany}"]`);
   cards.forEach((card) => card.setAttribute("aria-expanded", "false"));
   closeReferences();
@@ -394,6 +949,9 @@ cards.forEach((card) => {
 });
 
 closeButton.addEventListener("click", () => closeCompany());
+fullRecordToggle.addEventListener("change", () => {
+  setFullRecordMode(fullRecordToggle.checked);
+});
 
 document.addEventListener("click", (event) => {
   if (!event.target.closest(".ref")) closeReferences();
@@ -409,6 +967,7 @@ document.addEventListener("keydown", (event) => {
 });
 
 const initialCompany = location.hash.slice(1);
+setFullRecordMode(fullRecordMode, { updateUrl: false });
 if (accentColors[initialCompany]) {
   openCompany(initialCompany, { scroll: false, updateHash: false });
 } else {

@@ -1,0 +1,7 @@
+# Google & Google DeepMind
+
+- DeepMind's [Frontier Safety Framework](https://storage.googleapis.com/deepmind-media/DeepMind.com/Blog/updating-the-frontier-safety-framework/Frontier%20Safety%20Framework%202.0.pdf) has some risk assessment and associated safety plans.
+- [Google's AI Principles](https://ai.google/responsibility/principles/) [previously](https://www.washingtonpost.com/technology/2025/02/04/google-ai-policies-weapons-harm/) [said](https://web.archive.org/web/20250131081922/https://ai.google/responsibility/principles/) "we will not design or deploy AI" in areas including "Technologies that cause or are likely to cause overall harm. Where there is a material risk of harm, we will proceed only where we believe that the benefits substantially outweigh the risks, and will incorporate appropriate safety constraints." They also said "we will not design or deploy AI" as "Weapons," and DeepMind signed the [Lethal Autonomous Weapons Pledge](https://futureoflife.org/open-letter/lethal-autonomous-weapons-pledge/).
+
+See also [AI Safety Summit: An update on our approach to safety and responsibility](https://deepmind.google/public-policy/ai-summit-policies/), Google's [AI Principles Progress Update 2023](https://ai.google/static/documents/ai-principles-2023-progress-update.pdf), Google's [Responsible AI Practices](https://ai.google/responsibility/responsible-ai-practices/), and DeepMind's [Responsibility & Safety](https://deepmind.google/about/responsibility-safety/).
+
