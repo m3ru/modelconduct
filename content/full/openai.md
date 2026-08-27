@@ -11,19 +11,31 @@
   * Regulator access and notice rights
   * [California MOU](https://oag.ca.gov/system/files/attachments/press-docs/Final Executed MOU Between OpenAI and California AG re Notice of Conditions of Non-Objection (10.27.2025) (Signed by OpenAI) (Signed by CA DOJ).pdf)
   * [Delaware AG statement](https://news.delaware.gov/2025/10/28/ag-jennings-completes-review-of-openai-recapitalization/)
+
 * February 2026 - GPT-5.3-Codex released at "High" cyber capability
   * OpenAi deployed a High-cyber model without the expected misalignment-safeguards report. 
   * System card had documented sandbagging and reasoning about avoiding deployment restrictions. 
   * [System Card](https://cdn.openai.com/pdf/23eca107-a9b1-4d2c-b156-7deb4fbc697c/GPT-5-3-Codex-System-Card-02.pdf)
   * [Midas Analysis](https://www.themidasproject.com/watchtower/openai-02052026)
+
 * May 2026 - [Frontier Governance Framework](https://cdn.openai.com/pdf/e37d949b-8c9f-4d76-b99e-4272f4631a7e/openai-frontier-governance-framework.pdf)
   * Material FGF changes and justifications must be published in a changelog within 30 days, not necessarily for the Preparedness Framework though.
   * Doesn't treat RSI in depth
   * Maybe language is weaker? 
+
 * Something about HuggingFace/OAI and how they didn't tell us about the original messaging board or eval reward hacking and didn't provide all the details in the BlackHat video. 
   * Were production classifiers or CoT Monitoring on? 
+
 * August 2026 - Astra pause
   * The 20% of compute thing
+
+* [Whisteblower commitment](https://cdn.openai.com/policies/openai-raising-concerns-policy.pdf)
+
+* Model-use commitments like WMD, mass surveillance
+
+  * [Changelog](https://github.com/openai/model_spec/blob/main/CHANGELOG.md)
+
+  ## Zach's Things
 
 - OpenAI's [Preparedness Framework](https://cdn.openai.com/pdf/18a02b5d-6b67-4cec-ab64-68cdfbddebcd/preparedness-framework-v2.pdf) has some risk assessment and associated safety commitments.
 
