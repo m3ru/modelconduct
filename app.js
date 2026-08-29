@@ -3,6 +3,8 @@ const analysisShell = document.querySelector("#company-analysis");
 const analysisContent = analysisShell.querySelector(".analysis-shell__content");
 const analysisAccent = analysisShell.querySelector(".analysis-shell__accent");
 const closeButton = analysisShell.querySelector(".analysis-close");
+const companyRail = document.querySelector(".company-rail");
+const companyRailList = companyRail.querySelector(".company-rail__list");
 const timelinePanel = document.querySelector(".timeline-panel");
 const timelineList = timelinePanel.querySelector(".timeline-list");
 const fullRecordToggle = document.querySelector("#full-record-toggle");
@@ -13,6 +15,7 @@ let fullRecordMode = new URLSearchParams(location.search).get("record") === "ful
 let recordRequest = 0;
 
 const markdownRecordCache = new Map();
+const disclosureCompanies = new Set(["anthropic", "openai"]);
 
 const genericSourceLabels = new Set([
   "claimed",
@@ -42,6 +45,60 @@ const accentColors = {
   xai: "var(--xai)",
   other: "var(--other)",
 };
+
+const companyRailItems = cards.map((card) => {
+  const company = card.dataset.company;
+  const companyName = card.querySelector(".company-card__name").textContent.trim();
+  const item = document.createElement("li");
+  const link = document.createElement("a");
+  const logo = card.querySelector(".company-logo");
+
+  link.className = "company-rail__link";
+  link.href = `#${company}`;
+  link.dataset.railCompany = company;
+  link.dataset.label = companyName;
+  link.setAttribute("aria-label", `Open ${companyName}`);
+  link.setAttribute("aria-controls", "company-analysis");
+  link.style.setProperty("--rail-accent", accentColors[company]);
+
+  if (logo) {
+    const railLogo = logo.cloneNode(true);
+    railLogo.className = "company-rail__logo";
+    railLogo.removeAttribute("width");
+    railLogo.removeAttribute("height");
+    link.append(railLogo);
+  } else {
+    const collectionMark = document.createElement("span");
+    collectionMark.className = "company-rail__mark";
+    collectionMark.textContent = "+";
+    collectionMark.setAttribute("aria-hidden", "true");
+    link.append(collectionMark);
+  }
+
+  link.addEventListener("click", (event) => {
+    event.preventDefault();
+    openCompany(company);
+  });
+  item.append(link);
+  companyRailList.append(item);
+  return { company, item, link };
+});
+
+function showCompanyRail(company) {
+  document.body.classList.add("has-active-company");
+  companyRail.hidden = false;
+  companyRailItems.forEach((railItem) => {
+    railItem.item.hidden = railItem.company === company;
+  });
+}
+
+function hideCompanyRail() {
+  document.body.classList.remove("has-active-company");
+  companyRail.hidden = true;
+  companyRailItems.forEach((railItem) => {
+    railItem.item.hidden = false;
+  });
+}
 
 const timelineSources = {
   "White House commitments": "https://bidenwhitehouse.archives.gov/wp-content/uploads/2023/07/Ensuring-Safe-Secure-and-Trustworthy-AI.pdf",
@@ -533,6 +590,9 @@ function parseMarkdownRecord(markdown, company) {
   summary.className = "analysis__summary";
   appendMarkdownInline(summary, sections[0].lines.filter((line) => line.trim()).join(" "), notes);
   commitmentList.className = "commitment-list";
+  if (disclosureCompanies.has(company)) {
+    commitmentList.classList.add("commitment-list--disclosure");
+  }
   headingWrap.append(heading);
   header.append(headingWrap, summary);
   article.append(header);
@@ -540,17 +600,32 @@ function parseMarkdownRecord(markdown, company) {
   sections.slice(1).forEach((section) => {
     if (!section.title) return;
     const isFurtherReading = section.title.toLowerCase() === "further reading";
-    const element = document.createElement(isFurtherReading ? "aside" : "section");
+    const isDisclosure = !isFurtherReading && disclosureCompanies.has(company);
+    const element = document.createElement(isFurtherReading ? "aside" : isDisclosure ? "details" : "section");
     const sectionHeading = document.createElement("h3");
-    const sectionBody = isFurtherReading ? document.createElement("div") : element;
+    const sectionBody = isFurtherReading || isDisclosure ? document.createElement("div") : element;
 
-    element.className = isFurtherReading ? "sources-box" : "commitment";
+    element.className = isFurtherReading
+      ? "sources-box"
+      : isDisclosure
+        ? "commitment commitment--disclosure"
+        : "commitment";
     if (isFurtherReading) sectionBody.className = "sources-box__content";
+    if (isDisclosure) sectionBody.className = "commitment__body";
     if (isFurtherReading) element.setAttribute("aria-label", `${title} further reading`);
     sectionHeading.textContent = section.title;
-    element.append(sectionHeading);
+
+    if (isDisclosure) {
+      const disclosureSummary = document.createElement("summary");
+      disclosureSummary.className = "commitment__summary";
+      disclosureSummary.append(sectionHeading);
+      element.append(disclosureSummary);
+    } else {
+      element.append(sectionHeading);
+    }
+
     appendMarkdownBlocks(sectionBody, section.lines, notes);
-    if (isFurtherReading) element.append(sectionBody);
+    if (isFurtherReading || isDisclosure) element.append(sectionBody);
 
     if (isFurtherReading) article.append(element);
     else commitmentList.append(element);
@@ -560,13 +635,61 @@ function parseMarkdownRecord(markdown, company) {
   return article;
 }
 
-function appendArchiveMarkdown(container, lines, notes) {
+function appendArchiveMarkdown(container, lines, notes, { disclosures = false } = {}) {
   let currentContainer = container;
+  let currentDisclosureRow = null;
   let pendingLines = [];
 
   const flush = () => {
-    appendMarkdownBlocks(currentContainer, pendingLines, notes);
+    let contentLines = pendingLines;
+
+    if (currentDisclosureRow) {
+      const metadataIndex = contentLines.findIndex((line) => line.trim());
+      const dateMatch = metadataIndex >= 0
+        ? contentLines[metadataIndex].match(/^Date:\s*(\d{4})-(\d{2})\s*$/i)
+        : null;
+      const monthIndex = dateMatch ? Number(dateMatch[2]) - 1 : -1;
+
+      if (dateMatch && monthIndex >= 0 && monthIndex < 12) {
+        const monthLabels = [
+          ["JAN", "January"],
+          ["FEB", "February"],
+          ["MAR", "March"],
+          ["APR", "April"],
+          ["MAY", "May"],
+          ["JUN", "June"],
+          ["JUL", "July"],
+          ["AUG", "August"],
+          ["SEP", "September"],
+          ["OCT", "October"],
+          ["NOV", "November"],
+          ["DEC", "December"],
+        ];
+        const [shortMonth, longMonth] = monthLabels[monthIndex];
+        const time = document.createElement("time");
+        const label = document.createElement("span");
+        const month = document.createElement("span");
+        const year = document.createElement("span");
+
+        time.className = "archive-disclosure-date";
+        time.dateTime = `${dateMatch[1]}-${dateMatch[2]}`;
+        time.setAttribute("aria-label", `${longMonth} ${dateMatch[1]}`);
+        label.className = "archive-disclosure-date__label";
+        month.className = "archive-disclosure-date__month";
+        year.className = "archive-disclosure-date__year";
+        month.textContent = shortMonth;
+        year.textContent = dateMatch[1];
+        label.append(month, year);
+        time.append(label);
+        currentDisclosureRow.classList.add("archive-disclosure-row--dated");
+        currentDisclosureRow.prepend(time);
+        contentLines = contentLines.filter((_, index) => index !== metadataIndex);
+      }
+    }
+
+    appendMarkdownBlocks(currentContainer, contentLines, notes);
     pendingLines = [];
+    currentDisclosureRow = null;
   };
 
   lines.forEach((line) => {
@@ -575,13 +698,32 @@ function appendArchiveMarkdown(container, lines, notes) {
 
     if (sectionHeading) {
       flush();
-      const section = document.createElement("section");
-      const heading = document.createElement("h3");
-      section.className = "archive-section";
-      heading.textContent = sectionHeading[1].trim();
-      section.append(heading);
-      container.append(section);
-      currentContainer = section;
+      if (disclosures) {
+        const row = document.createElement("div");
+        const disclosure = document.createElement("details");
+        const summary = document.createElement("summary");
+        const heading = document.createElement("h3");
+        const body = document.createElement("div");
+        row.className = "archive-disclosure-row";
+        disclosure.className = "commitment commitment--disclosure archive-disclosure";
+        summary.className = "commitment__summary";
+        body.className = "commitment__body";
+        heading.textContent = sectionHeading[1].trim();
+        summary.append(heading);
+        disclosure.append(summary, body);
+        row.append(disclosure);
+        container.append(row);
+        currentContainer = body;
+        currentDisclosureRow = row;
+      } else {
+        const section = document.createElement("section");
+        const heading = document.createElement("h3");
+        section.className = "archive-section";
+        heading.textContent = sectionHeading[1].trim();
+        section.append(heading);
+        container.append(section);
+        currentContainer = section;
+      }
     } else if (subsectionHeading) {
       flush();
       const heading = document.createElement("h4");
@@ -611,9 +753,14 @@ function parseFullMarkdownRecord(markdown, company) {
   heading.id = "analysis-title";
   heading.textContent = lines[titleLineIndex].replace(/^#\s+/, "").trim();
   archive.className = "archive-record";
+  if (disclosureCompanies.has(company)) {
+    archive.classList.add("archive-record--disclosure");
+  }
   headingWrap.append(heading);
   header.append(headingWrap);
-  appendArchiveMarkdown(archive, lines.slice(titleLineIndex + 1), notes);
+  appendArchiveMarkdown(archive, lines.slice(titleLineIndex + 1), notes, {
+    disclosures: disclosureCompanies.has(company),
+  });
   article.append(header, archive);
   return article;
 }
@@ -892,6 +1039,7 @@ async function openCompany(company, options = {}) {
   analysisAccent.style.background = accentColors[company];
   analysisShell.hidden = false;
   activeCompany = company;
+  showCompanyRail(company);
   enhanceSources(company);
   bindReferences();
   renderTimeline(company);
@@ -902,7 +1050,8 @@ async function openCompany(company, options = {}) {
 
   if (options.scroll !== false) {
     requestAnimationFrame(() => {
-      analysisShell.scrollIntoView({ behavior: "auto", block: "start" });
+      const scrollTarget = matchMedia("(max-width: 1040px)").matches ? companyRail : analysisShell;
+      scrollTarget.scrollIntoView({ behavior: "auto", block: "start" });
     });
   }
 }
@@ -936,6 +1085,7 @@ function closeCompany({ restoreFocus = true } = {}) {
   analysisShell.hidden = true;
   analysisContent.replaceChildren();
   activeCompany = null;
+  hideCompanyRail();
   renderTimeline();
   history.replaceState(null, "", `${location.pathname}${location.search}#companies`);
   if (restoreFocus) activeCard?.focus();

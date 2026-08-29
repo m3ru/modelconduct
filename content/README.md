@@ -26,11 +26,25 @@ hover notes. Their structure is even more direct:
 
 - `# Company name` becomes the large company heading.
 - Ordinary paragraphs and lists appear in order in the long record.
-- `## Heading` creates a full-record section.
+- For Anthropic and OpenAI, each `## Heading` becomes a collapsed full-record
+  row and everything below it is revealed on click.
+- For those collapsed rows, an optional `Date: YYYY-MM` line immediately below
+  the heading becomes the date rail and is not shown in the expanded text.
+- For the other companies, `## Heading` creates a normal full-record section.
 - `### Heading` creates a smaller heading within that section.
 
 In either kind of record, do not manually add citation numbers or edit the
 source drawer. The site creates both from the links in the Markdown.
+
+For example:
+
+```markdown
+## Responsible Scaling Policy v3
+
+Date: 2026-02
+
+The full entry begins here.
+```
 
 ## Optional hover notes
 

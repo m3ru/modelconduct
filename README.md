@@ -35,8 +35,14 @@ now editable in exactly the same way.
   one combined “Other” collection.
 - A compact right rail starts with six curated, opinionated commitment events.
   Selecting a company replaces it with that company’s own timeline.
-- Opening a card displays one analysis panel below the directory. Opening a
-  different card replaces that panel.
+- Opening a card replaces the directory with a dedicated record view. The
+  other companies become a compact logo rail beside the record; selecting a
+  logo swaps records, and closing the record restores the directory.
+- As a disclosure-layout prototype, the concise Anthropic and OpenAI records
+  show one collapsed row per commitment; selecting a row reveals its Markdown
+  content without animation.
+- The Anthropic and OpenAI `Full record` views use the same disclosure layout:
+  each `##` heading in `content/full/` becomes one collapsed row.
 - The small `Dev` switch in the top-right changes between the formatted current
   view and a `Full record` view containing Zach's complete original commentary,
   links, and footnotes for the selected company.
