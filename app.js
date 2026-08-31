@@ -44,6 +44,22 @@ const accentColors = {
   other: "var(--other)",
 };
 
+const railHomeItem = document.createElement("li");
+const railHomeLink = document.createElement("a");
+
+railHomeItem.className = "company-rail__home";
+railHomeLink.className = "company-rail__link company-rail__link--home";
+railHomeLink.href = "#companies";
+railHomeLink.dataset.label = "All companies";
+railHomeLink.setAttribute("aria-label", "Back to all companies");
+railHomeLink.innerHTML = '<svg class="company-rail__home-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3.5" y="3.5" width="7.6" height="7.6" rx="1.5"/><rect x="12.9" y="3.5" width="7.6" height="7.6" rx="1.5"/><rect x="3.5" y="12.9" width="7.6" height="7.6" rx="1.5"/><rect x="12.9" y="12.9" width="7.6" height="7.6" rx="1.5"/></svg>';
+railHomeLink.addEventListener("click", (event) => {
+  event.preventDefault();
+  closeCompany();
+});
+railHomeItem.append(railHomeLink);
+companyRailList.append(railHomeItem);
+
 const companyRailItems = cards.map((card) => {
   const company = card.dataset.company;
   const companyName = card.querySelector(".company-card__name").textContent.trim();
@@ -1065,7 +1081,8 @@ async function openCompany(company, options = {}) {
   if (options.scroll !== false) {
     requestAnimationFrame(() => {
       const scrollTarget = matchMedia("(max-width: 1040px)").matches ? companyRail : analysisShell;
-      scrollTarget.scrollIntoView({ behavior: "auto", block: "start" });
+      const top = scrollTarget.getBoundingClientRect().top + window.scrollY - 24;
+      window.scrollTo({ top: Math.max(0, top), behavior: "auto" });
     });
   }
 }

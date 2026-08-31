@@ -51,6 +51,7 @@ html {
 }
 
 body {
+  --layout-width: min(1320px, calc(100% - clamp(48px, 8vw, 120px)));
   margin: 0;
   background: var(--paper);
   color: var(--ink);
@@ -109,7 +110,7 @@ a:hover {
 
 .page-layout {
   display: grid;
-  width: min(1320px, calc(100% - clamp(48px, 8vw, 120px)));
+  width: var(--layout-width);
   margin: 0 auto;
   overflow: clip;
   grid-template-columns: minmax(0, 3fr) minmax(300px, 2fr);
@@ -121,16 +122,22 @@ a:hover {
   align-items: start;
 }
 
+body.has-active-company {
+  --layout-width: min(1440px, calc(100% - clamp(48px, 7vw, 112px)));
+}
+
 body.has-active-company .page-layout {
-  width: min(1440px, calc(100% - clamp(48px, 7vw, 112px)));
   padding-top: 24px;
   grid-template-columns: 64px minmax(0, 3fr) minmax(300px, 2fr);
   grid-template-areas: "rail analysis timeline";
   column-gap: clamp(24px, 3vw, 46px);
 }
 
+body[data-record-mode="full"] {
+  --layout-width: min(940px, calc(100% - clamp(48px, 8vw, 120px)));
+}
+
 body[data-record-mode="full"] .page-layout {
-  width: min(940px, calc(100% - clamp(48px, 8vw, 120px)));
   grid-template-columns: minmax(0, 1fr);
   grid-template-areas:
     "hero"
@@ -139,8 +146,11 @@ body[data-record-mode="full"] .page-layout {
   column-gap: 0;
 }
 
+body[data-record-mode="full"].has-active-company {
+  --layout-width: min(1080px, calc(100% - clamp(48px, 7vw, 112px)));
+}
+
 body[data-record-mode="full"].has-active-company .page-layout {
-  width: min(1080px, calc(100% - clamp(48px, 7vw, 112px)));
   grid-template-columns: 64px minmax(0, 1fr);
   grid-template-areas: "rail analysis";
   column-gap: clamp(24px, 3vw, 46px);
@@ -165,7 +175,7 @@ body.has-active-company .directory {
 
 .hero {
   grid-area: hero;
-  padding: 72px 0 66px;
+  padding: 42px 0 30px;
   text-align: left;
 }
 
@@ -211,9 +221,13 @@ body.has-active-company .directory {
   display: grid;
   margin: 0;
   padding: 0;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
   list-style: none;
+}
+
+.company-grid > li:last-child {
+  grid-column: 1 / -1;
 }
 
 .company-grid > li {
@@ -222,9 +236,13 @@ body.has-active-company .directory {
 
 .company-card {
   --company-color: var(--other);
+  --card-shade: #0d141b;
+  --card-ink: #ffffff;
+  --card-muted: rgba(255, 255, 255, 0.8);
+  --card-accent: rgba(255, 255, 255, 0.82);
   position: relative;
   display: flex;
-  min-height: 218px;
+  min-height: 196px;
   width: 100%;
   padding: 21px 21px 20px;
   overflow: hidden;
@@ -235,10 +253,10 @@ body.has-active-company .directory {
   background:
     linear-gradient(
       145deg,
-      color-mix(in srgb, var(--company-color) 8%, var(--surface)),
-      color-mix(in srgb, var(--company-color) 2%, var(--surface)) 68%
+      color-mix(in srgb, color-mix(in srgb, var(--company-color) 86%, var(--card-shade)) 92%, transparent),
+      color-mix(in srgb, color-mix(in srgb, var(--company-color) 66%, var(--card-shade)) 92%, transparent) 68%
     );
-  color: var(--ink);
+  color: var(--card-ink);
   font: inherit;
   text-align: left;
   text-decoration: none;
@@ -247,7 +265,7 @@ body.has-active-company .directory {
 }
 
 .company-card:hover {
-  color: var(--ink);
+  color: var(--card-ink);
   text-decoration: none;
 }
 
@@ -257,10 +275,10 @@ body.has-active-company .directory {
   background:
     linear-gradient(
       145deg,
-      color-mix(in srgb, var(--company-color) 12%, var(--surface)),
-      color-mix(in srgb, var(--company-color) 4%, var(--surface)) 68%
+      color-mix(in srgb, color-mix(in srgb, var(--company-color) 92%, var(--card-shade)) 92%, transparent),
+      color-mix(in srgb, color-mix(in srgb, var(--company-color) 76%, var(--card-shade)) 92%, transparent) 68%
     );
-  color: var(--ink);
+  color: var(--card-ink);
 }
 
 .company-card--anthropic { --company-color: var(--anthropic); }
@@ -270,6 +288,10 @@ body.has-active-company .directory {
 .company-card--meta { --company-color: var(--meta); }
 .company-card--xai { --company-color: var(--xai); }
 .company-card--other { --company-color: var(--other); }
+
+.company-grid .company-card--other {
+  min-height: 0;
+}
 
 .company-card__topline {
   display: flex;
@@ -287,15 +309,17 @@ body.has-active-company .directory {
   object-fit: contain;
 }
 
-.collection-mark {
-  display: grid;
-  width: 100%;
-  height: 100%;
-  place-items: center;
-  color: var(--other);
-  font-size: 25px;
-  font-weight: 300;
-  line-height: 1;
+.company-card--google .company-logo,
+.company-card--microsoft .company-logo {
+  background: #ffffff;
+}
+
+.company-card--google .company-logo {
+  padding: 5px;
+}
+
+.company-card--microsoft .company-logo {
+  padding: 6px;
 }
 
 .company-card__name {
@@ -311,7 +335,7 @@ body.has-active-company .directory {
   max-width: 33ch;
   margin: 0;
   padding: 0;
-  color: var(--muted);
+  color: var(--card-muted);
   font-family: var(--sans);
   font-size: 14px;
   font-weight: 300;
@@ -329,7 +353,7 @@ body.has-active-company .directory {
   position: absolute;
   top: 0;
   left: 0;
-  color: var(--company-color);
+  color: var(--card-accent);
   content: "•";
 }
 
@@ -358,6 +382,22 @@ body.has-active-company .directory {
   justify-items: center;
   gap: 18px;
   list-style: none;
+}
+
+.company-rail__link--home {
+  --rail-accent: var(--ink);
+  color: var(--muted);
+}
+
+.company-rail__link--home:hover,
+.company-rail__link--home:focus-visible {
+  color: var(--ink);
+}
+
+.company-rail__home-icon {
+  display: block;
+  width: 32px;
+  height: 32px;
 }
 
 .company-rail__link {
@@ -1180,8 +1220,11 @@ body.has-active-company .timeline-panel {
 }
 
 @media (max-width: 1040px) {
+  body {
+    --layout-width: min(760px, calc(100% - 48px));
+  }
+
   .page-layout {
-    width: min(760px, calc(100% - 48px));
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
       "hero"
@@ -1192,7 +1235,6 @@ body.has-active-company .timeline-panel {
   }
 
   body.has-active-company .page-layout {
-    width: min(760px, calc(100% - 48px));
     padding-top: 54px;
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
@@ -1203,7 +1245,6 @@ body.has-active-company .timeline-panel {
   }
 
   body[data-record-mode="full"] .page-layout {
-    width: min(760px, calc(100% - 48px));
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
       "hero"
@@ -1212,7 +1253,6 @@ body.has-active-company .timeline-panel {
   }
 
   body[data-record-mode="full"].has-active-company .page-layout {
-    width: min(760px, calc(100% - 48px));
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
       "rail"
@@ -1241,7 +1281,8 @@ body.has-active-company .timeline-panel {
     display: none;
   }
 
-  body.has-active-company .company-rail__logo {
+  body.has-active-company .company-rail__logo,
+  body.has-active-company .company-rail__home-icon {
     width: 29px;
     height: 29px;
   }
@@ -1261,6 +1302,10 @@ body.has-active-company .timeline-panel {
 }
 
 @media (max-width: 900px) {
+  .company-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .section-heading,
   .analysis__header {
     grid-template-columns: 1fr;
@@ -1285,22 +1330,16 @@ body.has-active-company .timeline-panel {
 }
 
 @media (max-width: 680px) {
-  .page-layout {
-    width: calc(100% - 28px);
+  body {
+    --layout-width: calc(100% - 28px);
   }
 
   body.has-active-company .page-layout {
-    width: calc(100% - 28px);
     padding-top: 54px;
   }
 
-  body[data-record-mode="full"] .page-layout,
-  body[data-record-mode="full"].has-active-company .page-layout {
-    width: calc(100% - 28px);
-  }
-
   .hero {
-    padding: 55px 0 48px;
+    padding: 34px 0 24px;
   }
 
   .hero h1 {
@@ -1329,7 +1368,7 @@ body.has-active-company .timeline-panel {
   }
 
   .company-card {
-    min-height: 192px;
+    min-height: 174px;
   }
 
   .timeline-panel {
