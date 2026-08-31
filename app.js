@@ -82,20 +82,26 @@ const companyRailItems = cards.map((card) => {
   return { company, item, link };
 });
 
+function setRailActive(company) {
+  companyRailItems.forEach((railItem) => {
+    const isActive = railItem.company === company;
+    railItem.item.hidden = false;
+    railItem.link.classList.toggle("company-rail__link--active", isActive);
+    if (isActive) railItem.link.setAttribute("aria-current", "true");
+    else railItem.link.removeAttribute("aria-current");
+  });
+}
+
 function showCompanyRail(company) {
   document.body.classList.add("has-active-company");
   companyRail.hidden = false;
-  companyRailItems.forEach((railItem) => {
-    railItem.item.hidden = railItem.company === company;
-  });
+  setRailActive(company);
 }
 
 function hideCompanyRail() {
   document.body.classList.remove("has-active-company");
   companyRail.hidden = true;
-  companyRailItems.forEach((railItem) => {
-    railItem.item.hidden = false;
-  });
+  setRailActive(null);
 }
 
 const timelineSources = {

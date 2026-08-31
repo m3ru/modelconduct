@@ -379,6 +379,28 @@ body.has-active-company .directory {
   text-decoration: none;
 }
 
+.company-rail__link--active {
+  background: color-mix(in srgb, var(--rail-accent) 16%, var(--surface));
+  box-shadow: inset 0 0 0 1.5px var(--rail-accent);
+}
+
+.company-rail__link--active:hover,
+.company-rail__link--active:focus-visible {
+  background: color-mix(in srgb, var(--rail-accent) 22%, var(--surface));
+}
+
+body.has-active-company .company-rail__link:not(.company-rail__link--active) .company-rail__logo,
+body.has-active-company .company-rail__link:not(.company-rail__link--active) .company-rail__mark {
+  opacity: 0.55;
+}
+
+.company-rail__link:hover .company-rail__logo,
+.company-rail__link:focus-visible .company-rail__logo,
+.company-rail__link:hover .company-rail__mark,
+.company-rail__link:focus-visible .company-rail__mark {
+  opacity: 1;
+}
+
 .company-rail__link::after {
   position: absolute;
   z-index: 25;
