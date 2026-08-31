@@ -17,11 +17,10 @@ Then open <http://127.0.0.1:4173>.
 
 ## Edit company content
 
-Both record views come from Markdown. The concise formatted records are the
-company files in `content/`, and the archival records shown by the `Full record`
-switch are in `content/full/`. Edit the relevant file, save it, and refresh the
-browser; there is no build command. `content/README.md` documents the small
-formatting convention.
+Both record views come from Markdown. The full records shown by default are in
+`content/full/`, and the concise developer records are the company files in
+`content/`. Edit the relevant file, save it, and refresh the browser; there is
+no build command. `content/README.md` documents the small formatting convention.
 
 In short, the `#` heading is the company name, the first paragraph is its
 introduction, and every `##` heading becomes a commitment card. Ordinary
@@ -33,8 +32,9 @@ now editable in exactly the same way.
 
 - Seven large summary cards provide the entry points: six major companies and
   one combined “Other” collection.
-- A compact right rail starts with six curated, opinionated commitment events.
-  Selecting a company replaces it with that company’s own timeline.
+- In the developer-only concise view, a compact right rail starts with six
+  curated commitment events. Selecting a company replaces it with that
+  company’s own timeline.
 - Opening a card replaces the directory with a dedicated record view. The
   other companies become a compact logo rail beside the record; selecting a
   logo swaps records, and closing the record restores the directory.
@@ -43,11 +43,9 @@ now editable in exactly the same way.
   content without animation.
 - The Anthropic and OpenAI `Full record` views use the same disclosure layout:
   each `##` heading in `content/full/` becomes one collapsed row.
-- The small `Dev` switch in the top-right changes between the formatted current
-  view and a `Full record` view containing Zach's complete original commentary,
-  links, and footnotes for the selected company.
-- Full-record mode is shareable with `?record=full`, such as
-  `?record=full#anthropic`.
+- Full-record mode is the public default and does not show the timeline.
+- The concise view remains available for development with `?record=current`,
+  such as `?record=current#anthropic`.
 - Each section has a direct URL fragment, such as `#openai` or `#anthropic`.
 - Each open record ends with a collapsed, deduplicated source list. Numbered
   inline citations reveal the matching source; citation and permanent-link

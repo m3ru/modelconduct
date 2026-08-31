@@ -3,8 +3,9 @@
 Each company has two Markdown files. Edit a file, save it, and refresh the
 page. There is no build command.
 
-- The concise formatted records are the company files directly in `content/`.
-- The archival records behind the `Full record` switch are in `content/full/`.
+- The full records shown by default are in `content/full/`.
+- The concise developer records are the company files directly in `content/`
+  and can be viewed with `?record=current`.
 
 ## Concise record mapping
 

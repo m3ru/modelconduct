@@ -107,80 +107,6 @@ a:hover {
   transform: translateY(0);
 }
 
-.dev-toggle {
-  position: fixed;
-  z-index: 90;
-  top: 16px;
-  right: 18px;
-  display: inline-flex;
-  min-height: 30px;
-  padding: 6px 9px;
-  align-items: center;
-  gap: 7px;
-  border: 1px solid var(--line-dark);
-  border-radius: 3px;
-  background: rgba(247, 246, 242, 0.94);
-  color: var(--muted);
-  font-size: 10.5px;
-  line-height: 1;
-  cursor: pointer;
-  backdrop-filter: blur(7px);
-}
-
-.dev-toggle__name {
-  color: var(--ink);
-  font-weight: 700;
-}
-
-.dev-toggle__input {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
-.dev-toggle__track {
-  position: relative;
-  display: block;
-  width: 25px;
-  height: 14px;
-  border: 1px solid #aeb3b0;
-  border-radius: 999px;
-  background: #e7e7e3;
-}
-
-.dev-toggle__thumb {
-  position: absolute;
-  top: 2px;
-  left: 2px;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #777f84;
-}
-
-.dev-toggle__input:checked + .dev-toggle__track {
-  border-color: var(--ink);
-  background: var(--ink);
-}
-
-.dev-toggle__input:checked + .dev-toggle__track .dev-toggle__thumb {
-  background: var(--paper);
-  transform: translateX(11px);
-}
-
-.dev-toggle__input:focus-visible + .dev-toggle__track {
-  outline: 3px solid rgba(11, 102, 195, 0.46);
-  outline-offset: 3px;
-}
-
-.dev-toggle__state {
-  min-width: 50px;
-}
-
 .page-layout {
   display: grid;
   width: min(1320px, calc(100% - clamp(48px, 8vw, 120px)));
@@ -201,6 +127,27 @@ body.has-active-company .page-layout {
   grid-template-columns: 64px minmax(0, 3fr) minmax(300px, 2fr);
   grid-template-areas: "rail analysis timeline";
   column-gap: clamp(24px, 3vw, 46px);
+}
+
+body[data-record-mode="full"] .page-layout {
+  width: min(940px, calc(100% - clamp(48px, 8vw, 120px)));
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "hero"
+    "directory"
+    "analysis";
+  column-gap: 0;
+}
+
+body[data-record-mode="full"].has-active-company .page-layout {
+  width: min(1080px, calc(100% - clamp(48px, 7vw, 112px)));
+  grid-template-columns: 64px minmax(0, 1fr);
+  grid-template-areas: "rail analysis";
+  column-gap: clamp(24px, 3vw, 46px);
+}
+
+body[data-record-mode="full"] .timeline-panel {
+  display: none;
 }
 
 body.has-active-company .hero,
@@ -1233,6 +1180,23 @@ body.has-active-company .timeline-panel {
     row-gap: 0;
   }
 
+  body[data-record-mode="full"] .page-layout {
+    width: min(760px, calc(100% - 48px));
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "hero"
+      "directory"
+      "analysis";
+  }
+
+  body[data-record-mode="full"].has-active-company .page-layout {
+    width: min(760px, calc(100% - 48px));
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "rail"
+      "analysis";
+  }
+
   body.has-active-company .company-rail {
     position: static;
     padding: 0 0 18px;
@@ -1299,11 +1263,6 @@ body.has-active-company .timeline-panel {
 }
 
 @media (max-width: 680px) {
-  .dev-toggle {
-    top: 10px;
-    right: 10px;
-  }
-
   .page-layout {
     width: calc(100% - 28px);
   }
@@ -1311,6 +1270,11 @@ body.has-active-company .timeline-panel {
   body.has-active-company .page-layout {
     width: calc(100% - 28px);
     padding-top: 54px;
+  }
+
+  body[data-record-mode="full"] .page-layout,
+  body[data-record-mode="full"].has-active-company .page-layout {
+    width: calc(100% - 28px);
   }
 
   .hero {

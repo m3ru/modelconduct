@@ -11,17 +11,8 @@
     <link rel="stylesheet" href="styles.css">
     <script src="app.js" defer></script>
   </head>
-  <body>
+  <body data-record-mode="full">
     <a class="skip-link" href="#main">Skip to content</a>
-
-    <label class="dev-toggle">
-      <span class="dev-toggle__name">Dev</span>
-      <input class="dev-toggle__input" id="full-record-toggle" type="checkbox">
-      <span class="dev-toggle__track" aria-hidden="true">
-        <span class="dev-toggle__thumb"></span>
-      </span>
-      <span class="dev-toggle__state">Current</span>
-    </label>
 
     <main class="page-layout" id="main">
       <section class="hero" aria-labelledby="page-title">
@@ -190,7 +181,7 @@
         <ul class="company-rail__list"></ul>
       </nav>
 
-      <aside class="timeline-panel" aria-labelledby="timeline-title" aria-live="polite">
+      <aside class="timeline-panel" aria-labelledby="timeline-title" aria-live="polite" hidden>
         <div class="timeline-panel__sticky">
           <header class="timeline-panel__header">
             <h2 id="timeline-title">Timeline</h2>

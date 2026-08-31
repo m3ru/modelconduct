@@ -7,11 +7,9 @@ const companyRail = document.querySelector(".company-rail");
 const companyRailList = companyRail.querySelector(".company-rail__list");
 const timelinePanel = document.querySelector(".timeline-panel");
 const timelineList = timelinePanel.querySelector(".timeline-list");
-const fullRecordToggle = document.querySelector("#full-record-toggle");
-const fullRecordState = document.querySelector(".dev-toggle__state");
 
 let activeCompany = null;
-let fullRecordMode = new URLSearchParams(location.search).get("record") === "full";
+let fullRecordMode = new URLSearchParams(location.search).get("record") !== "current";
 let recordRequest = 0;
 
 const markdownRecordCache = new Map();
@@ -1055,7 +1053,7 @@ async function openCompany(company, options = {}) {
   renderTimeline(company);
 
   if (options.updateHash !== false) {
-    history.replaceState(null, "", `#${company}`);
+    history.replaceState(null, "", `${location.pathname}${location.search}#${company}`);
   }
 
   if (options.scroll !== false) {
@@ -1066,21 +1064,10 @@ async function openCompany(company, options = {}) {
   }
 }
 
-function setFullRecordMode(enabled, { updateUrl = true } = {}) {
+function setFullRecordMode(enabled) {
   fullRecordMode = enabled;
-  fullRecordToggle.checked = enabled;
-  fullRecordState.textContent = enabled ? "Full record" : "Current";
   document.body.dataset.recordMode = enabled ? "full" : "current";
-
-  if (updateUrl) {
-    const url = new URL(location.href);
-    if (enabled) {
-      url.searchParams.set("record", "full");
-    } else {
-      url.searchParams.delete("record");
-    }
-    history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
-  }
+  timelinePanel.hidden = enabled;
 
   if (activeCompany) {
     openCompany(activeCompany, { scroll: false, updateHash: false });
@@ -1109,9 +1096,6 @@ cards.forEach((card) => {
 });
 
 closeButton.addEventListener("click", () => closeCompany());
-fullRecordToggle.addEventListener("change", () => {
-  setFullRecordMode(fullRecordToggle.checked);
-});
 
 document.addEventListener("click", (event) => {
   if (!event.target.closest(".ref")) closeReferences();
@@ -1127,7 +1111,7 @@ document.addEventListener("keydown", (event) => {
 });
 
 const initialCompany = location.hash.slice(1);
-setFullRecordMode(fullRecordMode, { updateUrl: false });
+setFullRecordMode(fullRecordMode);
 if (accentColors[initialCompany]) {
   openCompany(initialCompany, { scroll: false, updateHash: false });
 } else {
