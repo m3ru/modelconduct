@@ -1120,6 +1120,21 @@ cards.forEach((card) => {
 
 closeButton.addEventListener("click", () => closeCompany());
 
+const analysisScroller = analysisShell.querySelector(".analysis-shell__content");
+
+window.addEventListener("wheel", (event) => {
+  if (analysisShell.hidden || event.ctrlKey) return;
+  if (!matchMedia("(min-width: 1041px)").matches) return;
+
+  const target = event.target instanceof Element ? event.target : null;
+  if (target?.closest(".analysis-shell") || target?.closest(".timeline-panel")) return;
+  if (analysisScroller.scrollHeight <= analysisScroller.clientHeight) return;
+
+  const step = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? analysisScroller.clientHeight : 1;
+  analysisScroller.scrollTop += event.deltaY * step;
+  event.preventDefault();
+}, { passive: false });
+
 document.addEventListener("click", (event) => {
   if (!event.target.closest(".ref")) closeReferences();
 });

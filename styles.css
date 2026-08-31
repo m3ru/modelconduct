@@ -1219,6 +1219,37 @@ body.has-active-company .timeline-panel {
   pointer-events: auto;
 }
 
+@media (min-width: 1041px) {
+  .analysis-shell {
+    position: sticky;
+    top: 24px;
+    display: flex;
+    max-height: calc(100vh - 48px);
+    flex-direction: column;
+    margin-bottom: 24px;
+    overflow: hidden;
+  }
+
+  .analysis-shell__content {
+    min-height: 0;
+    flex: 1;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .analysis {
+    padding-top: 0;
+  }
+
+  .analysis__header {
+    position: sticky;
+    z-index: 6;
+    top: 0;
+    padding-top: 40px;
+    background: var(--surface);
+  }
+}
+
 @media (max-width: 1040px) {
   body {
     --layout-width: min(760px, calc(100% - 48px));

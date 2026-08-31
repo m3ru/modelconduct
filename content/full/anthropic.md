@@ -82,8 +82,6 @@ Anthropic's [Long-Term Benefit Trust](https://www.anthropic.com/news/the-long-te
 
 See also [Core Views on AI Safety](https://www.anthropic.com/news/core-views-on-ai-safety) (a discussion of Anthropic's views and their implications). See also [Our response to the UK Government's internal AI safety policy enquiries](https://www.anthropic.com/uk-government-internal-ai-safety-policy-response) (a summary of some policies). Anthropic [shared](https://www-cdn.anthropic.com/fed9cc193a14b84131812372d8d5857f8f304c52/Model_Card_Claude_3_Addendum.pdf#page=6) Claude 3.5 Sonnet with the UK AI Safety Institute and METR before deployment.
 
-See also [Voluntary Commitments](https://www.anthropic.com/transparency/voluntary-commitments).
-
 [^note-1]: **Long-Term Benefit Trust timeline**
   2023 Mar 31: Anthropic amends its certificate of incorporation to add the LTBT part
   2023 Sep 6: LTBT gets power to pick a board member
