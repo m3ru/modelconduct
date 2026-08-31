@@ -434,7 +434,7 @@ function markdownReference(noteId, noteLines) {
 }
 
 function appendMarkdownInline(container, text, notes) {
-  const tokenPattern = /\[\^([\w-]+)\]|\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*|`([^`]+)`/g;
+  const tokenPattern = /\[\^([\w-]+)\]|\[([^\]]+)\]\(([^)]+)\)|\*\*\*([^*]+)\*\*\*|\*\*([^*]+)\*\*|\*([^*]+)\*|`([^`]+)`/g;
   let cursor = 0;
   let match;
 
@@ -446,15 +446,25 @@ function appendMarkdownInline(container, text, notes) {
     } else if (match[2]) {
       const link = document.createElement("a");
       link.href = match[3].trim();
-      link.textContent = match[2];
+      appendMarkdownInline(link, match[2], notes);
       container.append(link);
     } else if (match[4]) {
       const strong = document.createElement("strong");
-      strong.textContent = match[4];
+      const emphasis = document.createElement("em");
+      emphasis.textContent = match[4];
+      strong.append(emphasis);
       container.append(strong);
     } else if (match[5]) {
+      const strong = document.createElement("strong");
+      strong.textContent = match[5];
+      container.append(strong);
+    } else if (match[6]) {
+      const emphasis = document.createElement("em");
+      emphasis.textContent = match[6];
+      container.append(emphasis);
+    } else if (match[7]) {
       const code = document.createElement("code");
-      code.textContent = match[5];
+      code.textContent = match[7];
       container.append(code);
     }
 
