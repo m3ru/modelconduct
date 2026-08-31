@@ -64,28 +64,6 @@ Anthropic [clearly stated](https://www.anthropic.com/news/statement-department-o
 - *The Department of War has stated they will only contract with AI companies who accede to “any lawful use” and remove safeguards in the cases mentioned above … we cannot in good conscience accede to their request.*
 - *We remain ready to continue our work to support the national security of the United States.*
 
-## Claude’s Constitution
-
-[*Claude’s Constitution*](https://www.anthropic.com/constitution) is Anthropic’s model specification, which defines how Claude should behave, what values it should ascribe to, and the final authority on Anthropic’s vision for Claude. Claude is directly trained on this document in order to internalize the content, though we are uncertain how robust or deeply instilled the constitution is.
-
-*Amanda Askell is the primary author and wrote the majority of the text. Joe Carlsmith wrote significant parts of many sections and played a core role in revising the text. Chris Olah, Jared Kaplan, and Holden Karnofsky made significant contributions to its content and development.*
-
-## Project Glasswing
-
-Date: 2026-04
-
-[*Project Glasswing*](https://www.anthropic.com/glasswing) is Anthropic’s initiative [launched April 7th, 2026] that provides access to Claude Mythos Preview, Anthropic’s most capable internal model at time of announcement, to roughly 50 industry partners to accelerate defensive cybersecurity at organizations that “build or maintain critical software infrastructure”. On June 2nd, 2026, Anthropic announced that they would be [extending Project Glasswing](https://www.anthropic.com/news/expanding-project-glasswing) to approximately 150 more industry partners across 15 countries. This also requires the Glasswing companies to disclose vulnerabilities and Anthropic to publish detailed reports on how security should evolve with AI progress.
-
-### Specific Commitments / Statements
-
-- Anthropic is committing up to $100M in usage credits for Mythos Preview across these efforts, as well as $4M in direct donations to open-source security organizations.
-  - Anthropic’s commitment of $100M in model usage credits to Project Glasswing and additional participants will cover substantial usage throughout this research preview. Afterward, Claude Mythos Preview will be available to participants at $25/$125 per million input/output tokens (participants can access the model on the Claude API, Amazon Bedrock, Google Cloud’s Vertex AI, and Microsoft Foundry).
-  - In addition to our commitment of model usage credits, we’ve donated $2.5M to Alpha-Omega and OpenSSF through the Linux Foundation, and $1.5M to the Apache Software Foundation
-- Partners will, to the extent they’re able, share information and best practices with each other; within 90 days, Anthropic will report publicly on what we’ve learned, as well as the vulnerabilities fixed and improvements made that can be disclosed. We will also collaborate with leading security organizations to produce a set of practical recommendations for how security practices should evolve in the AI era. This will potentially include:
-  - Vulnerability disclosure processes; Software update processes; Open-source and supply-chain security; Software development lifecycle and secure-by-design practices; Standards for regulated industries; Triage scaling and automation; and Patching automation.
-  - Anthropic’s [**coordinated vulnerability disclosure process**](https://www.anthropic.com/coordinated-vulnerability-disclosure) details exactly the way they operationalize disclosing software vulnerabilities.
-  - [D]isclosed vulnerabilities are a lagging indicator of the accelerating frontier of AI models’ cyber capabilities: we’re not yet at the point where we can fully detail our partners’ findings with Mythos Preview without putting end users at risk. Instead, we provide illustrative examples of the model’s performance, along with aggregate statistics on our progress to date. **Once patches for the vulnerabilities that Mythos Preview has discovered are widely deployed, we’ll provide much more detail about what we’ve learned.**
-
 ## Previous record: public-frontier commitment
 
 Anthropic once gave some people the impression that they planned to not release models that push the frontier of publicly available models. In particular, [CEO Dario Amodei gave Dustin Moskovitz the impression that Anthropic committed "to not meaningfully advance the frontier with a launch."](https://www.lesswrong.com/posts/JbE7KynwshwkXPJAJ/anthropic-release-claude-3-claims-greater-than-gpt-4?commentId=JhBNSujBa3c78Epdn) Anthropic has not clarified this commitment, even after their [Claude 3](https://www.anthropic.com/news/claude-3-family) launch resulted in [confusion about whether this commitment ever existed and what their current status is](https://www.lesswrong.com/posts/JbE7KynwshwkXPJAJ/anthropic-release-claude-3-claims-greater-than-gpt-4#hwWB4yJyEGhEWud8C).
