@@ -3,188 +3,123 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta
-      name="description"
-      content="A prototype redesign of AI Lab Watch's commitments tracker."
-    >
-    <title>Commitments · AI Lab Watch</title>
+    <meta name="description" content="Explore AI companies’ public commitments on safety and extreme risks, with context and links to the original sources.">
+    <meta name="theme-color" content="#faf9f6">
+    <title>AI safety commitments</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="assets/fonts/HelveticaNeue-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="styles.css">
     <script src="app.js" defer></script>
   </head>
   <body data-record-mode="full">
     <a class="skip-link" href="#main">Skip to content</a>
-
-    <main class="page-layout" id="main">
+    <main class="page-layout" id="main" tabindex="-1">
       <section class="hero" aria-labelledby="page-title">
         <h1 id="page-title">Commitments</h1>
-        <p class="hero__lede">
-          This page collects AI companies' commitments relevant to AI safety and extreme risks.
-        </p>
+        <p class="hero__lede">This page collects AI companies' commitments relevant to AI safety and extreme risks.</p>
       </section>
 
-      <section class="directory" id="companies" aria-label="Select a company">
+      <section class="directory" id="companies" aria-label="Companies">
+        <div class="directory-columns" aria-hidden="true"><span>Company</span><span>In the record</span></div>
         <ul class="company-grid">
           <li>
-          <a
-            class="company-card company-card--anthropic"
-            href="#anthropic"
-            data-company="anthropic"
-            aria-expanded="false"
-            aria-controls="company-analysis"
-          >
-            <span class="company-card__topline">
-              <img class="company-logo" src="https://www.google.com/s2/favicons?domain=anthropic.com&amp;sz=128" width="48" height="48" alt="">
-            </span>
-            <span class="company-card__name">Anthropic</span>
-            <ul class="company-card__summary">
-              <li>Responsible Scaling Policy v3.4</li>
-              <li>Frontier Safety Roadmap</li>
-              <li>Risk reports and system cards</li>
-            </ul>
-          </a>
+            <a class="company-card company-card--anthropic" href="#anthropic" data-company="anthropic" aria-expanded="false" aria-controls="company-analysis">
+              <span class="company-card__identity">
+                <span class="company-card__topline"><img class="company-logo" src="assets/logos/anthropic.png" width="28" height="28" alt=""></span>
+                <span class="company-card__name">Anthropic</span>
+              </span>
+              <span class="company-card__summary">Responsible Scaling Policy; Frontier Safety Roadmap; military use red lines</span>
+              <span class="company-card__arrow" aria-hidden="true">→</span>
+            </a>
           </li>
           <li>
-          <a
-            class="company-card company-card--openai"
-            href="#openai"
-            data-company="openai"
-            aria-expanded="false"
-            aria-controls="company-analysis"
-          >
-            <span class="company-card__topline">
-              <img class="company-logo" src="https://www.google.com/s2/favicons?domain=openai.com&amp;sz=128" width="48" height="48" alt="">
-            </span>
-            <span class="company-card__name">OpenAI</span>
-            <ul class="company-card__summary">
-              <li>Preparedness Framework v2</li>
-              <li>Frontier Governance Framework</li>
-              <li>System cards and safeguards reports</li>
-            </ul>
-          </a>
+            <a class="company-card company-card--openai" href="#openai" data-company="openai" aria-expanded="false" aria-controls="company-analysis">
+              <span class="company-card__identity">
+                <span class="company-card__topline"><img class="company-logo" src="assets/logos/openai.png" width="28" height="28" alt=""></span>
+                <span class="company-card__name">OpenAI</span>
+              </span>
+              <span class="company-card__summary">Preparedness Framework; governance; research and transparency commitments</span>
+              <span class="company-card__arrow" aria-hidden="true">→</span>
+            </a>
           </li>
           <li>
-          <a
-            class="company-card company-card--google"
-            href="#google"
-            data-company="google"
-            aria-expanded="false"
-            aria-controls="company-analysis"
-          >
-            <span class="company-card__topline">
-              <img class="company-logo" src="https://www.google.com/s2/favicons?domain=deepmind.google&amp;sz=128" width="48" height="48" alt="">
-            </span>
-            <span class="company-card__name">Google / GDM</span>
-            <ul class="company-card__summary">
-              <li>Frontier Safety Framework v3.1</li>
-              <li>FSF reports and model cards</li>
-              <li>Google AI Principles</li>
-            </ul>
-          </a>
+            <a class="company-card company-card--google" href="#google" data-company="google" aria-expanded="false" aria-controls="company-analysis">
+              <span class="company-card__identity">
+                <span class="company-card__topline"><img class="company-logo" src="assets/logos/google.png" width="28" height="28" alt=""></span>
+                <span class="company-card__name">Google &amp; DeepMind</span>
+              </span>
+              <span class="company-card__summary">Frontier Safety Framework; AI Principles; safety and responsibility policies</span>
+              <span class="company-card__arrow" aria-hidden="true">→</span>
+            </a>
           </li>
           <li>
-          <a
-            class="company-card company-card--microsoft"
-            href="#microsoft"
-            data-company="microsoft"
-            aria-expanded="false"
-            aria-controls="company-analysis"
-          >
-            <span class="company-card__topline">
-              <img class="company-logo" src="https://www.google.com/s2/favicons?domain=microsoft.com&amp;sz=128" width="48" height="48" alt="">
-            </span>
-            <span class="company-card__name">Microsoft</span>
-            <ul class="company-card__summary">
-              <li>Frontier Governance Framework</li>
-              <li>Responsible AI Standard</li>
-              <li>Transparency reports</li>
-            </ul>
-          </a>
+            <a class="company-card company-card--microsoft" href="#microsoft" data-company="microsoft" aria-expanded="false" aria-controls="company-analysis">
+              <span class="company-card__identity">
+                <span class="company-card__topline"><img class="company-logo" src="assets/logos/microsoft.png" width="28" height="28" alt=""></span>
+                <span class="company-card__name">Microsoft</span>
+              </span>
+              <span class="company-card__summary">AI Safety Policies; deployment reviews; responsible AI standards</span>
+              <span class="company-card__arrow" aria-hidden="true">→</span>
+            </a>
           </li>
           <li>
-          <a
-            class="company-card company-card--meta"
-            href="#meta"
-            data-company="meta"
-            aria-expanded="false"
-            aria-controls="company-analysis"
-          >
-            <span class="company-card__topline">
-              <img class="company-logo" src="https://www.google.com/s2/favicons?domain=meta.com&amp;sz=128" width="48" height="48" alt="">
-            </span>
-            <span class="company-card__name">Meta</span>
-            <ul class="company-card__summary">
-              <li>Advanced AI Scaling Framework v2</li>
-              <li>Safety &amp; Preparedness Reports</li>
-              <li>White House commitments</li>
-            </ul>
-          </a>
+            <a class="company-card company-card--meta" href="#meta" data-company="meta" aria-expanded="false" aria-controls="company-analysis">
+              <span class="company-card__identity">
+                <span class="company-card__topline"><img class="company-logo" src="assets/logos/meta.jpg" width="28" height="28" alt=""></span>
+                <span class="company-card__name">Meta</span>
+              </span>
+              <span class="company-card__summary">White House voluntary commitments; responsible AI policies</span>
+              <span class="company-card__arrow" aria-hidden="true">→</span>
+            </a>
           </li>
           <li>
-          <a
-            class="company-card company-card--xai"
-            href="#xai"
-            data-company="xai"
-            aria-expanded="false"
-            aria-controls="company-analysis"
-          >
-            <span class="company-card__topline">
-              <img class="company-logo" src="https://www.google.com/s2/favicons?domain=x.ai&amp;sz=128" width="48" height="48" alt="">
-            </span>
-            <span class="company-card__name">xAI</span>
-            <ul class="company-card__summary">
-              <li>Frontier Artificial Intelligence Framework</li>
-              <li>Model cards</li>
-              <li>System prompt repository</li>
-            </ul>
-          </a>
+            <a class="company-card company-card--xai" href="#xai" data-company="xai" aria-expanded="false" aria-controls="company-analysis">
+              <span class="company-card__identity">
+                <span class="company-card__topline"><img class="company-logo" src="assets/logos/xai.png" width="28" height="28" alt=""></span>
+                <span class="company-card__name">xAI</span>
+              </span>
+              <span class="company-card__summary">Risk Management Framework; system prompt transparency</span>
+              <span class="company-card__arrow" aria-hidden="true">→</span>
+            </a>
           </li>
           <li>
-          <a
-            class="company-card company-card--other"
-            href="#other"
-            data-company="other"
-            aria-expanded="false"
-            aria-controls="company-analysis"
-          >
-            <span class="company-card__name">Other</span>
-            <ul class="company-card__summary">
-              <li>Shared voluntary commitments</li>
-              <li>Frontier safety frameworks</li>
-              <li>Summit commitments</li>
-            </ul>
-          </a>
+            <a class="company-card company-card--other" href="#other" data-company="other" aria-expanded="false" aria-controls="company-analysis">
+              <span class="company-card__identity">
+                <span class="company-card__topline"><span class="collection-mark" aria-hidden="true">↗</span></span>
+                <span class="company-card__name">Shared &amp; other commitments</span>
+              </span>
+              <span class="company-card__summary">White House commitments; AI safety summits; industry initiatives</span>
+              <span class="company-card__arrow" aria-hidden="true">→</span>
+            </a>
           </li>
         </ul>
       </section>
+
+      <aside class="reading-guide" aria-labelledby="guide-title">
+        <span class="guide-mark" aria-hidden="true">[ i ]</span>
+        <h2 id="guide-title">What’s included</h2>
+        <p>Safety policies, governance promises, and shared industry commitments.</p>
+      </aside>
 
       <nav class="company-rail" aria-label="Switch company" hidden>
         <ul class="company-rail__list"></ul>
       </nav>
 
-      <aside class="timeline-panel" aria-labelledby="timeline-title" aria-live="polite" hidden>
+      <aside class="timeline-panel" aria-labelledby="timeline-title" hidden>
         <div class="timeline-panel__sticky">
-          <header class="timeline-panel__header">
-            <h2 id="timeline-title">Timeline</h2>
-          </header>
+          <header class="timeline-panel__header"><h2 id="timeline-title">Timeline</h2></header>
           <ol class="timeline-list"></ol>
         </div>
       </aside>
 
-      <section
-        class="analysis-shell"
-        id="company-analysis"
-        aria-live="polite"
-        aria-labelledby="analysis-title"
-        hidden
-      >
-        <div class="analysis-shell__accent" aria-hidden="true"></div>
+      <section class="analysis-shell" id="company-analysis" aria-labelledby="analysis-title" hidden>
         <div class="analysis-shell__toolbar">
-          <button class="analysis-close" type="button" aria-label="Close analysis">
-            <span aria-hidden="true">×</span>
-          </button>
+          <button class="analysis-close" type="button"><span aria-hidden="true">←</span> All company records</button>
         </div>
         <div class="analysis-shell__content"></div>
       </section>
+      <p class="load-status" role="status" hidden></p>
+      <noscript><p>JavaScript is needed to open the company records. You can also <a href="content/full/">read the source Markdown files</a>.</p></noscript>
     </main>
 
   </body>

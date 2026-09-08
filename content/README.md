@@ -12,9 +12,9 @@ page. There is no build command.
 The mapping is deliberately small:
 
 - `# Company name` becomes the large company heading.
-- The first paragraph becomes the introduction beside the heading.
-- Each `## Heading` becomes one commitment card.
-- `## Further reading` becomes the wide box below the commitment cards.
+- The first paragraph becomes the introduction below the heading.
+- Each `## Heading` becomes one expandable commitment topic.
+- `## Further reading` becomes a reading list below the commitment topics.
 - `[visible link text](https://example.com/source)` becomes a normal link, a
   numbered inline citation, and an entry in the source drawer.
 - `**text**` makes text bold, and backticks make `inline code`.
@@ -27,11 +27,11 @@ hover notes. Their structure is even more direct:
 
 - `# Company name` becomes the large company heading.
 - Ordinary paragraphs and lists appear in order in the long record.
-- For Anthropic and OpenAI, each `## Heading` becomes a collapsed full-record
-  row and everything below it is revealed on click.
+- Each `## Heading` becomes a collapsed topic and everything below it is
+  revealed on click. Readers can also expand or collapse all topics at once.
 - For those collapsed rows, an optional `Date: YYYY-MM` line immediately below
-  the heading becomes the date rail and is not shown in the expanded text.
-- For the other companies, `## Heading` creates a normal full-record section.
+  the heading becomes a visible date label and is not shown in the expanded text.
+- Records without `##` headings appear as continuous text.
 - `### Heading` creates a smaller heading within that section.
 
 In either kind of record, do not manually add citation numbers or edit the

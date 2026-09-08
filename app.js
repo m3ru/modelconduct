@@ -1,7 +1,6 @@
 const cards = [...document.querySelectorAll(".company-card")];
 const analysisShell = document.querySelector("#company-analysis");
 const analysisContent = analysisShell.querySelector(".analysis-shell__content");
-const analysisAccent = analysisShell.querySelector(".analysis-shell__accent");
 const closeButton = analysisShell.querySelector(".analysis-close");
 const companyRail = document.querySelector(".company-rail");
 const companyRailList = companyRail.querySelector(".company-rail__list");
@@ -11,9 +10,11 @@ const timelineList = timelinePanel.querySelector(".timeline-list");
 let activeCompany = null;
 let fullRecordMode = new URLSearchParams(location.search).get("record") !== "current";
 let recordRequest = 0;
+let directoryScroll = 0;
+const loadStatus = document.querySelector(".load-status");
 
 const markdownRecordCache = new Map();
-const disclosureCompanies = new Set(["anthropic", "openai"]);
+const disclosureCompanies = new Set(cards.map((card) => card.dataset.company));
 
 const genericSourceLabels = new Set([
   "claimed",
@@ -88,6 +89,10 @@ const companyRailItems = cards.map((card) => {
     collectionMark.setAttribute("aria-hidden", "true");
     link.append(collectionMark);
   }
+
+  const label = document.createElement("span");
+  label.textContent = companyName;
+  link.append(label);
 
   link.addEventListener("click", (event) => {
     event.preventDefault();
@@ -608,7 +613,7 @@ function parseMarkdownRecord(markdown, company) {
   const article = document.createElement("article");
   const header = document.createElement("header");
   const headingWrap = document.createElement("div");
-  const heading = document.createElement("h2");
+  const heading = document.createElement("h1");
   const summary = document.createElement("p");
   const commitmentList = document.createElement("div");
 
@@ -707,7 +712,7 @@ function appendArchiveMarkdown(container, lines, notes, { disclosures = false } 
         label.className = "archive-disclosure-date__label";
         month.className = "archive-disclosure-date__month";
         year.className = "archive-disclosure-date__year";
-        month.textContent = shortMonth;
+        month.textContent = shortMonth[0] + shortMonth.slice(1).toLowerCase();
         year.textContent = dateMatch[1];
         label.append(month, year);
         time.append(label);
@@ -774,7 +779,7 @@ function parseFullMarkdownRecord(markdown, company) {
   const article = document.createElement("article");
   const header = document.createElement("header");
   const headingWrap = document.createElement("div");
-  const heading = document.createElement("h2");
+  const heading = document.createElement("h1");
   const archive = document.createElement("div");
 
   article.className = "analysis analysis--full-record";
@@ -806,7 +811,11 @@ async function loadMarkdownRecord(company, { full = false } = {}) {
       })
       .then((markdown) => (
         full ? parseFullMarkdownRecord(markdown, company) : parseMarkdownRecord(markdown, company)
-      ));
+      ))
+      .catch((error) => {
+        markdownRecordCache.delete(cacheKey);
+        throw error;
+      });
     markdownRecordCache.set(cacheKey, record);
   }
 
@@ -1034,9 +1043,10 @@ function enhanceSources(company) {
     target?.scrollIntoView({ behavior: "auto", block: "center" });
   });
 
-  const recordName = article.querySelector(".analysis__header h2")?.textContent.trim() || company;
+  const recordName = article.querySelector("#analysis-title")?.textContent.trim() || company;
   const citationTitle = /commitments/i.test(recordName) ? recordName : `${recordName} commitments`;
-  const citation = `AI Lab Watch, “${citationTitle},” Commitments, last reviewed September 2025, ${permanentUrl.href}.`;
+  const accessed = new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+  const citation = `“${citationTitle},” Commitments (based on AI Lab Watch research), accessed ${accessed}, ${permanentUrl.href}.`;
   citeButton.addEventListener("click", async () => {
     await copyText(citation);
     citeButton.textContent = "Citation copied";
@@ -1048,41 +1058,84 @@ function enhanceSources(company) {
   article.append(footer);
 }
 
+function enhanceRecord() {
+  const article = analysisContent.querySelector(".analysis");
+  const header = article.querySelector(".analysis__header");
+  const disclosures = [...article.querySelectorAll("details.commitment--disclosure")];
+  if (!disclosures.length) return;
+  const controls = document.createElement("div");
+  const heading = document.createElement("h2");
+  controls.className = "record-controls";
+  heading.textContent = "Commitments";
+  controls.append(heading);
+
+  if (disclosures.length) {
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    const updateLabel = () => {
+      toggle.textContent = disclosures.every((entry) => entry.open) ? "Collapse all" : "Expand all";
+    };
+    toggle.addEventListener("click", () => {
+      const open = !disclosures.every((entry) => entry.open);
+      disclosures.forEach((entry) => { entry.open = open; });
+      updateLabel();
+    });
+    disclosures.forEach((entry) => entry.addEventListener("toggle", updateLabel));
+    updateLabel();
+    controls.append(toggle);
+  }
+  header.after(controls);
+}
+
 async function openCompany(company, options = {}) {
+  const card = cards.find((item) => item.dataset.company === company);
+  if (!card) return;
   const requestId = ++recordRequest;
   const requestedFullRecord = fullRecordMode;
-  const card = document.querySelector(`[data-company="${company}"]`);
-  if (!card) return;
+  loadStatus.hidden = false;
+  loadStatus.textContent = `Opening ${card.querySelector(".company-card__name").textContent}…`;
 
   let record;
   try {
     record = await loadMarkdownRecord(company, { full: requestedFullRecord });
   } catch (error) {
-    console.error(error);
+    if (requestId !== recordRequest) return;
+    loadStatus.textContent = "This record couldn’t be loaded. Please select the company again to retry.";
     return;
   }
 
   if (requestId !== recordRequest || requestedFullRecord !== fullRecordMode) return;
 
+  loadStatus.hidden = true;
+  if (!activeCompany) directoryScroll = window.scrollY;
   cards.forEach((item) => item.setAttribute("aria-expanded", String(item === card)));
   analysisContent.replaceChildren(record);
-  analysisAccent.style.background = accentColors[company];
   analysisShell.hidden = false;
   activeCompany = company;
   showCompanyRail(company);
   enhanceSources(company);
+  enhanceRecord();
   bindReferences();
   renderTimeline(company);
+  const heading = record.querySelector("#analysis-title");
+  heading.tabIndex = -1;
+  document.title = `${heading.textContent} · AI safety commitments`;
 
   if (options.updateHash !== false) {
-    history.replaceState(null, "", `${location.pathname}${location.search}#${company}`);
+    if (location.hash !== `#${company}`) {
+      history.pushState(null, "", `${location.pathname}${location.search}#${company}`);
+    }
   }
 
   if (options.scroll !== false) {
     requestAnimationFrame(() => {
-      const scrollTarget = matchMedia("(max-width: 1040px)").matches ? companyRail : analysisShell;
-      const top = scrollTarget.getBoundingClientRect().top + window.scrollY - 24;
-      window.scrollTo({ top: Math.max(0, top), behavior: "auto" });
+      if (requestId !== recordRequest) return;
+      window.scrollTo({ top: 0, behavior: "auto" });
+      heading.focus({ preventScroll: true });
+      const activeLink = companyRail.querySelector('[aria-current="true"]');
+      if (matchMedia("(max-width: 820px)").matches && activeLink) {
+        companyRailList.scrollLeft = Math.max(0, activeLink.parentElement.offsetLeft - companyRailList.offsetLeft - 12);
+      }
     });
   }
 }
@@ -1097,18 +1150,25 @@ function setFullRecordMode(enabled) {
   }
 }
 
-function closeCompany({ restoreFocus = true } = {}) {
+function closeCompany({ restoreFocus = true, updateHash = true } = {}) {
   recordRequest += 1;
   const activeCard = document.querySelector(`[data-company="${activeCompany}"]`);
   cards.forEach((card) => card.setAttribute("aria-expanded", "false"));
   closeReferences();
   analysisShell.hidden = true;
   analysisContent.replaceChildren();
+  loadStatus.hidden = true;
   activeCompany = null;
   hideCompanyRail();
   renderTimeline();
-  history.replaceState(null, "", `${location.pathname}${location.search}#companies`);
-  if (restoreFocus) activeCard?.focus();
+  document.title = "AI safety commitments";
+  if (updateHash && location.hash !== "#companies") {
+    history.pushState(null, "", `${location.pathname}${location.search}#companies`);
+  }
+  if (restoreFocus) {
+    activeCard?.focus({ preventScroll: true });
+    window.scrollTo({ top: directoryScroll, behavior: "auto" });
+  }
 }
 
 cards.forEach((card) => {
@@ -1120,20 +1180,25 @@ cards.forEach((card) => {
 
 closeButton.addEventListener("click", () => closeCompany());
 
-const analysisScroller = analysisShell.querySelector(".analysis-shell__content");
+window.addEventListener("hashchange", () => {
+  const company = location.hash.slice(1);
+  if (cards.some((card) => card.dataset.company === company)) {
+    if (company !== activeCompany) openCompany(company, { updateHash: false });
+  } else if (!company || company === "companies") {
+    closeCompany({ updateHash: false });
+  }
+});
 
-window.addEventListener("wheel", (event) => {
-  if (analysisShell.hidden || event.ctrlKey) return;
-  if (!matchMedia("(min-width: 1041px)").matches) return;
-
-  const target = event.target instanceof Element ? event.target : null;
-  if (target?.closest(".analysis-shell") || target?.closest(".timeline-panel")) return;
-  if (analysisScroller.scrollHeight <= analysisScroller.clientHeight) return;
-
-  const step = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? analysisScroller.clientHeight : 1;
-  analysisScroller.scrollTop += event.deltaY * step;
-  event.preventDefault();
-}, { passive: false });
+// A printed record includes the contents of its closed disclosures as well.
+let printDisclosures = [];
+window.addEventListener("beforeprint", () => {
+  printDisclosures = [...analysisContent.querySelectorAll("details:not([open])")];
+  printDisclosures.forEach((entry) => { entry.open = true; });
+});
+window.addEventListener("afterprint", () => {
+  printDisclosures.forEach((entry) => { entry.open = false; });
+  printDisclosures = [];
+});
 
 document.addEventListener("click", (event) => {
   if (!event.target.closest(".ref")) closeReferences();

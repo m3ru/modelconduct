@@ -1,65 +1,61 @@
-# AI Lab Watch commitments redesign
+# AI safety commitments
 
-This folder contains a standalone, high-fidelity prototype of the redesigned
-Commitments page. The card inventories reflect current public frontier-safety
-materials, while the company analysis preserves the September 2025 AI Lab Watch
-record rather than presenting it as newly updated research.
+A standalone reference site for AI companies’ public commitments on safety and
+extreme risks. The collection builds on AI Lab Watch’s research and includes
+subsequent additions. Records cover different periods; the site does not assign
+a single review date to the collection.
 
 ## Preview locally
-
-From this directory, run:
 
 ```bash
 python3 -m http.server 4173
 ```
 
-Then open <http://127.0.0.1:4173>.
+Open <http://127.0.0.1:4173/>. There is no build step or JavaScript dependency.
+The site needs HTTP to fetch the Markdown records.
+
+## Design and navigation
+
+The directory pairs each company with a description of the contents of its
+record. The page goes directly from the original introduction to the company
+list, with an editable “What’s included” aside in `index.html`. Warm neutrals,
+plum links, and ruled rows keep the attention on the
+information, with company colors confined to the identifying marks.
+
+Records open as ordinary scrolling pages beside a named company index. On
+smaller screens, the index becomes a horizontal company switcher. Each Markdown
+`##` heading becomes a disclosure, with an expand/collapse-all control. Records
+without these headings appear as continuous text. Long headings wrap, and dates
+remain visible while a topic is closed.
+
+- Company links have stable fragments, such as `#anthropic` and `#openai`.
+- Browser Back and Forward work between the directory and company records.
+- The back control and Escape return to the directory and restore focus.
+- Numbered citations open a deduplicated list of original sources.
+- Citation-copy and permanent-link tools appear below each record.
+- `[*]` notes open on hover, keyboard focus, or tap.
+- Printing opens all topics temporarily, then restores the reading state.
+- A failed record request displays a retry message; selecting it again retries.
 
 ## Edit company content
 
-Both record views come from Markdown. The full records shown by default are in
-`content/full/`, and the concise developer records are the company files in
-`content/`. Edit the relevant file, save it, and refresh the browser; there is
-no build command. `content/README.md` documents the small formatting convention.
+The public records are in `content/full/`. A concise development view is
+available with `?record=current`, for example `?record=current#anthropic`, and
+loads the company files directly in `content/`. It also displays a timeline.
 
-In short, the `#` heading is the company name, the first paragraph is its
-introduction, and every `##` heading becomes a commitment card. Ordinary
-Markdown links automatically become both inline citations and entries in the
-source drawer. The `Full record` files preserve the September 2025 copy but are
-now editable in exactly the same way.
+Edit the relevant Markdown file, save, and refresh the browser.
+[content/README.md](content/README.md) documents the formatting convention.
+Directory descriptions live in `index.html`; keep these aligned with the
+contents of the public records when the research changes.
 
-## Interaction model
+## Local assets
 
-- Seven large summary cards provide the entry points: six major companies and
-  one combined “Other” collection.
-- In the developer-only concise view, a compact right rail starts with six
-  curated commitment events. Selecting a company replaces it with that
-  company’s own timeline.
-- Opening a card replaces the directory with a dedicated record view. The
-  other companies become a compact logo rail beside the record; selecting a
-  logo swaps records, and closing the record restores the directory.
-- As a disclosure-layout prototype, the concise Anthropic and OpenAI records
-  show one collapsed row per commitment; selecting a row reveals its Markdown
-  content without animation.
-- The Anthropic and OpenAI `Full record` views use the same disclosure layout:
-  each `##` heading in `content/full/` becomes one collapsed row.
-- Full-record mode is the public default and does not show the timeline.
-- The concise view remains available for development with `?record=current`,
-  such as `?record=current#anthropic`.
-- Each section has a direct URL fragment, such as `#openai` or `#anthropic`.
-- Each open record ends with a collapsed, deduplicated source list. Numbered
-  inline citations reveal the matching source; citation and permanent-link
-  tools sit alongside the source count.
-- `[*]` references open on hover, keyboard focus, or tap.
-- Escape first dismisses an open reference, then closes the analysis panel.
+The supplied Helvetica Neue Regular and Bold faces are served from
+`assets/fonts/`. The older Thin face is retained but is not loaded. Font
+licensing information is included alongside the files.
 
-The prototype has no build step or JavaScript dependencies. It must be served
-over HTTP so the browser can load the Markdown files. Company marks are loaded
-as small images from Google’s favicon service, so they require a network
-connection to appear.
-
-## Typeface asset
-
-Body copy uses `assets/fonts/HelveticaNeue-Regular.woff2`, supplied for this
-project, and headings use the checked-in Bold face. The older Thin asset remains
-available but is no longer loaded.
+Company marks are stored in `assets/logos/`, downloaded from Google’s favicon
+service for anthropic.com, openai.com, deepmind.google, microsoft.com, meta.com,
+and x.ai. They identify the companies covered and do not imply endorsement.
+The site’s bracket mark is an SVG in `assets/favicon.svg`. All visual assets
+load locally; no third-party requests are needed to render the site.
