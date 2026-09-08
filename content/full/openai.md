@@ -104,7 +104,6 @@ OpenAI [claims](https://openai.com/index/pacing-model-development-cyber-capabili
 See also [OpenAI's Approach to Frontier Risk](https://openai.com/global-affairs/our-approach-to-frontier-risk) (2023), [OpenAI safety practices](https://openai.com/index/openai-safety-update/) (2024), and [Best Practices for Deploying Language Models](https://txt.cohere.com/best-practices-for-deploying-language-models/) (Cohere, OpenAI, and AI21 Labs 2022).
 
 
-
 Also, OpenAI Safety [confirms](https://x.com/tomekkorbak/status/2094256768201437488?s=20) they are now CoT monitoring Evals along with internal employee Codex traffic post-HuggingFace incident.  
 
 [^note-1]: **Archived charter source**
