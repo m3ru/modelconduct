@@ -56,9 +56,11 @@ contents of the public records when the research changes.
 
 ## Saved copy
 
-Former homepage subtitle, retained for reuse:
+The homepage subtitle, shown right-aligned beside the directory and kept here so
+the wording survives layout changes:
 
-> This page collects AI companies' commitments relevant to AI safety and extreme risks.
+> **We collect AI companies' commitments relevant to AI safety and extreme risks.**
+> Safety policies, governance promises, and shared industry commitments included.
 
 ## Local assets
 
