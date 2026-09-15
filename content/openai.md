@@ -6,6 +6,8 @@ OpenAI has made unusually prominent safety, governance, compute, and auditing pr
 
 OpenAI’s [Preparedness Framework](https://cdn.openai.com/pdf/18a02b5d-6b67-4cec-ab64-68cdfbddebcd/preparedness-framework-v2.pdf) includes risk assessment and associated safety commitments.
 
+Microsoft’s [2023 AI Safety Policies](https://blogs.microsoft.com/on-the-issues/2023/10/26/microsofts-ai-safety-policies/) describe capability thresholds that trigger pre-release review by a joint Microsoft–OpenAI Deployment Safety Board. Microsoft has not published the thresholds, details about the board, or details of past reviews. Microsoft deployed GPT-4 as a test without telling the board and [initially denied doing so](https://x.com/kevinroose/status/1798414599152431278).
+
 ## Stop-and-assist clause
 
 > If a value-aligned, safety-conscious project comes close to building AGI before we do, we commit to stop competing with and start assisting this project.
@@ -36,4 +38,3 @@ OpenAI [committed to openly sharing alignment research](https://openai.com/blog/
   [View the 2018 archive of the OpenAI Charter.](https://web.archive.org/web/20180409161852/https://blog.openai.com/openai-charter/)
 [^mission]: **One example**
   OpenAI staff have also described the mission this way in passing, including [Anna Makanju in the Financial Times](https://www.ft.com/content/34a7a082-e685-4e02-bca7-61ff89d99ed2).
-
