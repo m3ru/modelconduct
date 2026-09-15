@@ -195,7 +195,7 @@ body.has-commitment-reader { overflow: hidden; }
 .company-card--pending { opacity: 0.38; }
 .company-card--pending:hover { opacity: 1; }
 
-.company-commitment-strip { display: flex; flex: 1; gap: 6px; min-width: 0; align-items: stretch; }
+.company-commitment-strip { display: flex; flex: 1; gap: 6px; min-width: 0; align-items: stretch; overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--line-dark) transparent; }
 .company-commitment-tile {
   --card-hatch: rgb(186 146 30 / 68%);
   --card-hatch-gap: rgb(186 146 30 / 38%);
@@ -207,7 +207,7 @@ body.has-commitment-reader { overflow: hidden; }
 .company-commitment-tile--superalignment { --card-hatch: rgb(176 58 58 / 68%); --card-hatch-gap: rgb(176 58 58 / 38%); }
 .company-commitment-tile:hover, .company-commitment-tile:focus-visible { border-color: var(--line-dark); }
 .company-commitment-tile::after {
-  position: absolute; z-index: 40; bottom: calc(100% + 8px); left: 50%;
+  position: fixed; z-index: 40; bottom: calc(100% - var(--label-top) + 8px); left: var(--label-left);
   display: none; width: max-content; max-width: 240px; padding: 7px 9px;
   border: 1px solid var(--line-dark); border-radius: 4px; background: var(--surface);
   color: var(--ink); content: attr(data-label); font-size: 12px; font-weight: 700;

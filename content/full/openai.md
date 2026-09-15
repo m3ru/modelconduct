@@ -105,6 +105,22 @@ Date: 2026-08
 
 OpenAI [claims](https://openai.com/index/pacing-model-development-cyber-capabilities/) to have run a two-week pause in RL training of **deployment** models — this pause has likely ended. They commit to updating the old Preparedness Framework and specify some enhanced security requirements, although it is unclear how much of Astra training is actually being paused pursuant to this. They estimate spending an additional ~20% of inference compute on enhancing monitoring and safeguards for Sol-or-better models. As of August 28, no detailed blog has been published. 
 
+## Downtrend in CoT Monitorability
+
+Astra is harder to monitor. 
+
+OpenAI released [GPT-6-Astra](https://openai.com/index/gpt-6-astra/), integrating a recurrent depth architecture which contributed to a decrease in Chain-of-Thought monitorability compared to older models and other frontier models. In the [System Card](https://deploymentsafety.openai.com/gpt-6-astra), §9 says OpenAI “will not accept further degradation of monitoring beyond a limit, without new ways to demonstrate alignment generalization.” As of September 15th, it is unclear what the limit is. It also does not commit to protecting Chain-of-Thought monitorability, rather monitorability as a strategy. 
+
+In April, the [OpenAI Alignment Blog](https://alignment.openai.com/monitorability-evals/) committed to “avoid applying strong optimization pressure directly to chains-of-thought.” This commitment was reaffirmed in [An Alien Mind](https://openai.com/index/an-alien-mind/), where Jakub Pachocki (Chief Scientist) notes that OpenAI’s ability to rely on CoT monitoring is progressively diminishing. He also notes that previous commitments by OpenAI should be developed into “widely mandated safety bars … enforced by a network of third-party auditors, by government agencies, or by international bodies.” Tomek Korbak [here](https://x.com/tomekkorbak/status/2095596839886274689) notes that the apparent decrease in monitorability of Astra was due to increased intelligence and not the recurrent depth architecture. 
+
+Pachocki also notes, along with Sam Altman (CEO), that OpenAI “works in service of … finding ways for people to remain part of the self-improvement loop.”
+
+
+
+## To Slow Down Development When Safety Needs It
+
+In [An Alien Mind](https://openai.com/index/an-alien-mind/), OpenAI commits to “unilaterally withhold further scaling as needed.” Chris Lehane also writes in [The AI Policy Window is Open](https://openai.com/index/ai-policy-window/) that OpenAI will work with other frontier labs on voluntary safety standards, advocate shared criteria for slowing or stopping development, and slow or stop development or deployment when systems cannot be sufficiently safeguarded.
+
 ## Further reading
 
 See also [OpenAI's Approach to Frontier Risk](https://openai.com/global-affairs/our-approach-to-frontier-risk) (2023), [OpenAI safety practices](https://openai.com/index/openai-safety-update/) (2024), and [Best Practices for Deploying Language Models](https://txt.cohere.com/best-practices-for-deploying-language-models/) (Cohere, OpenAI, and AI21 Labs 2022).

@@ -1094,24 +1094,18 @@ function setupCommitmentCarousel() {
   const readerTitle = reader.querySelector("h1");
   const readerBody = reader.querySelector(".commitment-reader__body");
   let readerRequest = 0;
-  const sectionTitles = [
-    "Pacing the Frontier, and Embedded Evaluators",
-    "Improving Alignment and Security",
-    "Responsible Scaling Policy",
-    "To submit to independent audits",
-    "To commit 20% of compute to date to Superalignment",
-    "Frontier Governance Framework",
-  ];
   reader.addEventListener("close", () => {
     readerRequest += 1;
     document.body.classList.remove("has-commitment-reader");
   });
-  snapshots.forEach((snapshot, index) => {
+  snapshots.forEach((snapshot) => {
+    const sectionTitle = snapshot.dataset.snapshotSection
+      || snapshot.querySelector(".commitment-snapshot__title").textContent.trim();
     const trigger = snapshot.querySelector("button");
-    trigger.setAttribute("aria-label", `Read ${sectionTitles[index]}`);
+    trigger.setAttribute("aria-label", `Read ${sectionTitle}`);
     trigger.addEventListener("click", async () => {
       const request = ++readerRequest;
-      readerTitle.textContent = sectionTitles[index];
+      readerTitle.textContent = sectionTitle;
       readerBody.textContent = "Loading commitment…";
       readerBody.setAttribute("aria-busy", "true");
       reader.showModal();
@@ -1122,7 +1116,7 @@ function setupCommitmentCarousel() {
         const record = await loadMarkdownRecord(snapshot.dataset.snapshotCompany, { full: true });
         if (request !== readerRequest || !reader.open) return;
         const section = [...record.querySelectorAll("details")].find((entry) =>
-          entry.querySelector("h3")?.textContent === sectionTitles[index]);
+          entry.querySelector("h3")?.textContent === sectionTitle);
         if (!section) throw new Error("Commitment section missing");
         readerBody.replaceChildren(...section.querySelector(".commitment__body").childNodes);
       } catch (error) {
@@ -1389,6 +1383,13 @@ document.addEventListener("keydown", (event) => {
   if (activeCompany) closeCompany();
 });
 
+function positionCommitmentTileLabel(tile) {
+  const bounds = tile.getBoundingClientRect();
+  const left = Math.max(130, Math.min(window.innerWidth - 130, bounds.left + bounds.width / 2));
+  tile.style.setProperty("--label-left", `${left}px`);
+  tile.style.setProperty("--label-top", `${bounds.top}px`);
+}
+
 async function setupCompanyCommitmentStrips() {
   cards.forEach((card) => {
     if (!gridCompanies.has(card.dataset.company)) card.classList.add("company-card--pending");
@@ -1412,6 +1413,10 @@ async function setupCompanyCommitmentStrips() {
 
     const strip = document.createElement("div");
     strip.className = "company-commitment-strip";
+    strip.addEventListener("scroll", () => {
+      strip.querySelectorAll(".company-commitment-tile:hover, .company-commitment-tile:focus-visible")
+        .forEach(positionCommitmentTileLabel);
+    }, { passive: true });
     const companyName = card.querySelector(".company-card__name").textContent;
 
     titles.forEach((title, index) => {
@@ -1421,10 +1426,19 @@ async function setupCompanyCommitmentStrips() {
       if (/20%.*Superalignment/i.test(title)) tile.classList.add("company-commitment-tile--superalignment");
       tile.dataset.label = title;
       tile.setAttribute("aria-label", `${title} — open in the ${companyName} record`);
+      tile.addEventListener("pointerenter", () => positionCommitmentTileLabel(tile));
+      tile.addEventListener("focus", () => positionCommitmentTileLabel(tile));
       tile.addEventListener("click", async () => {
         await openCompany(company);
-        const toggles = analysisContent.querySelectorAll(".company-commitments .commitment-snapshot__toggle");
-        toggles[index]?.click();
+        requestAnimationFrame(() => {
+          if (activeCompany !== company) return;
+          const grid = analysisContent.querySelector(".company-commitments");
+          const toggle = grid?.querySelectorAll(".commitment-snapshot__toggle")[index];
+          if (!toggle) return;
+          toggle.click();
+          layoutCompanyCards(grid);
+          toggle.closest(".commitment-snapshot").scrollIntoView({ block: "start", behavior: "auto" });
+        });
       });
       strip.append(tile);
     });

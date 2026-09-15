@@ -34,6 +34,13 @@ hover notes. Their structure is even more direct:
 - Records without `##` headings appear as continuous text.
 - `### Heading` creates a smaller heading within that section.
 
+For Anthropic and OpenAI, full-record sections also populate the company card
+grid and the small commitment tiles on the homepage automatically. The featured
+homepage carousel is curated separately in `index.html`. Its cards open the
+matching Markdown section by title; an abbreviated display title needs a
+`data-snapshot-section` attribute with the exact `##` heading. Carousel order
+does not affect which section opens.
+
 In either kind of record, do not manually add citation numbers or edit the
 source drawer. The site creates both from the links in the Markdown.
 
