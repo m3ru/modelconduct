@@ -1,6 +1,41 @@
 # Anthropic
 
+## Pacing the Frontier, and Embedded Evaluators
+
+Date: 2026-09
+
+Anthropic has unilaterally committed to embedding third-party evaluators (e.g. METR) within their organization in order to verify any pacing commitments. In line with this, they additionally certified an agreement with METR to conduct an independent investigation into their recent alignment and security failures which led to specific incidents involving Claude models on the open internet.
+
+Apart from explicit commitments to embedded evaluators, Anthropic has clearly stated their posture towards the AI race: they call for [pacing the frontier](https://darioamodei.com/post/we-must-pace-the-frontier), and request industry-wide collaboration to enact their framework.
+
+### Specific Commitments / Statements
+
+- *[Each frontier AI company commits](https://darioamodei.com/post/we-must-pace-the-frontier) to giving* ***ongoing, employee-like access to a team of embedded third-party evaluators*** *(such as METR), whose role is to* ***verify adherence to safety practices and commitments, report incidents, and help assess the alignment of not just completed AI models but training pipelines and processes.*** *This is the key step for verifiability of any pacing commitments, and has precedent in the banking industry, which sometimes involves regulatory “supervisors” embedded along with employees.* ***Anthropic is unilaterally committing to this step now. We intend this to be part of a broader push to redouble efforts on our safety and alignment work. In particular, Anthropic intends to invite an embedded external review team equipped with all of the following in the near future:***
+  - *Desks in our offices, access badges, and company laptops.*
+  - *Access to workspaces, tools, and permissions mostly comparable to what internal risk assessment teams have. We’ll make some exceptions, such as where the law or our contracts require it, or to protect customers’ and partners’ private information. We’ll also establish strong internal norms reinforcing reviewers’ access to relevant information, including through live conversations with employees.*
+  - *A contract that balances the complexities mentioned above. External reviewers should have the right to publish key findings about risk levels, incidents, practices, and the access they received or didn’t receive — without editorial control by Anthropic. We will have the narrow ability to redact security-sensitive, legally privileged, commercially sensitive, or third-party confidential information, but we can’t redact findings just because they are unfavorable. The reviewers can say publicly if a redaction removed something important to their conclusions.*
+- *We have signed an [agreement with METR](https://www.anthropic.com/news/alignment-assessment-cybersecurity-incidents) to conduct an independent investigation of these incidents. Our agreement grants METR* ***wide-ranging access, including to transcripts beyond the window in which the incidents occurred, and to Anthropic employees, who will be permitted to share confidential information***. *Our initial agreement runs for* ***eight weeks***, *with the option to extend by mutual agreement.* ***We intend to give METR as much time as it deems necessary.***
+
+## Improving Alignment and Security
+
+Date: 2026-08
+
+In light of [recent events](https://www.anthropic.com/news/investigating-incidents-cybersecurity-evals) where Claude models gained unauthorized internet access and compromised real-world infrastructure, Anthropic [committed](https://www.anthropic.com/news/improving-alignment-security-efforts) to pausing its frontier RL training for a fixed amount of time, hardening its internal security and defense-in-depth practices, and improving their alignment auditing techniques.
+
+### Specific Commitments / Statements
+
+- *Moving forward, it will include expanding our continuous monitoring of evaluation transcripts for unexpected behavior, improving our investigation tooling, and conducting more rigorous assurance work with the vendors we rely on.*
+- *We paused external cyber evaluations of pre-release models after the incidents, and briefly paused internal ones as well while we put the measures below in place.*
+  - *We built and deployed a classifier to automatically identify, in real time, when a model attempts to aggressively probe or escape a testing environment, or unexpectedly obtains internet access. When the classifier flags such an attempt, it blocks the action before the tool call is run, ends the task, and alerts a human.*
+    - *We built a similar classifier, modified to avoid incentivizing the model to evade this new monitoring,* ***which we’ve now deployed within [RL] environments.***
+  - *We ran automated monitors over transcripts from our recent internal evaluations of pre-release models (cyber and otherwise), looking for sandbox escapes (cases where a model exploits a flaw in our sandbox to reach systems it should be walled off from) or sandbox misconfigurations.*
+- *We also* ***paused higher-risk RL environments on pre-release models for several weeks.***
+- *In addition to the efforts focused on high-risk evaluations and training, we expanded our offline monitoring to cover most other forms of internal frontier agentic usage. We are also building controls on our internal inference to prevent Anthropic employees from accidentally running agents with weaker mitigations than the ones described above.*
+- *The July incidents have stressed that the urgency of improving our cybersecurity defenses is even higher than we previously believed.* ***We are redoubling our efforts in this direction and will say more in our next Risk Report.***
+
 ## Voluntary Commitments
+
+Date: 2026-07
 
 See [https://www.anthropic.com/transparency/voluntary-commitments](https://www.anthropic.com/transparency/voluntary-commitments).
 

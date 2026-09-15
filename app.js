@@ -476,16 +476,16 @@ function appendMarkdownInline(container, text, notes) {
     } else if (match[4]) {
       const strong = document.createElement("strong");
       const emphasis = document.createElement("em");
-      emphasis.textContent = match[4];
+      appendMarkdownInline(emphasis, match[4], notes);
       strong.append(emphasis);
       container.append(strong);
     } else if (match[5]) {
       const strong = document.createElement("strong");
-      strong.textContent = match[5];
+      appendMarkdownInline(strong, match[5], notes);
       container.append(strong);
     } else if (match[6]) {
       const emphasis = document.createElement("em");
-      emphasis.textContent = match[6];
+      appendMarkdownInline(emphasis, match[6], notes);
       container.append(emphasis);
     } else if (match[7]) {
       const code = document.createElement("code");
@@ -1064,10 +1064,7 @@ function enhanceRecord() {
   const disclosures = [...article.querySelectorAll("details.commitment--disclosure")];
   if (!disclosures.length) return;
   const controls = document.createElement("div");
-  const heading = document.createElement("h2");
   controls.className = "record-controls";
-  heading.textContent = "Commitments";
-  controls.append(heading);
 
   if (disclosures.length) {
     const toggle = document.createElement("button");
@@ -1084,7 +1081,10 @@ function enhanceRecord() {
     updateLabel();
     controls.append(toggle);
   }
-  header.after(controls);
+
+  const titleRow = header.querySelector("h1")?.parentElement ?? header;
+  titleRow.classList.add("analysis__titlerow");
+  titleRow.append(controls);
 }
 
 async function openCompany(company, options = {}) {
