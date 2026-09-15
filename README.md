@@ -41,8 +41,10 @@ remain visible while a topic is closed.
 
 Anthropic and OpenAI records display as a three-column card grid on wide screens,
 with fewer columns on smaller screens. Each card shows its heading and the full
-first sentence of its first paragraph. The plus button opens the complete section
-in a dialog; Further reading stays below the grid. Card text comes directly from
+first sentence of its first paragraph. The plus button expands the text before
+the Specific Commitments heading (or all body text when that heading is absent).
+The expanded card's See more button opens the complete section in a dialog;
+Further reading stays below the grid. Card text comes directly from
 the Markdown records.
 
 The public records are in `content/full/`. A concise development view is

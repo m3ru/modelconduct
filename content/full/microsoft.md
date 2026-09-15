@@ -1,7 +1,0 @@
-# Microsoft
-
-- Microsoft [joined](https://blogs.microsoft.com/on-the-issues/2023/07/21/commitment-safe-secure-ai/) the White House voluntary commitments and simultaneously made additional commitments. But none of them are important enough to mention here.
-- [Microsoft's AI Safety Policies](https://blogs.microsoft.com/on-the-issues/2023/10/26/microsofts-ai-safety-policies/) (2023) says "When it comes to frontier model deployment, Microsoft and OpenAI have together defined capability thresholds that act as a trigger to review models in advance of their first release or downstream deployment. The scope of a review, through our joint Microsoft-OpenAI Deployment Safety Board (DSB), includes model capability discovery.... We have exercised this review process with respect to several frontier models, including GPT-4." This sounds good, but Microsoft has not elaborated on these capability thresholds, shared details about the DSB, or shared details about past reviews. Microsoft deployed GPT-4 as a test without telling the DSB, and they initially [denied](https://x.com/kevinroose/status/1798414599152431278) this.
-
-See also Microsoft's [Responsible AI](https://www.microsoft.com/en-us/ai/responsible-ai) page, [Responsible AI Transparency Report](https://blogs.microsoft.com/on-the-issues/2024/05/01/responsible-ai-transparency-report-2024/) (2024), and [Responsible AI Standard, v2](https://blogs.microsoft.com/on-the-issues/2022/06/21/microsofts-framework-for-building-ai-systems-responsibly/) (2022).
-
