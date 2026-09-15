@@ -1087,6 +1087,148 @@ function enhanceRecord() {
   titleRow.append(controls);
 }
 
+function setupCommitmentCarousel() {
+  const carousel = document.querySelector(".commitment-carousel");
+  if (!carousel) return;
+
+  const track = carousel.querySelector(".commitment-carousel__track");
+  const previous = document.querySelector("[data-carousel-previous]");
+  const next = document.querySelector("[data-carousel-next]");
+  const snapshots = [...carousel.querySelectorAll(".commitment-snapshot")];
+  const prefersReducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+  const updateControls = () => {
+    const maximumScroll = track.scrollWidth - track.clientWidth;
+    previous.disabled = track.scrollLeft <= 1;
+    next.disabled = track.scrollLeft >= maximumScroll - 1;
+  };
+
+  const move = (direction) => {
+    track.scrollBy({
+      left: direction * Math.round(track.clientWidth * 0.82),
+      behavior: prefersReducedMotion.matches ? "auto" : "smooth",
+    });
+  };
+
+  previous.addEventListener("click", () => move(-1));
+  next.addEventListener("click", () => move(1));
+  track.addEventListener("scroll", updateControls, { passive: true });
+  window.addEventListener("resize", updateControls);
+  const reader = document.querySelector(".commitment-reader");
+  const readerTitle = reader.querySelector("h1");
+  const readerBody = reader.querySelector(".commitment-reader__body");
+  let readerRequest = 0;
+  const sectionTitles = [
+    "Pacing the Frontier, and Embedded Evaluators",
+    "Improving Alignment and Security",
+    "Responsible Scaling Policy",
+    "To submit to independent audits",
+    "To commit 20% of compute to date to Superalignment",
+    "Frontier Governance Framework",
+  ];
+  reader.addEventListener("close", () => {
+    readerRequest += 1;
+    document.body.classList.remove("has-commitment-reader");
+  });
+  snapshots.forEach((snapshot, index) => {
+    const trigger = snapshot.querySelector("button");
+    trigger.setAttribute("aria-label", `Read ${sectionTitles[index]}`);
+    trigger.addEventListener("click", async () => {
+      const request = ++readerRequest;
+      readerTitle.textContent = sectionTitles[index];
+      readerBody.textContent = "Loading commitment…";
+      readerBody.setAttribute("aria-busy", "true");
+      reader.showModal();
+      document.body.classList.add("has-commitment-reader");
+      reader.scrollTop = 0;
+      readerTitle.focus();
+      try {
+        const record = await loadMarkdownRecord(snapshot.dataset.snapshotCompany, { full: true });
+        if (request !== readerRequest || !reader.open) return;
+        const section = [...record.querySelectorAll("details")].find((entry) =>
+          entry.querySelector("h3")?.textContent === sectionTitles[index]);
+        if (!section) throw new Error("Commitment section missing");
+        readerBody.replaceChildren(...section.querySelector(".commitment__body").childNodes);
+      } catch (error) {
+        if (request !== readerRequest || !reader.open) return;
+        readerBody.textContent = "This commitment couldn’t be loaded. Close this view and select the plus again to retry.";
+      } finally {
+        if (request === readerRequest) readerBody.removeAttribute("aria-busy");
+      }
+    });
+  });
+  new ResizeObserver(updateControls).observe(track);
+  updateControls();
+}
+
+function buildCompanyGrid(record, company) {
+  const sections = [...record.querySelectorAll("details.commitment--disclosure")];
+  const grid = document.createElement("div");
+  grid.className = "company-commitments";
+  const segmenter = new Intl.Segmenter("en", { granularity: "sentence" });
+  const furtherReading = [];
+
+  sections.forEach((section) => {
+    const title = section.querySelector("h3").textContent;
+    const body = section.querySelector(".commitment__body");
+    if (title.toLowerCase() === "further reading") {
+      const reading = document.createElement("section");
+      reading.className = "company-further-reading archive-record";
+      const heading = document.createElement("h2");
+      heading.textContent = title;
+      reading.append(heading, ...body.childNodes);
+      furtherReading.push(reading);
+    } else {
+      const card = document.createElement("article");
+      card.className = "commitment-snapshot";
+      if (/20%.*Superalignment/i.test(title)) card.classList.add("commitment-snapshot--superalignment");
+      const content = document.createElement("div");
+      content.className = "commitment-snapshot__content";
+      const heading = document.createElement("h2");
+      heading.className = "commitment-snapshot__title";
+      heading.textContent = title === "To submit to independent audits" ? "Independent Auditing" : title;
+      const paragraph = body.querySelector("p")?.cloneNode(true);
+      paragraph?.querySelectorAll(".ref, .inline-citation").forEach((note) => note.remove());
+      const summary = document.createElement("p");
+      summary.className = "commitment-snapshot__summary";
+      const paragraphText = paragraph?.textContent.trim() || "";
+      const sentenceText = paragraphText.replace(/\b(?:e\.g\.|i\.e\.|Mr\.|Mrs\.|Dr\.|Prof\.|vs\.)/gi,
+        (abbreviation) => abbreviation.replaceAll(".", "\uE000"));
+      summary.textContent = ([...segmenter.segment(sentenceText)][0]?.segment || "").replaceAll("\uE000", ".");
+      const attribution = document.createElement("span");
+      attribution.className = "commitment-snapshot__company";
+      attribution.textContent = company === "openai" ? "OpenAI" : "Anthropic";
+      const trigger = document.createElement("button");
+      trigger.type = "button";
+      trigger.className = "commitment-snapshot__toggle";
+      trigger.setAttribute("aria-label", `Read ${heading.textContent}`);
+      trigger.setAttribute("aria-haspopup", "dialog");
+      trigger.addEventListener("click", () => {
+        const reader = document.querySelector(".commitment-reader");
+        const readerTitle = reader.querySelector("h1");
+        readerTitle.textContent = title;
+        const readerBody = reader.querySelector(".commitment-reader__body");
+        readerBody.removeAttribute("aria-busy");
+        const popupBody = body.cloneNode(true);
+        popupBody.querySelectorAll(".inline-citation").forEach((marker) => marker.remove());
+        readerBody.replaceChildren(...popupBody.childNodes);
+        reader.showModal();
+        document.body.classList.add("has-commitment-reader");
+        reader.scrollTop = 0;
+        readerTitle.focus();
+      });
+      content.append(heading, summary, attribution, trigger);
+      card.append(content);
+      grid.append(card);
+    }
+    (section.closest(".archive-disclosure-row") || section).remove();
+  });
+  const archive = record.querySelector(".archive-record, .commitment-list");
+  archive.classList.remove("archive-record--disclosure");
+  archive.append(grid, ...furtherReading);
+  record.classList.add("analysis--card-grid");
+}
+
 async function openCompany(company, options = {}) {
   const card = cards.find((item) => item.dataset.company === company);
   if (!card) return;
@@ -1109,11 +1251,13 @@ async function openCompany(company, options = {}) {
   loadStatus.hidden = true;
   if (!activeCompany) directoryScroll = window.scrollY;
   cards.forEach((item) => item.setAttribute("aria-expanded", String(item === card)));
+  const useGrid = company === "anthropic" || company === "openai";
   analysisContent.replaceChildren(record);
   analysisShell.hidden = false;
   activeCompany = company;
   showCompanyRail(company);
   enhanceSources(company);
+  if (useGrid) buildCompanyGrid(record, company);
   enhanceRecord();
   bindReferences();
   renderTimeline(company);
@@ -1206,6 +1350,7 @@ document.addEventListener("click", (event) => {
 
 document.addEventListener("keydown", (event) => {
   if (event.key !== "Escape") return;
+  if (document.querySelector(".commitment-reader[open]")) return;
   if (document.querySelector('.ref[data-open="true"]')) {
     closeReferences();
     return;
@@ -1214,6 +1359,7 @@ document.addEventListener("keydown", (event) => {
 });
 
 const initialCompany = location.hash.slice(1);
+setupCommitmentCarousel();
 setFullRecordMode(fullRecordMode);
 if (accentColors[initialCompany]) {
   openCompany(initialCompany, { scroll: false, updateHash: false });

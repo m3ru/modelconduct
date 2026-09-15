@@ -15,8 +15,78 @@
     <a class="skip-link" href="#main">Skip to content</a>
     <main class="page-layout" id="main" tabindex="-1">
       <section class="hero" aria-labelledby="page-title">
-        <h1 id="page-title">Commitments</h1>
-        <p class="hero__lede">This page collects AI companies' commitments relevant to AI safety and extreme risks.</p>
+        <h1 id="page-title">Frontier Lab Commitments</h1>
+        <div class="hero__controls-row">
+          <div class="commitment-carousel__controls" aria-label="Carousel controls">
+            <button class="commitment-carousel__control" type="button" data-carousel-previous aria-controls="commitment-snapshots" aria-label="Previous commitments">←</button>
+            <button class="commitment-carousel__control" type="button" data-carousel-next aria-controls="commitment-snapshots" aria-label="Next commitments">→</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="commitment-carousel" aria-label="Selected commitments">
+        <ul class="commitment-carousel__track" id="commitment-snapshots" tabindex="0">
+          <li>
+            <article class="commitment-snapshot commitment-snapshot--anthropic" data-snapshot-company="anthropic">
+              <div class="commitment-snapshot__content">
+                <span class="commitment-snapshot__company">Anthropic</span>
+                <span class="commitment-snapshot__title">Pacing the Frontier, and Embedded Evaluators</span>
+                <span class="commitment-snapshot__summary">Anthropic has unilaterally committed to embedding third-party evaluators within its organization to verify any pacing commitments.</span>
+                <button class="commitment-snapshot__toggle" type="button" aria-haspopup="dialog">+</button>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="commitment-snapshot commitment-snapshot--anthropic" data-snapshot-company="anthropic">
+              <div class="commitment-snapshot__content">
+                <span class="commitment-snapshot__company">Anthropic</span>
+                <span class="commitment-snapshot__title">Improving Alignment and Security</span>
+                <span class="commitment-snapshot__summary">Anthropic committed to pausing frontier RL training for a fixed time, hardening internal security, and improving alignment audits.</span>
+                <button class="commitment-snapshot__toggle" type="button" aria-haspopup="dialog">+</button>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="commitment-snapshot commitment-snapshot--anthropic" data-snapshot-company="anthropic">
+              <div class="commitment-snapshot__content">
+                <span class="commitment-snapshot__company">Anthropic</span>
+                <span class="commitment-snapshot__title">Responsible Scaling Policy</span>
+                <span class="commitment-snapshot__summary">Anthropic’s Responsible Scaling Policy is its framework for categorizing different levels of risk and associated commitments as capabilities scale.</span>
+                <button class="commitment-snapshot__toggle" type="button" aria-haspopup="dialog">+</button>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="commitment-snapshot commitment-snapshot--openai" data-snapshot-company="openai">
+              <div class="commitment-snapshot__content">
+                <span class="commitment-snapshot__company">OpenAI</span>
+                <span class="commitment-snapshot__title">Independent Auditing</span>
+                <span class="commitment-snapshot__summary">In February 2023, OpenAI said its efforts should submit to independent audits before releasing new systems.</span>
+                <button class="commitment-snapshot__toggle" type="button" aria-haspopup="dialog">+</button>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="commitment-snapshot commitment-snapshot--openai commitment-snapshot--superalignment" data-snapshot-company="openai">
+              <div class="commitment-snapshot__content">
+                <span class="commitment-snapshot__company">OpenAI</span>
+                <span class="commitment-snapshot__title">20% of Compute to Superalignment</span>
+                <span class="commitment-snapshot__summary">OpenAI committed to give its superintelligence alignment effort 20% of the compute it had secured to date.</span>
+                <button class="commitment-snapshot__toggle" type="button" aria-haspopup="dialog">+</button>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="commitment-snapshot commitment-snapshot--openai" data-snapshot-company="openai">
+              <div class="commitment-snapshot__content">
+                <span class="commitment-snapshot__company">OpenAI</span>
+                <span class="commitment-snapshot__title">Frontier Governance Framework</span>
+                <span class="commitment-snapshot__summary">OpenAI released the Frontier Governance Framework, which contains useful information about how it grades its own models.</span>
+                <button class="commitment-snapshot__toggle" type="button" aria-haspopup="dialog">+</button>
+              </div>
+            </article>
+          </li>
+        </ul>
       </section>
 
       <section class="directory" id="companies" aria-label="Companies">
@@ -120,6 +190,13 @@
       <p class="load-status" role="status" hidden></p>
       <noscript><p>JavaScript is needed to open the company records. You can also <a href="content/full/">read the source Markdown files</a>.</p></noscript>
     </main>
+    <dialog class="commitment-reader" aria-labelledby="reader-title">
+      <form method="dialog"><button class="commitment-reader__close" aria-label="Close commitment">×</button></form>
+      <article class="commitment-reader__article">
+        <h1 id="reader-title" tabindex="-1"></h1>
+        <div class="commitment-reader__body archive-record"></div>
+      </article>
+    </dialog>
 
   </body>
 </html>
