@@ -107,25 +107,67 @@ Anthropic once gave some people the impression that they planned to not release 
 
 Anthropic [says](https://www.anthropic.com/index/core-views-on-ai-safety#:~:text=Capabilities%3A%20AI,art%20is%20smaller.) "We generally don't publish [capabilities research] because we do not wish to advance the rate of AI capabilities progress." An Anthropic cofounder [says](https://www.lesswrong.com/posts/xhKr5KtvdJRssMeJ3/anthropic-s-core-views-on-ai-safety?commentId=cguvrCn9NZehzdt4r) "we consider all releases on a case by case basis, weighing expected safety benefit against capabilities/acceleratory risk. In the case of difficult scenarios, we have a formal infohazard review procedure."
 
-## Previous record: Long-Term Benefit Trust
+## Long-Term Benefit Trust
 
 Date: 2023-09
 
-Anthropic's [Long-Term Benefit Trust](https://www.anthropic.com/news/the-long-term-benefit-trust)—an independent group with a mandate for safety and benefit-sharing—has the power to elect a majority of its board (as of Nov 2024). [But Anthropic's shareholders can abrogate the Trust and the details are unclear.](https://ailabwatch.org/blog/anthropic-trust-powerless/) More importantly, the Trust doesn't seem to be functioning well.[^note-1] (This is part of Anthropic's internal governance, not really a commitment.)
+Anthropic’s [Long-Term Benefit Trust](https://www.anthropic.com/news/the-long-term-benefit-trust) is **an independent body of five Trustees committed to preserving Anthropic’s mission of long-term safety and benefit-sharing**. It originally started with the ability to elect a singular board seat, and the LTBT now controls 4/7 board seats (or 3 of 6 active seats, since 1 seat is unassigned).
+
+[The board’s main power lies in acting contrary to the interests of stakeholders](https://time.com/6983420/anthropic-structure-openai-incentives/), but it's unclear whether or not the Trust *really* has the power to do this. For example, **shareholders can overrule the Trust with a** ***supermajority*** ([85% of voting stock](https://ailabwatch.substack.com/p/anthropics-certificate-of-incorporation)) **and amend the LTBT**.
+
+**The Trust agreement is not publicly available, nor is knowledge of who owns voting shares** (Note: it seems like anthropic is planning [to give founders extra voting power](https://www.theinformation.com/articles/anthropic-prepares-supervoting-power-founders-readies-mega-ipo) in preparation for the company’s IPO).
+
+### Timeline
+
+- **Sep 19, 2023:** [LTBT announced](https://www.anthropic.com/news/the-long-term-benefit-trust)[^ltbt-2023]
+- **Dec, 2023:** *Jason Matheny stepped down from the Trust to preempt any potential conflicts of interest that might arise with RAND Corporation's policy-related initiatives.*
+- **Apr, 2024:** *Paul Christiano stepped down in April 2024 to take a new role as the Head of AI Safety at the U.S. AI Safety Institute.*[^ltbt-2024]
+- **May 29, 2024:** Jay Kreps, co-founder and CEO of Confluent, gets [appointed to the Board of Directors](https://www.anthropic.com/news/jay-kreps-appointed-to-board-of-directors) by the LTBT.
+- **Jul, 2024:** LTBT gets the power to pick a second board member
+- **Nov, 2024:** LTBT gets the power to replace Daniela Amodei with a third board member
+- **May 28, 2025:** Reed Hastings, Chairman and co-founder of Netflix, [gets appointed to the Board of Directors](https://www.anthropic.com/news/reed-hastings) by the LTBT.
+- **Jun 7, 2025:** National security expert Richard Fontaine [gets appointed to the LTBT](https://www.anthropic.com/news/national-security-expert-richard-fontaine-appointed-to-anthropic-s-long-term-benefit-trust)
+- **Jan 21, 2026:** Mariano-Florentino Cuéllar [gets appointed to the LTBT](https://www.anthropic.com/news/mariano-florentino-long-term-benefit-trust). Kanika Bahl and Zachary Robinson concluded their terms as Trustees.[^ltbt-2026-jan]
+- **Feb 13, 2026:** Chris Liddell [gets appointed to the Board of Directors](https://www.anthropic.com/news/chris-liddell-appointed-anthropic-board). It’s unclear whether or not he was elected by the LTBT or shareholders.
+- **Apr 14, 2026:** Vas Narasimhan [gets appointed to the Board of Directors](https://www.anthropic.com/news/narasimhan-board) by the LTBT. This marks Trust-appointed directors making up a majority of the Board. (Assumed to be Jay Kreps, Reed Hastings, Daniela Amodei, and Vas Narasimhan)
+- **May 22, 2026:** Jay Kreps [steps down from the Board of Directors](https://www.linkedin.com/posts/jaykreps_after-two-exciting-years-ive-stepped-down-activity-7463635608356225024-_6Ao/). This leaves three Trust-appointed directors and three shareholder appointed directors.
+- **Jul 9, 2026:** Ben Bernanke [gets appointed to the LTBT](https://www.anthropic.com/news/ben-bernanke).
+- **Aug 4, 2026:** Mariano-Florentino (Tino) Cuéllar [stepped down from the Trust](https://www.anthropic.com/news/tino-cuellar) to join Anthropic as Chief Global Affairs Officer.[^ltbt-2026-aug]
+
+### Specific Commitments / Statements
+
+- *[The foundation of the Trust is a special class of shares in the company, called](https://corpgov.law.harvard.edu/2023/10/28/anthropic-long-term-benefit-trust/)* ***the Class T Common Stock***. *These shares are held by the Trustees of the Trust and they grant the Trustees* ***the power to elect a gradually increasing number of the company’s directors***.
+  - *The number will initially be one out of the company’s five directors, and will increase to two and eventually three—enough to constitute a majority of the board—* ***upon the passage of time or the achievement of certain fundraising milestones***. *Anthropic’s certificate of incorporation also grants the Trustees, as holders of the Class T Common Stock,* ***the power to receive advance notice of certain key actions by the board that may materially affect the business of the company or its organization.***
+- *The initial Trustees were chosen by the company, but subsequent Trustees will be appointed by the Trustees then serving … Trustees serve only one-year terms.*
+- *[T]he Trust Agreement also authorizes the Trust to be enforced by the company and by groups of the company’s stockholders who have held a sufficient percentage of the company’s equity for a sufficient period of time.*
+  - The only people who can sue/take the trustees to court for breaching the trust are the company, or by stockholders with sufficient equity for sufficient time.
+- *These processes permit amendment by consent of the Voting Trustees and the company’s stockholders; by consent of the Voting Trustees and the company’s directors prior to the time the Voting Trustees gain the power to elect a majority of the directors;* ***or by a supermajority of stockholders***. *Because the last possibility—amendment by a supermajority of stockholders—can be accomplished without the consent of the Voting Trustees,* ***it operates as a kind of failsafe against the actions of the Voting Trustees and safeguards the interests of stockholders. The required supermajority of stockholders grows larger over time…***
 
 ## Further reading
 
 See also [Core Views on AI Safety](https://www.anthropic.com/news/core-views-on-ai-safety) (a discussion of Anthropic's views and their implications). See also [Our response to the UK Government's internal AI safety policy enquiries](https://www.anthropic.com/uk-government-internal-ai-safety-policy-response) (a summary of some policies). Anthropic [shared](https://www-cdn.anthropic.com/fed9cc193a14b84131812372d8d5857f8f304c52/Model_Card_Claude_3_Addendum.pdf#page=6) Claude 3.5 Sonnet with the UK AI Safety Institute and METR before deployment.
 
-[^note-1]: **Long-Term Benefit Trust timeline**
-  2023 Mar 31: Anthropic amends its certificate of incorporation to add the LTBT part
-  2023 Sep 6: LTBT gets power to pick a board member
-  2023 Sep 19: LTBT announced; expected to pick first board member in the fall
-  2023 Dec: Jason Matheny leaves LTBT
-  2024 Apr: Paul Christiano leaves LTBT (due to joining US AISI)
-  2024 May 29: announcement that LTBT put Jay Kreps on the board
-  2024 Jul: LTBT gets power to pick a second board member
-  2024 Nov: LTBT gets power to replace Daniela Amodei with a third board member
-  2025 May 28: announcement that LTBT put Reed Hastings on the board
-  2025 Jun 6: announcement that LTBT added Richard Fontaine
-  (Present: the LTBT is at 4/5 trustees and has filled 2/3 of its board seats)
+[^ltbt-2023]: **Initial Trustees are:**
+  • **Jason Matheny**: CEO of the RAND Corporation
+  • **Kanika Bahl**: CEO & President of Evidence Action
+  • **Neil Buddy Shah**: CEO of the Clinton Health Access Initiative (Chair)
+  • **Paul Christiano**: Founder of the Alignment Research Center
+  • **Zach Robinson**: Interim CEO of Effective Ventures US, CEO of CEA
+[^ltbt-2024]: **At this point, Trustees are:**
+  • *Empty Seat*
+  • **Kanika Bahl**: CEO & President of Evidence Action
+  • **Neil Buddy Shah**: CEO of the Clinton Health Access Initiative (Chair)
+  • *Empty Seat*
+  • **Zach Robinson**: Interim CEO of Effective Ventures US, CEO of CEA
+[^ltbt-2026-jan]: **At this point, Trustees are:**
+  • **Mariano-Florentino Cuéllar**
+  • *Empty Seat*
+  • **Neil Buddy Shah**: CEO of the Clinton Health Access Initiative (Chair)
+  • **Richard Fontaine**
+  • *Empty Seat*
+[^ltbt-2026-aug]: **At this point, Trustees are:**
+  • *Empty Seat*
+  • **Ben Bernanke**: Former Chair of the Federal Reserve of the US
+  • **Neil Buddy Shah**: CEO of the Clinton Health Access Initiative (Chair)
+  • **Richard Fontaine**: CEO of Center for a New American Security
+  • *Empty Seat*

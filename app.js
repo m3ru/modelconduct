@@ -1201,7 +1201,7 @@ function buildCompanyGrid(record, company) {
       expandedBody.id = `expanded-${company}-${sectionIndex}`;
       expandedBody.hidden = true;
       for (const element of body.children) {
-        if (/^H[1-6]$/.test(element.tagName) && /specific commitments/i.test(element.textContent)) break;
+        if (/^H[1-6]$/.test(element.tagName)) break;
         const copy = element.cloneNode(true);
         copy.querySelectorAll(".inline-citation").forEach((marker) => marker.remove());
         expandedBody.append(copy);

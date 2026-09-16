@@ -44,8 +44,6 @@ Date: 2023-12
 
 OpenAI's [Preparedness Framework](https://cdn.openai.com/pdf/18a02b5d-6b67-4cec-ab64-68cdfbddebcd/preparedness-framework-v2.pdf) has some risk assessment and associated safety commitments.
 
-### Microsoft–OpenAI Deployment Safety Board
-
 Microsoft’s [2023 AI Safety Policies](https://blogs.microsoft.com/on-the-issues/2023/10/26/microsofts-ai-safety-policies/) describe capability thresholds jointly defined with OpenAI that trigger reviews before a model’s first release or downstream deployment. The joint Microsoft–OpenAI Deployment Safety Board (DSB) reviews include model capability discovery; Microsoft said it had exercised this process for several frontier models, including GPT-4.
 
 Microsoft has not elaborated on these thresholds, shared details about the DSB, or shared details about past reviews. Microsoft deployed GPT-4 as a test without telling the DSB and initially [denied](https://x.com/kevinroose/status/1798414599152431278) this.
