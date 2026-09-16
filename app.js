@@ -18,25 +18,6 @@ const sentenceSegmenter = new Intl.Segmenter("en", { granularity: "sentence" });
 const gridCompanies = new Set(["anthropic", "openai"]);
 const disclosureCompanies = new Set(cards.map((card) => card.dataset.company));
 
-const genericSourceLabels = new Set([
-  "claimed",
-  "committed",
-  "denied",
-  "joined",
-  "mention",
-  "previously",
-  "publish",
-  "reported",
-  "said",
-  "says",
-  "shared",
-  "signed",
-  "that",
-  "the",
-  "violating",
-  "was",
-]);
-
 const accentColors = {
   anthropic: "var(--anthropic)",
   google: "var(--google)",
@@ -748,6 +729,36 @@ function appendArchiveMarkdown(container, lines, notes, { disclosures = false } 
   flush();
 }
 
+function enhanceTrustTimeline(archive) {
+  const section = [...archive.querySelectorAll(".commitment--disclosure")]
+    .find((entry) => entry.querySelector("h3")?.textContent === "Long-Term Benefit Trust");
+  const heading = [...(section?.querySelectorAll("h4") || [])]
+    .find((entry) => entry.textContent === "Timeline");
+  const list = heading?.nextElementSibling;
+  if (list?.tagName !== "UL") return;
+
+  const timeline = document.createElement("ol");
+  timeline.className = "trust-timeline";
+  timeline.setAttribute("aria-label", "Long-Term Benefit Trust timeline");
+  [...list.children].forEach((item) => {
+    const date = item.firstElementChild;
+    if (date?.tagName !== "STRONG") {
+      timeline.append(item);
+      return;
+    }
+    const label = document.createElement("span");
+    label.className = "trust-timeline__date";
+    label.textContent = date.textContent.replace(/:$/, "");
+    date.remove();
+    const description = document.createElement("div");
+    description.className = "trust-timeline__event";
+    description.append(...item.childNodes);
+    item.append(label, description);
+    timeline.append(item);
+  });
+  list.replaceWith(timeline);
+}
+
 function parseFullMarkdownRecord(markdown, company) {
   const { lines, notes } = extractMarkdownNotes(markdown);
   const titleLineIndex = lines.findIndex((line) => /^#\s+/.test(line));
@@ -773,6 +784,7 @@ function parseFullMarkdownRecord(markdown, company) {
   appendArchiveMarkdown(archive, lines.slice(titleLineIndex + 1), notes, {
     disclosures: disclosureCompanies.has(company),
   });
+  if (company === "anthropic") enhanceTrustTimeline(archive);
   article.append(header, archive);
   return article;
 }
@@ -852,6 +864,42 @@ function bindReferences() {
   });
 }
 
+function positionReaderTooltip(reference) {
+  const reader = reference.closest(".commitment-reader[open]");
+  if (!reader) return;
+  const tooltip = reference.querySelector(".ref__popover");
+  const bounds = reader.getBoundingClientRect();
+  const anchor = reference.querySelector(".ref__trigger").getBoundingClientRect();
+  const inset = 16;
+  const leftEdge = Math.max(0, bounds.left) + inset;
+  const rightEdge = Math.min(innerWidth, bounds.right) - inset;
+  const topEdge = Math.max(0, bounds.top) + inset;
+  const bottomEdge = Math.min(innerHeight, bounds.bottom) - inset;
+  tooltip.style.width = `${Math.max(0, Math.min(360, rightEdge - leftEdge))}px`;
+  tooltip.style.maxHeight = `${Math.max(0, bottomEdge - topEdge)}px`;
+  const size = tooltip.getBoundingClientRect();
+  const left = Math.max(leftEdge, Math.min(anchor.left + anchor.width / 2 - size.width / 2, rightEdge - size.width));
+  const above = anchor.top - size.height - 8;
+  const top = Math.max(topEdge, Math.min(above >= topEdge ? above : anchor.bottom + 8, bottomEdge - size.height));
+  tooltip.style.left = `${left}px`;
+  tooltip.style.top = `${top}px`;
+}
+
+for (const eventName of ["pointerover", "focusin"]) {
+  document.addEventListener(eventName, (event) => {
+    const reference = event.target.closest(".commitment-reader .ref");
+    if (reference) positionReaderTooltip(reference);
+  });
+}
+
+function repositionReaderTooltips(event) {
+  if (event?.target instanceof Element && event.target.closest(".ref__popover")) return;
+  document.querySelectorAll('.commitment-reader[open] .ref:hover, .commitment-reader[open] .ref:focus-within, .commitment-reader[open] .ref[data-open="true"]')
+    .forEach(positionReaderTooltip);
+}
+document.addEventListener("scroll", repositionReaderTooltips, { capture: true, passive: true });
+window.addEventListener("resize", repositionReaderTooltips);
+
 function sourcePublisher(url) {
   const hostname = url.hostname.replace(/^www\./, "");
   const publisherNames = [
@@ -876,22 +924,6 @@ function sourcePublisher(url) {
   return publisherNames.find(([pattern]) => pattern.test(hostname))?.[1] || hostname;
 }
 
-function sourceTitle(link, url) {
-  const text = link.textContent.replace(/\s+/g, " ").trim();
-  const normalizedText = text.toLowerCase().replace(/[.:]$/, "");
-
-  if (url.hostname === "x.com" || url.hostname === "www.x.com") {
-    const account = url.pathname.split("/").filter(Boolean)[0];
-    if (account) return `Post by @${account}`;
-  }
-
-  if (text.length >= 4 && !genericSourceLabels.has(normalizedText)) return text;
-
-  const section = link.closest(".commitment, .archive-section");
-  const sectionTitle = section?.querySelector("h3, h4")?.textContent.trim();
-  return sectionTitle ? `${sectionTitle} — supporting source` : "Supporting source";
-}
-
 function copyTextFallback(text) {
   const textarea = document.createElement("textarea");
   textarea.value = text;
@@ -912,8 +944,7 @@ function copyText(text) {
   return copyTextFallback(text);
 }
 
-function enhanceSources(company) {
-  const article = analysisContent.querySelector(".analysis");
+function enhanceSources(company, article = analysisContent.querySelector(".analysis")) {
   if (!article) return;
 
   const links = [...article.querySelectorAll("a[href]")];
@@ -929,14 +960,12 @@ function enhanceSources(company) {
       source = {
         number: sources.length + 1,
         href: key,
-        title: sourceTitle(link, url),
+        title: url.href,
         publisher: sourcePublisher(url),
       };
       sources.push(source);
       sourceByUrl.set(key, source);
     }
-
-    if (link.closest(".ref__popover")) return;
 
     const marker = document.createElement("button");
     marker.className = "inline-citation";
@@ -1003,22 +1032,6 @@ function enhanceSources(company) {
     list.append(item);
   });
 
-  toggle.addEventListener("click", () => {
-    const willOpen = list.hidden;
-    list.hidden = !willOpen;
-    toggle.setAttribute("aria-expanded", String(willOpen));
-  });
-
-  article.addEventListener("click", (event) => {
-    const marker = event.target.closest(".inline-citation");
-    if (!marker) return;
-    list.hidden = false;
-    toggle.setAttribute("aria-expanded", "true");
-    list.querySelectorAll("li").forEach((item) => item.removeAttribute("data-targeted"));
-    const target = list.querySelector(`#${marker.dataset.sourceTarget}`);
-    target?.setAttribute("data-targeted", "true");
-    target?.scrollIntoView({ behavior: "auto", block: "center" });
-  });
 
   const recordName = article.querySelector("#analysis-title")?.textContent.trim() || company;
   const citationTitle = /commitments/i.test(recordName) ? recordName : `${recordName} commitments`;
@@ -1094,7 +1107,21 @@ function setupCommitmentCarousel() {
   const readerTitle = reader.querySelector("h1");
   const readerBody = reader.querySelector(".commitment-reader__body");
   let readerRequest = 0;
+  const isOutsideReader = (event) => {
+    const bounds = reader.getBoundingClientRect();
+    return event.clientX < bounds.left || event.clientX > bounds.right
+      || event.clientY < bounds.top || event.clientY > bounds.bottom;
+  };
+  let pressedOutsideReader = false;
+  reader.addEventListener("pointerdown", (event) => {
+    pressedOutsideReader = event.target === reader && isOutsideReader(event);
+  });
+  reader.addEventListener("click", (event) => {
+    if (pressedOutsideReader && event.target === reader && isOutsideReader(event)) reader.close();
+    pressedOutsideReader = false;
+  });
   reader.addEventListener("close", () => {
+    pressedOutsideReader = false;
     readerRequest += 1;
     document.body.classList.remove("has-commitment-reader");
   });
@@ -1115,10 +1142,11 @@ function setupCommitmentCarousel() {
       try {
         const record = await loadMarkdownRecord(snapshot.dataset.snapshotCompany, { full: true });
         if (request !== readerRequest || !reader.open) return;
+        enhanceSources(snapshot.dataset.snapshotCompany, record);
         const section = [...record.querySelectorAll("details")].find((entry) =>
           entry.querySelector("h3")?.textContent === sectionTitle);
         if (!section) throw new Error("Commitment section missing");
-        readerBody.replaceChildren(...section.querySelector(".commitment__body").childNodes);
+        readerBody.replaceChildren(...section.querySelector(".commitment__body").childNodes, record.querySelector(".record-sources"));
       } catch (error) {
         if (request !== readerRequest || !reader.open) return;
         readerBody.textContent = "This commitment couldn’t be loaded. Close this view and select the plus again to retry.";
@@ -1176,7 +1204,7 @@ function buildCompanyGrid(record, company) {
     } else {
       const card = document.createElement("article");
       card.className = "commitment-snapshot";
-      if (/20%.*Superalignment/i.test(title)) card.classList.add("commitment-snapshot--superalignment");
+      if (/20%.*Superalignment|public-frontier commitment/i.test(title)) card.classList.add("commitment-snapshot--superalignment");
       const content = document.createElement("div");
       content.className = "commitment-snapshot__content";
       const heading = document.createElement("h2");
@@ -1203,7 +1231,6 @@ function buildCompanyGrid(record, company) {
       for (const element of body.children) {
         if (/^H[1-6]$/.test(element.tagName)) break;
         const copy = element.cloneNode(true);
-        copy.querySelectorAll(".inline-citation").forEach((marker) => marker.remove());
         expandedBody.append(copy);
       }
       trigger.setAttribute("aria-label", `Expand ${heading.textContent}`);
@@ -1229,8 +1256,16 @@ function buildCompanyGrid(record, company) {
         const readerBody = reader.querySelector(".commitment-reader__body");
         readerBody.removeAttribute("aria-busy");
         const popupBody = body.cloneNode(true);
-        popupBody.querySelectorAll(".inline-citation").forEach((marker) => marker.remove());
-        readerBody.replaceChildren(...popupBody.childNodes);
+        const popupSources = record.querySelector(".record-sources").cloneNode(true);
+        popupSources.querySelector(".record-sources__actions")?.remove();
+        readerBody.replaceChildren(...popupBody.childNodes, popupSources);
+        readerBody.querySelectorAll("[id]").forEach((element) => { element.id = `popup-${element.id}`; });
+        readerBody.querySelectorAll("[aria-controls]").forEach((element) => {
+          element.setAttribute("aria-controls", `popup-${element.getAttribute("aria-controls")}`);
+        });
+        readerBody.querySelectorAll("[data-source-target]").forEach((element) => {
+          element.dataset.sourceTarget = `popup-${element.dataset.sourceTarget}`;
+        });
         reader.showModal();
         document.body.classList.add("has-commitment-reader");
         reader.scrollTop = 0;
@@ -1277,6 +1312,46 @@ async function openCompany(company, options = {}) {
   const useGrid = gridCompanies.has(company);
   companyGridObserver?.disconnect();
   analysisContent.replaceChildren(record);
+  const companyTitle = record.querySelector("#analysis-title");
+  const titleIdentity = document.createElement("div");
+  titleIdentity.className = "company-title-identity";
+  companyTitle.replaceWith(titleIdentity);
+  const swatches = document.createElement("span");
+  swatches.className = "company-title-swatches";
+  for (const [color, label] of [["green", "Upheld"], ["yellow", "Unconfirmed"], ["red", "Unfulfilled"]]) {
+    const status = document.createElement("span");
+    status.className = "company-status";
+    status.tabIndex = 0;
+    const tooltipId = `status-${company}-${color}`;
+    status.setAttribute("aria-describedby", tooltipId);
+    const square = document.createElement("span");
+    square.className = `company-title-swatch company-title-swatch--${color}`;
+    square.setAttribute("aria-hidden", "true");
+    const text = document.createElement("span");
+    text.className = "company-status__text";
+    const name = document.createElement("strong");
+    name.textContent = label;
+    const hint = document.createElement("small");
+    hint.textContent = "Hover for clarification";
+    text.append(name, hint);
+    const tooltip = document.createElement("span");
+    tooltip.className = "company-status__tooltip";
+    tooltip.id = tooltipId;
+    tooltip.setAttribute("role", "tooltip");
+    tooltip.textContent = "Definition coming soon";
+    status.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        status.classList.add("company-status--dismissed");
+        event.stopPropagation();
+      }
+    });
+    for (const event of ["pointerenter", "focus"]) {
+      status.addEventListener(event, () => status.classList.remove("company-status--dismissed"));
+    }
+    status.append(square, text, tooltip);
+    swatches.append(status);
+  }
+  titleIdentity.append(companyTitle, swatches);
   analysisShell.hidden = false;
   activeCompany = company;
   showCompanyRail(company);
@@ -1370,6 +1445,23 @@ window.addEventListener("afterprint", () => {
 });
 
 document.addEventListener("click", (event) => {
+  const citation = event.target.closest(".inline-citation");
+  const sourceToggle = event.target.closest(".record-sources__toggle");
+  if (citation || sourceToggle) {
+    const container = event.target.closest(".commitment-reader, .analysis");
+    const list = container?.querySelector(".record-sources__list");
+    const toggle = container?.querySelector(".record-sources__toggle");
+    if (list && toggle) {
+      list.hidden = citation ? false : !list.hidden;
+      toggle.setAttribute("aria-expanded", String(!list.hidden));
+      if (citation) {
+        list.querySelectorAll("[data-targeted]").forEach((item) => item.removeAttribute("data-targeted"));
+        const target = [...list.children].find((item) => item.id === citation.dataset.sourceTarget);
+        target?.setAttribute("data-targeted", "true");
+        target?.scrollIntoView({ block: "center" });
+      }
+    }
+  }
   if (!event.target.closest(".ref")) closeReferences();
 });
 
@@ -1423,7 +1515,7 @@ async function setupCompanyCommitmentStrips() {
       const tile = document.createElement("button");
       tile.type = "button";
       tile.className = "company-commitment-tile";
-      if (/20%.*Superalignment/i.test(title)) tile.classList.add("company-commitment-tile--superalignment");
+      if (/20%.*Superalignment|public-frontier commitment/i.test(title)) tile.classList.add("company-commitment-tile--superalignment");
       tile.dataset.label = title;
       tile.setAttribute("aria-label", `${title} — open in the ${companyName} record`);
       tile.addEventListener("pointerenter", () => positionCommitmentTileLabel(tile));
