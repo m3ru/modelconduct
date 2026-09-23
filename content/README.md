@@ -31,15 +31,26 @@ hover notes. Their structure is even more direct:
   revealed on click. Readers can also expand or collapse all topics at once.
 - For those collapsed rows, an optional `Date: YYYY-MM` line immediately below
   the heading becomes a visible date label and is not shown in the expanded text.
+- An optional `Status: upheld`, `Status: unconfirmed`, or `Status: unfulfilled`
+  line (directly above or below the date) sets the entry's status. It colors the
+  entry's card and homepage square, names the status on the card, and counts
+  toward the company's status totals. Leave it out for context entries that
+  aren't assessed; they appear without a status. The definitions shown on hover
+  are `statusInfo` near the top of `app.js`.
 - Records without `##` headings appear as continuous text.
 - `### Heading` creates a smaller heading within that section.
 
 For Anthropic and OpenAI, full-record sections also populate the company card
-grid and the small commitment tiles on the homepage automatically. The featured
+grid and the small commitment tiles on the homepage automatically. Text between
+the `# Company name` line and the first `##` heading becomes a Summary card at
+the start of the grid; without such text, no Summary card appears. The featured
 homepage carousel is curated separately in `index.html`. Its cards open the
 matching Markdown section by title; an abbreviated display title needs a
 `data-snapshot-section` attribute with the exact `##` heading. Carousel order
 does not affect which section opens.
+
+Each entry also has its own link, made from its heading: `## Model Spec` in
+`openai.md` is `#openai/model-spec`. Renaming a heading changes its link.
 
 In either kind of record, do not manually add citation numbers or edit the
 source drawer. The site creates both from the links in the Markdown.
@@ -50,6 +61,7 @@ For example:
 ## Responsible Scaling Policy v3
 
 Date: 2026-02
+Status: unconfirmed
 
 The full entry begins here.
 ```

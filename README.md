@@ -16,11 +16,14 @@ The site needs HTTP to fetch the Markdown records.
 
 ## Design and navigation
 
-The directory pairs each company with a description of the contents of its
-record. The page goes directly from the original introduction to the company
-list, with an editable “What’s included” aside in `index.html`. Warm neutrals,
-plum links, and ruled rows keep the attention on the
-information, with company colors confined to the identifying marks.
+The homepage opens with the title and a one-sentence description, then the
+featured commitments, then the directory. Each assessed company row shows one
+square per commitment, sorted by status, with the counts in words; a legend
+above the rows names each status and gives its definition on hover. Companies
+not yet assessed show the description of their record from `index.html`.
+Status is shown in words as well as color everywhere it appears. Warm neutrals
+and plum links keep the attention on the information, with company colors
+confined to the identifying marks.
 
 Records open as ordinary scrolling pages beside a named company index. On
 smaller screens, the index becomes a horizontal company switcher. Each Markdown
@@ -29,6 +32,11 @@ without these headings appear as continuous text. Long headings wrap, and dates
 remain visible while a topic is closed.
 
 - Company links have stable fragments, such as `#anthropic` and `#openai`.
+- Each commitment has its own link, such as `#openai/model-spec`. Opening a
+  commitment puts that link in the address bar, and Back closes it. Its dialog
+  lists only that commitment's sources and can copy a citation for it.
+- On assessed records, the status counts under the company name filter the
+  cards.
 - Browser Back and Forward work between the directory and company records.
 - The back control and Escape return to the directory and restore focus.
 - Numbered citations open a deduplicated list of original sources.
@@ -43,7 +51,8 @@ Anthropic and OpenAI records display as a three-column card grid on wide screens
 with fewer columns on smaller screens. Each card shows its heading and the full
 first sentence of its first paragraph. The plus button expands the text before
 the Specific Commitments heading (or all body text when that heading is absent).
-The expanded card's See more button opens the complete section in a dialog;
+Each card also shows its date and status. The expanded card's See more
+button opens the complete section in a dialog;
 Further reading stays below the grid. Card text comes directly from
 the Markdown records.
 
@@ -58,8 +67,8 @@ contents of the public records when the research changes.
 
 ## Saved copy
 
-The homepage subtitle, shown right-aligned beside the directory and kept here so
-the wording survives layout changes:
+The homepage subtitle, shown below the title and kept here so the wording
+survives layout changes:
 
 > **We collect AI companies' commitments relevant to AI safety and extreme risks.**
 > Safety policies, governance promises, and shared industry commitments included.

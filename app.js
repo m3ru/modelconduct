@@ -27,6 +27,81 @@ const accentColors = {
   other: "var(--other)",
 };
 
+// Draft definitions, shown wherever a status is named. Edit freely.
+const statusInfo = {
+  upheld: {
+    label: "Upheld",
+    definition: "Public evidence shows the company has done what it said.",
+  },
+  unconfirmed: {
+    label: "Unconfirmed",
+    definition: "There isn’t enough public evidence to tell whether the company has kept this commitment.",
+  },
+  unfulfilled: {
+    label: "Unfulfilled",
+    definition: "The company has clearly not kept this commitment, or has quietly withdrawn it.",
+  },
+};
+const statusOrder = Object.keys(statusInfo);
+const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+function formatRecordDate(value) {
+  const [year, month] = value.split("-");
+  return month ? `${monthNames[Number(month) - 1]} ${year}` : year;
+}
+
+function slugify(text) {
+  return text.toLowerCase().replace(/[^a-z0-9\s-]/g, "").trim().replace(/[\s-]+/g, "-");
+}
+
+function companyName(company) {
+  return cards.find((card) => card.dataset.company === company)
+    ?.querySelector(".company-card__name").textContent.trim() || company;
+}
+
+function describeCommitment(meta, { company, date, status }) {
+  const parts = [company, date && formatRecordDate(date)].filter(Boolean);
+  meta.replaceChildren(parts.join(" · "));
+  if (statusInfo[status]) {
+    const label = document.createElement("strong");
+    label.textContent = statusInfo[status].label;
+    meta.append(parts.length ? " · " : "", label);
+  }
+}
+
+// A status name with its swatch and, on hover or focus, its definition.
+function statusKey(status, { scope, text = statusInfo[status].label, control = "span" }) {
+  const key = document.createElement("span");
+  const trigger = document.createElement(control);
+  const swatch = document.createElement("span");
+  const tooltip = document.createElement("span");
+
+  key.className = `status-key status-key--${status}`;
+  trigger.className = "status-key__trigger";
+  if (control === "button") trigger.type = "button";
+  else trigger.tabIndex = 0;
+  swatch.className = `status-swatch status-swatch--${status}`;
+  swatch.setAttribute("aria-hidden", "true");
+  tooltip.className = "status-key__tooltip";
+  tooltip.id = `status-${scope}-${status}`;
+  tooltip.setAttribute("role", "tooltip");
+  tooltip.textContent = statusInfo[status].definition;
+  trigger.setAttribute("aria-describedby", tooltip.id);
+  trigger.append(swatch, text);
+
+  key.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !key.classList.contains("status-key--dismissed")) {
+      key.classList.add("status-key--dismissed");
+      event.stopPropagation();
+    }
+  });
+  for (const event of ["pointerenter", "focusin"]) {
+    key.addEventListener(event, () => key.classList.remove("status-key--dismissed"));
+  }
+  key.append(trigger, tooltip);
+  return key;
+}
+
 const railHomeItem = document.createElement("li");
 const railHomeLink = document.createElement("a");
 
@@ -637,46 +712,26 @@ function appendArchiveMarkdown(container, lines, notes, { disclosures = false } 
     let contentLines = pendingLines;
 
     if (currentDisclosureRow) {
-      const metadataIndex = contentLines.findIndex((line) => line.trim());
-      const dateMatch = metadataIndex >= 0
-        ? contentLines[metadataIndex].match(/^Date:\s*(\d{4})-(\d{2})\s*$/i)
-        : null;
-      const monthIndex = dateMatch ? Number(dateMatch[2]) - 1 : -1;
+      // Optional "Date: YYYY-MM" and "Status: …" lines directly below the heading.
+      let metadataEnd = 0;
+      for (; metadataEnd < contentLines.length; metadataEnd += 1) {
+        const line = contentLines[metadataEnd].trim();
+        if (!line) continue;
+        const date = line.match(/^Date:\s*(\d{4})-(\d{2})$/i);
+        const status = line.match(/^Status:\s*(\w+)$/i)?.[1].toLowerCase();
+        if (date && date[2] >= 1 && date[2] <= 12) currentDisclosureRow.dataset.date = `${date[1]}-${date[2]}`;
+        else if (statusInfo[status]) currentDisclosureRow.dataset.status = status;
+        else break;
+      }
+      contentLines = contentLines.slice(metadataEnd);
 
-      if (dateMatch && monthIndex >= 0 && monthIndex < 12) {
-        const monthLabels = [
-          ["JAN", "January"],
-          ["FEB", "February"],
-          ["MAR", "March"],
-          ["APR", "April"],
-          ["MAY", "May"],
-          ["JUN", "June"],
-          ["JUL", "July"],
-          ["AUG", "August"],
-          ["SEP", "September"],
-          ["OCT", "October"],
-          ["NOV", "November"],
-          ["DEC", "December"],
-        ];
-        const [shortMonth, longMonth] = monthLabels[monthIndex];
+      if (currentDisclosureRow.dataset.date) {
         const time = document.createElement("time");
-        const label = document.createElement("span");
-        const month = document.createElement("span");
-        const year = document.createElement("span");
-
         time.className = "archive-disclosure-date";
-        time.dateTime = `${dateMatch[1]}-${dateMatch[2]}`;
-        time.setAttribute("aria-label", `${longMonth} ${dateMatch[1]}`);
-        label.className = "archive-disclosure-date__label";
-        month.className = "archive-disclosure-date__month";
-        year.className = "archive-disclosure-date__year";
-        month.textContent = shortMonth[0] + shortMonth.slice(1).toLowerCase();
-        year.textContent = dateMatch[1];
-        label.append(month, year);
-        time.append(label);
+        time.dateTime = currentDisclosureRow.dataset.date;
+        time.textContent = formatRecordDate(currentDisclosureRow.dataset.date);
         currentDisclosureRow.classList.add("archive-disclosure-row--dated");
         currentDisclosureRow.prepend(time);
-        contentLines = contentLines.filter((_, index) => index !== metadataIndex);
       }
     }
 
@@ -784,6 +839,7 @@ function parseFullMarkdownRecord(markdown, company) {
   appendArchiveMarkdown(archive, lines.slice(titleLineIndex + 1), notes, {
     disclosures: disclosureCompanies.has(company),
   });
+  if (!archive.querySelector(".archive-disclosure-row")) archive.classList.remove("archive-record--disclosure");
   if (company === "anthropic") enhanceTrustTimeline(archive);
   article.append(header, archive);
   return article;
@@ -851,8 +907,8 @@ function closeReferences(except = null) {
   });
 }
 
-function bindReferences() {
-  analysisContent.querySelectorAll(".ref__trigger").forEach((trigger) => {
+function bindReferences(root = analysisContent) {
+  root.querySelectorAll(".ref__trigger").forEach((trigger) => {
     trigger.addEventListener("click", (event) => {
       event.stopPropagation();
       const reference = trigger.closest(".ref");
@@ -944,8 +1000,11 @@ function copyText(text) {
   return copyTextFallback(text);
 }
 
-function enhanceSources(company, article = analysisContent.querySelector(".analysis")) {
+// With a commitment (slug and title), numbering, ids, the permanent link, and
+// the citation cover only that commitment.
+function enhanceSources(company, article = analysisContent.querySelector(".analysis"), commitment = null) {
   if (!article) return;
+  const scope = commitment ? `${company}-${commitment.slug}` : company;
 
   const links = [...article.querySelectorAll("a[href]")];
   const sourceByUrl = new Map();
@@ -971,7 +1030,7 @@ function enhanceSources(company, article = analysisContent.querySelector(".analy
     marker.className = "inline-citation";
     marker.type = "button";
     marker.textContent = `[${source.number}]`;
-    marker.dataset.sourceTarget = `source-${company}-${source.number}`;
+    marker.dataset.sourceTarget = `source-${scope}-${source.number}`;
     marker.setAttribute("aria-label", `Show source ${source.number}: ${source.title}`);
     link.after(marker);
   });
@@ -992,22 +1051,22 @@ function enhanceSources(company, article = analysisContent.querySelector(".analy
   toggle.className = "record-sources__toggle";
   toggle.type = "button";
   toggle.setAttribute("aria-expanded", "false");
-  toggle.setAttribute("aria-controls", `source-list-${company}`);
+  toggle.setAttribute("aria-controls", `source-list-${scope}`);
   toggle.textContent = `Sources (${sources.length})`;
 
   actions.className = "record-sources__actions";
   citeButton.className = "record-sources__action record-sources__cite";
   citeButton.type = "button";
-  citeButton.textContent = "Cite this record";
+  citeButton.textContent = commitment ? "Cite this commitment" : "Cite this record";
 
   const permanentUrl = new URL(location.href);
-  permanentUrl.hash = company;
+  permanentUrl.hash = commitment ? `${company}/${commitment.slug}` : company;
   permalink.className = "record-sources__action";
   permalink.href = permanentUrl.href;
   permalink.textContent = "Permanent link";
 
   list.className = "record-sources__list";
-  list.id = `source-list-${company}`;
+  list.id = `source-list-${scope}`;
   list.hidden = true;
 
   sources.forEach((source) => {
@@ -1017,7 +1076,7 @@ function enhanceSources(company, article = analysisContent.querySelector(".analy
     const link = document.createElement("a");
     const publisher = document.createElement("span");
 
-    item.id = `source-${company}-${source.number}`;
+    item.id = `source-${scope}-${source.number}`;
     number.className = "record-source__number";
     number.textContent = `[${source.number}]`;
     body.className = "record-source__body";
@@ -1032,11 +1091,12 @@ function enhanceSources(company, article = analysisContent.querySelector(".analy
     list.append(item);
   });
 
-
   const recordName = article.querySelector("#analysis-title")?.textContent.trim() || company;
   const citationTitle = /commitments/i.test(recordName) ? recordName : `${recordName} commitments`;
   const accessed = new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
-  const citation = `“${citationTitle},” Commitments (based on AI Lab Watch research), accessed ${accessed}, ${permanentUrl.href}.`;
+  const citation = commitment
+    ? `“${commitment.title},” ${companyName(company)} commitments (based on AI Lab Watch research), accessed ${accessed}, ${permanentUrl.href}.`
+    : `“${citationTitle},” Commitments (based on AI Lab Watch research), accessed ${accessed}, ${permanentUrl.href}.`;
   citeButton.addEventListener("click", async () => {
     await copyText(citation);
     citeButton.textContent = "Citation copied";
@@ -1077,6 +1137,85 @@ function enhanceRecord() {
   titleRow.append(controls);
 }
 
+const reader = document.querySelector(".commitment-reader");
+const readerTitle = reader.querySelector("h1");
+const readerMeta = reader.querySelector(".commitment-reader__meta");
+const readerBody = reader.querySelector(".commitment-reader__body");
+let readerRequest = 0;
+let readerAddedHistory = false;
+let pressedOutsideReader = false;
+
+const isOutsideReader = (event) => {
+  const bounds = reader.getBoundingClientRect();
+  return event.clientX < bounds.left || event.clientX > bounds.right
+    || event.clientY < bounds.top || event.clientY > bounds.bottom;
+};
+reader.addEventListener("pointerdown", (event) => {
+  pressedOutsideReader = event.target === reader && isOutsideReader(event);
+});
+reader.addEventListener("click", (event) => {
+  if (pressedOutsideReader && event.target === reader && isOutsideReader(event)) reader.close();
+  pressedOutsideReader = false;
+});
+reader.addEventListener("close", () => {
+  pressedOutsideReader = false;
+  readerRequest += 1;
+  document.body.classList.remove("has-commitment-reader");
+  // Closing returns the address bar to the page underneath.
+  if (location.hash.includes("/")) {
+    if (readerAddedHistory) history.back();
+    else history.replaceState(null, "", `${location.pathname}${location.search}${activeCompany ? `#${activeCompany}` : ""}`);
+  }
+  readerAddedHistory = false;
+});
+
+function findCommitmentRow(record, match) {
+  const slug = slugify(match);
+  return [...record.querySelectorAll(".archive-disclosure-row")]
+    .find((row) => slugify(row.querySelector("h3").textContent) === slug);
+}
+
+// Opens one commitment by title or slug, and puts its link in the address bar
+// so Back closes it and the address can be shared as is.
+async function openCommitmentReader(company, match) {
+  const request = ++readerRequest;
+  let row = null;
+  try {
+    row = findCommitmentRow(await loadMarkdownRecord(company, { full: true }), match);
+  } catch (error) {
+    row = null;
+  }
+  if (request !== readerRequest) return;
+
+  if (row) {
+    const title = row.querySelector("h3").textContent;
+    const slug = slugify(title);
+    readerTitle.textContent = title;
+    describeCommitment(readerMeta, { company: companyName(company), date: row.dataset.date, status: row.dataset.status });
+    readerBody.replaceChildren(...row.querySelector(".commitment__body").childNodes);
+    enhanceSources(company, readerBody, { slug, title });
+    bindReferences(readerBody);
+    const url = `${location.pathname}${location.search}#${company}/${slug}`;
+    if (location.hash !== `#${company}/${slug}`) {
+      if (reader.open) history.replaceState(null, "", url);
+      else {
+        history.pushState(null, "", url);
+        readerAddedHistory = true;
+      }
+    }
+  } else {
+    readerTitle.textContent = "Commitment not found";
+    describeCommitment(readerMeta, { company: companyName(company) });
+    readerBody.textContent = "This commitment couldn’t be loaded. Close this view and try again.";
+  }
+  if (!reader.open) {
+    reader.showModal();
+    document.body.classList.add("has-commitment-reader");
+  }
+  reader.scrollTop = 0;
+  readerTitle.focus();
+}
+
 function setupCommitmentCarousel() {
   const carousel = document.querySelector(".commitment-carousel");
   if (!carousel) return;
@@ -1103,57 +1242,12 @@ function setupCommitmentCarousel() {
   previous.addEventListener("click", () => move(-1));
   next.addEventListener("click", () => move(1));
   track.addEventListener("scroll", updateControls, { passive: true });
-  const reader = document.querySelector(".commitment-reader");
-  const readerTitle = reader.querySelector("h1");
-  const readerBody = reader.querySelector(".commitment-reader__body");
-  let readerRequest = 0;
-  const isOutsideReader = (event) => {
-    const bounds = reader.getBoundingClientRect();
-    return event.clientX < bounds.left || event.clientX > bounds.right
-      || event.clientY < bounds.top || event.clientY > bounds.bottom;
-  };
-  let pressedOutsideReader = false;
-  reader.addEventListener("pointerdown", (event) => {
-    pressedOutsideReader = event.target === reader && isOutsideReader(event);
-  });
-  reader.addEventListener("click", (event) => {
-    if (pressedOutsideReader && event.target === reader && isOutsideReader(event)) reader.close();
-    pressedOutsideReader = false;
-  });
-  reader.addEventListener("close", () => {
-    pressedOutsideReader = false;
-    readerRequest += 1;
-    document.body.classList.remove("has-commitment-reader");
-  });
   snapshots.forEach((snapshot) => {
     const sectionTitle = snapshot.dataset.snapshotSection
       || snapshot.querySelector(".commitment-snapshot__title").textContent.trim();
     const trigger = snapshot.querySelector("button");
     trigger.setAttribute("aria-label", `Read ${sectionTitle}`);
-    trigger.addEventListener("click", async () => {
-      const request = ++readerRequest;
-      readerTitle.textContent = sectionTitle;
-      readerBody.textContent = "Loading commitment…";
-      readerBody.setAttribute("aria-busy", "true");
-      reader.showModal();
-      document.body.classList.add("has-commitment-reader");
-      reader.scrollTop = 0;
-      readerTitle.focus();
-      try {
-        const record = await loadMarkdownRecord(snapshot.dataset.snapshotCompany, { full: true });
-        if (request !== readerRequest || !reader.open) return;
-        enhanceSources(snapshot.dataset.snapshotCompany, record);
-        const section = [...record.querySelectorAll("details")].find((entry) =>
-          entry.querySelector("h3")?.textContent === sectionTitle);
-        if (!section) throw new Error("Commitment section missing");
-        readerBody.replaceChildren(...section.querySelector(".commitment__body").childNodes, record.querySelector(".record-sources"));
-      } catch (error) {
-        if (request !== readerRequest || !reader.open) return;
-        readerBody.textContent = "This commitment couldn’t be loaded. Close this view and select the plus again to retry.";
-      } finally {
-        if (request === readerRequest) readerBody.removeAttribute("aria-busy");
-      }
-    });
+    trigger.addEventListener("click", () => openCommitmentReader(snapshot.dataset.snapshotCompany, sectionTitle));
   });
   new ResizeObserver(updateControls).observe(track);
   updateControls();
@@ -1166,32 +1260,39 @@ function layoutCompanyCards(grid) {
   const gap = 16;
   const width = (grid.clientWidth - gap * (columnCount - 1)) / columnCount;
   const heights = Array(columnCount).fill(0);
-  [...grid.children].forEach((card, index) => {
-    const span = index === 0 ? Math.min(2, columnCount) : 1;
-    const column = index === 0 ? 0 : heights.indexOf(Math.min(...heights));
+  [...grid.children].filter((card) => !card.hidden).forEach((card) => {
+    const isSummary = card.classList.contains("company-summary");
+    const span = isSummary ? Math.min(2, columnCount) : 1;
+    const column = isSummary ? 0 : heights.indexOf(Math.min(...heights));
     card.style.width = `${width * span + gap * (span - 1)}px`;
     card.style.left = `${column * (width + gap)}px`;
     card.style.top = `${heights[column]}px`;
     const bottom = heights[column] + card.offsetHeight + gap;
     for (let offset = 0; offset < span; offset += 1) heights[column + offset] = bottom;
   });
-  grid.style.height = `${Math.max(...heights) - gap}px`;
+  grid.style.height = `${Math.max(0, Math.max(...heights) - gap)}px`;
 }
 
 function buildCompanyGrid(record, company) {
   companyGridObserver?.disconnect();
+  const archive = record.querySelector(".archive-record, .commitment-list");
   const sections = [...record.querySelectorAll("details.commitment--disclosure")];
   const grid = document.createElement("div");
   grid.className = "company-commitments";
-  const overview = document.createElement("section");
-  overview.className = "company-summary";
-  const overviewHeading = document.createElement("h2");
-  overviewHeading.textContent = "Summary";
-  overview.append(overviewHeading);
-  grid.append(overview);
+  // Text above the first ## heading becomes the Summary card.
+  const intro = [...archive.children].filter((element) => !element.matches(".archive-disclosure-row, .commitment"));
+  if (intro.length) {
+    const overview = document.createElement("section");
+    overview.className = "company-summary";
+    const overviewHeading = document.createElement("h2");
+    overviewHeading.textContent = "Summary";
+    overview.append(overviewHeading, ...intro);
+    grid.append(overview);
+  }
   const furtherReading = [];
 
   sections.forEach((section, sectionIndex) => {
+    const row = section.closest(".archive-disclosure-row");
     const title = section.querySelector("h3").textContent;
     const body = section.querySelector(".commitment__body");
     if (title.toLowerCase() === "further reading") {
@@ -1204,7 +1305,8 @@ function buildCompanyGrid(record, company) {
     } else {
       const card = document.createElement("article");
       card.className = "commitment-snapshot";
-      if (/20%.*Superalignment|public-frontier commitment/i.test(title)) card.classList.add("commitment-snapshot--superalignment");
+      if (row?.dataset.status) card.dataset.status = row.dataset.status;
+      else card.classList.add("commitment-snapshot--unassessed");
       const content = document.createElement("div");
       content.className = "commitment-snapshot__content";
       const heading = document.createElement("h2");
@@ -1216,11 +1318,11 @@ function buildCompanyGrid(record, company) {
       summary.className = "commitment-snapshot__summary";
       const paragraphText = paragraph?.textContent.trim() || "";
       const sentenceText = paragraphText.replace(/\b(?:e\.g\.|i\.e\.|Mr\.|Mrs\.|Dr\.|Prof\.|vs\.)/gi,
-        (abbreviation) => abbreviation.replaceAll(".", "\uE000"));
-      summary.textContent = (sentenceSegmenter.segment(sentenceText)[Symbol.iterator]().next().value?.segment || "").replaceAll("\uE000", ".");
-      const attribution = document.createElement("span");
-      attribution.className = "commitment-snapshot__company";
-      attribution.textContent = company === "openai" ? "OpenAI" : "Anthropic";
+        (abbreviation) => abbreviation.replaceAll(".", ""));
+      summary.textContent = (sentenceSegmenter.segment(sentenceText)[Symbol.iterator]().next().value?.segment || "").replaceAll("", ".");
+      const meta = document.createElement("span");
+      meta.className = "commitment-snapshot__meta";
+      describeCommitment(meta, { date: row?.dataset.date, status: row?.dataset.status });
       const trigger = document.createElement("button");
       trigger.type = "button";
       trigger.className = "commitment-snapshot__toggle";
@@ -1249,42 +1351,52 @@ function buildCompanyGrid(record, company) {
       seeMore.textContent = "See more";
       seeMore.setAttribute("aria-haspopup", "dialog");
       seeMore.setAttribute("aria-label", `See full ${heading.textContent}`);
-      seeMore.addEventListener("click", () => {
-        const reader = document.querySelector(".commitment-reader");
-        const readerTitle = reader.querySelector("h1");
-        readerTitle.textContent = title;
-        const readerBody = reader.querySelector(".commitment-reader__body");
-        readerBody.removeAttribute("aria-busy");
-        const popupBody = body.cloneNode(true);
-        const popupSources = record.querySelector(".record-sources").cloneNode(true);
-        popupSources.querySelector(".record-sources__actions")?.remove();
-        readerBody.replaceChildren(...popupBody.childNodes, popupSources);
-        readerBody.querySelectorAll("[id]").forEach((element) => { element.id = `popup-${element.id}`; });
-        readerBody.querySelectorAll("[aria-controls]").forEach((element) => {
-          element.setAttribute("aria-controls", `popup-${element.getAttribute("aria-controls")}`);
-        });
-        readerBody.querySelectorAll("[data-source-target]").forEach((element) => {
-          element.dataset.sourceTarget = `popup-${element.dataset.sourceTarget}`;
-        });
-        reader.showModal();
-        document.body.classList.add("has-commitment-reader");
-        reader.scrollTop = 0;
-        readerTitle.focus();
-      });
+      seeMore.addEventListener("click", () => openCommitmentReader(company, title));
       expandedBody.append(seeMore);
-      content.append(heading, summary, expandedBody, attribution, trigger);
+      content.append(heading, summary, expandedBody, meta, trigger);
       card.append(content);
       grid.append(card);
     }
-    (section.closest(".archive-disclosure-row") || section).remove();
+    (row || section).remove();
   });
-  const archive = record.querySelector(".archive-record, .commitment-list");
   archive.classList.remove("archive-record--disclosure");
   archive.append(grid, ...furtherReading);
   record.classList.add("analysis--card-grid");
   companyGridObserver = new ResizeObserver(() => layoutCompanyCards(grid));
   companyGridObserver.observe(grid);
   [...grid.children].forEach((card) => companyGridObserver.observe(card));
+}
+
+// Status counts double as the legend and as a filter for the cards.
+function buildStatusFilter(record, company) {
+  const grid = record.querySelector(".company-commitments");
+  const assessed = [...(grid?.querySelectorAll(".commitment-snapshot[data-status]") || [])];
+  if (!assessed.length) return;
+
+  const filter = document.createElement("div");
+  filter.className = "status-filter";
+  filter.setAttribute("role", "group");
+  filter.setAttribute("aria-label", "Show commitments by status");
+  let active = null;
+
+  const buttons = statusOrder.map((status) => {
+    const count = assessed.filter((card) => card.dataset.status === status).length;
+    const key = statusKey(status, { scope: company, text: `${count} ${statusInfo[status].label}`, control: "button" });
+    const button = key.querySelector("button");
+    button.dataset.status = status;
+    button.disabled = !count;
+    button.setAttribute("aria-pressed", "false");
+    button.addEventListener("click", () => {
+      active = active === status ? null : status;
+      buttons.forEach((entry) => entry.setAttribute("aria-pressed", String(entry.dataset.status === active)));
+      [...grid.children].forEach((card) => { card.hidden = Boolean(active) && card.dataset.status !== active; });
+      layoutCompanyCards(grid);
+    });
+    filter.append(key);
+    return button;
+  });
+
+  record.querySelector(".analysis__header").append(filter);
 }
 
 async function openCompany(company, options = {}) {
@@ -1312,51 +1424,14 @@ async function openCompany(company, options = {}) {
   const useGrid = gridCompanies.has(company);
   companyGridObserver?.disconnect();
   analysisContent.replaceChildren(record);
-  const companyTitle = record.querySelector("#analysis-title");
-  const titleIdentity = document.createElement("div");
-  titleIdentity.className = "company-title-identity";
-  companyTitle.replaceWith(titleIdentity);
-  const swatches = document.createElement("span");
-  swatches.className = "company-title-swatches";
-  for (const [color, label] of [["green", "Upheld"], ["yellow", "Unconfirmed"], ["red", "Unfulfilled"]]) {
-    const status = document.createElement("span");
-    status.className = "company-status";
-    status.tabIndex = 0;
-    const tooltipId = `status-${company}-${color}`;
-    status.setAttribute("aria-describedby", tooltipId);
-    const square = document.createElement("span");
-    square.className = `company-title-swatch company-title-swatch--${color}`;
-    square.setAttribute("aria-hidden", "true");
-    const text = document.createElement("span");
-    text.className = "company-status__text";
-    const name = document.createElement("strong");
-    name.textContent = label;
-    const hint = document.createElement("small");
-    hint.textContent = "Hover for clarification";
-    text.append(name, hint);
-    const tooltip = document.createElement("span");
-    tooltip.className = "company-status__tooltip";
-    tooltip.id = tooltipId;
-    tooltip.setAttribute("role", "tooltip");
-    tooltip.textContent = "Definition coming soon";
-    status.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") {
-        status.classList.add("company-status--dismissed");
-        event.stopPropagation();
-      }
-    });
-    for (const event of ["pointerenter", "focus"]) {
-      status.addEventListener(event, () => status.classList.remove("company-status--dismissed"));
-    }
-    status.append(square, text, tooltip);
-    swatches.append(status);
-  }
-  titleIdentity.append(companyTitle, swatches);
   analysisShell.hidden = false;
   activeCompany = company;
   showCompanyRail(company);
   enhanceSources(company);
-  if (useGrid) buildCompanyGrid(record, company);
+  if (useGrid) {
+    buildCompanyGrid(record, company);
+    buildStatusFilter(record, company);
+  }
   enhanceRecord();
   bindReferences();
   renderTimeline(company);
@@ -1424,14 +1499,19 @@ cards.forEach((card) => {
 
 closeButton.addEventListener("click", () => closeCompany());
 
-window.addEventListener("hashchange", () => {
-  const company = location.hash.slice(1);
+// "#openai" opens a record; "#openai/commitment-title" also opens that commitment.
+async function routeFromHash({ initial = false } = {}) {
+  const [company, slug] = location.hash.slice(1).split("/");
+  if (!slug && reader.open) reader.close();
   if (cards.some((card) => card.dataset.company === company)) {
-    if (company !== activeCompany) openCompany(company, { updateHash: false });
-  } else if (!company || company === "companies") {
+    if (company !== activeCompany) await openCompany(company, { updateHash: false, scroll: !initial });
+    if (slug && activeCompany === company) openCommitmentReader(company, slug);
+  } else if (!initial && activeCompany && (!company || company === "companies")) {
     closeCompany({ updateHash: false });
   }
-});
+}
+
+window.addEventListener("hashchange", () => routeFromHash());
 
 // A printed record includes the contents of its closed disclosures as well.
 let printDisclosures = [];
@@ -1482,10 +1562,10 @@ function positionCommitmentTileLabel(tile) {
   tile.style.setProperty("--label-top", `${bounds.top}px`);
 }
 
-async function setupCompanyCommitmentStrips() {
-  cards.forEach((card) => {
-    if (!gridCompanies.has(card.dataset.company)) card.classList.add("company-card--pending");
-  });
+// Assessed companies get one square per commitment, sorted by status, plus
+// counts; featured cards pick up their date and status from the same records.
+async function decorateFromRecords() {
+  const legend = document.querySelector(".status-legend");
 
   await Promise.all([...gridCompanies].map(async (company) => {
     const card = cards.find((item) => item.dataset.company === company);
@@ -1498,53 +1578,69 @@ async function setupCompanyCommitmentStrips() {
       return;
     }
 
-    const titles = [...record.querySelectorAll("details.commitment--disclosure")]
-      .map((section) => section.querySelector("h3")?.textContent.trim() || "")
-      .filter((title) => title.toLowerCase() !== "further reading");
-    if (!titles.length) return;
+    const rows = [...record.querySelectorAll(".archive-disclosure-row")]
+      .filter((row) => row.querySelector("h3").textContent.trim().toLowerCase() !== "further reading");
+    if (!rows.length) return;
 
+    const name = companyName(company);
+    const rank = (row) => (statusInfo[row.dataset.status] ? statusOrder.indexOf(row.dataset.status) : statusOrder.length);
     const strip = document.createElement("div");
     strip.className = "company-commitment-strip";
     strip.addEventListener("scroll", () => {
       strip.querySelectorAll(".company-commitment-tile:hover, .company-commitment-tile:focus-visible")
         .forEach(positionCommitmentTileLabel);
     }, { passive: true });
-    const companyName = card.querySelector(".company-card__name").textContent;
 
-    titles.forEach((title, index) => {
+    [...rows].sort((a, b) => rank(a) - rank(b)).forEach((row) => {
+      const title = row.querySelector("h3").textContent.trim();
+      const status = statusInfo[row.dataset.status];
       const tile = document.createElement("button");
       tile.type = "button";
       tile.className = "company-commitment-tile";
-      if (/20%.*Superalignment|public-frontier commitment/i.test(title)) tile.classList.add("company-commitment-tile--superalignment");
-      tile.dataset.label = title;
-      tile.setAttribute("aria-label", `${title} — open in the ${companyName} record`);
+      if (status) tile.dataset.status = row.dataset.status;
+      tile.dataset.label = status ? `${title} · ${status.label}` : title;
+      tile.setAttribute("aria-label", `${title}${status ? `, ${status.label.toLowerCase()}` : ""}`);
       tile.addEventListener("pointerenter", () => positionCommitmentTileLabel(tile));
       tile.addEventListener("focus", () => positionCommitmentTileLabel(tile));
-      tile.addEventListener("click", async () => {
-        await openCompany(company);
-        requestAnimationFrame(() => {
-          if (activeCompany !== company) return;
-          const grid = analysisContent.querySelector(".company-commitments");
-          const toggle = grid?.querySelectorAll(".commitment-snapshot__toggle")[index];
-          if (!toggle) return;
-          toggle.click();
-          layoutCompanyCards(grid);
-          toggle.closest(".commitment-snapshot").scrollIntoView({ block: "start", behavior: "auto" });
-        });
-      });
+      tile.addEventListener("click", () => openCommitmentReader(company, title));
       strip.append(tile);
     });
 
-    card.closest("li").append(strip);
+    const counts = document.createElement("span");
+    counts.className = "company-counts";
+    counts.textContent = statusOrder
+      .map((status) => [rows.filter((row) => row.dataset.status === status).length, statusInfo[status].label.toLowerCase()])
+      .filter(([count]) => count)
+      .map(([count, label]) => `${count} ${label}`)
+      .join(" · ");
+
+    const item = card.closest("li");
+    item.querySelector(".company-card__summary").hidden = true;
+    item.classList.add("company-row--assessed");
+    item.append(strip, counts);
+    legend.hidden = false;
+
+    document.querySelectorAll(`.commitment-snapshot[data-snapshot-company="${company}"]`).forEach((snapshot) => {
+      const row = findCommitmentRow(record, snapshot.dataset.snapshotSection
+        || snapshot.querySelector(".commitment-snapshot__title").textContent);
+      if (!row) return;
+      if (row.dataset.status) snapshot.dataset.status = row.dataset.status;
+      else snapshot.classList.add("commitment-snapshot--unassessed");
+      describeCommitment(snapshot.querySelector(".commitment-snapshot__meta"), {
+        company: name, date: row.dataset.date, status: row.dataset.status,
+      });
+    });
   }));
 }
 
-const initialCompany = location.hash.slice(1);
-setupCommitmentCarousel();
-setupCompanyCommitmentStrips();
-setFullRecordMode(fullRecordMode);
-if (accentColors[initialCompany]) {
-  openCompany(initialCompany, { scroll: false, updateHash: false });
-} else {
-  renderTimeline();
+function setupStatusLegend() {
+  const legend = document.querySelector(".status-legend");
+  legend.prepend(...statusOrder.map((status) => statusKey(status, { scope: "legend" })));
 }
+
+setupCommitmentCarousel();
+setupStatusLegend();
+decorateFromRecords();
+setFullRecordMode(fullRecordMode);
+renderTimeline();
+routeFromHash({ initial: true });

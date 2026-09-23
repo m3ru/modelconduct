@@ -15,7 +15,10 @@
     <a class="skip-link" href="#main">Skip to content</a>
     <main class="page-layout" id="main" tabindex="-1">
       <section class="hero" aria-labelledby="page-title">
-        <h1 id="page-title">Frontier Lab Commitments</h1>
+        <div class="hero__text">
+          <h1 id="page-title">Frontier Lab Commitments</h1>
+          <p class="hero__lede"><strong>We collect AI companies' commitments relevant to AI safety and extreme risks.</strong> Safety policies, governance promises, and shared industry commitments included.</p>
+        </div>
         <div class="hero__controls-row">
           <div class="commitment-carousel__controls" aria-label="Carousel controls">
             <button class="commitment-carousel__control" type="button" data-carousel-previous aria-controls="commitment-snapshots" aria-label="Previous commitments">←</button>
@@ -29,7 +32,7 @@
           <li>
             <article class="commitment-snapshot commitment-snapshot--openai" data-snapshot-company="openai">
               <div class="commitment-snapshot__content">
-                <span class="commitment-snapshot__company">OpenAI</span>
+                <span class="commitment-snapshot__meta">OpenAI</span>
                 <span class="commitment-snapshot__title">Downtrend in CoT Monitorability</span>
                 <span class="commitment-snapshot__summary">Astra is harder to monitor.</span>
                 <button class="commitment-snapshot__toggle" type="button" aria-haspopup="dialog">+</button>
@@ -39,7 +42,7 @@
           <li>
             <article class="commitment-snapshot commitment-snapshot--openai" data-snapshot-company="openai">
               <div class="commitment-snapshot__content">
-                <span class="commitment-snapshot__company">OpenAI</span>
+                <span class="commitment-snapshot__meta">OpenAI</span>
                 <span class="commitment-snapshot__title">To Slow Down Development When Safety Needs It</span>
                 <span class="commitment-snapshot__summary">In An Alien Mind, OpenAI commits to “unilaterally withhold further scaling as needed.”</span>
                 <button class="commitment-snapshot__toggle" type="button" aria-haspopup="dialog">+</button>
@@ -49,7 +52,7 @@
           <li>
             <article class="commitment-snapshot commitment-snapshot--anthropic" data-snapshot-company="anthropic">
               <div class="commitment-snapshot__content">
-                <span class="commitment-snapshot__company">Anthropic</span>
+                <span class="commitment-snapshot__meta">Anthropic</span>
                 <span class="commitment-snapshot__title">Pacing the Frontier, and Embedded Evaluators</span>
                 <span class="commitment-snapshot__summary">Anthropic has unilaterally committed to embedding third-party evaluators within its organization to verify any pacing commitments.</span>
                 <button class="commitment-snapshot__toggle" type="button" aria-haspopup="dialog">+</button>
@@ -59,7 +62,7 @@
           <li>
             <article class="commitment-snapshot commitment-snapshot--anthropic" data-snapshot-company="anthropic">
               <div class="commitment-snapshot__content">
-                <span class="commitment-snapshot__company">Anthropic</span>
+                <span class="commitment-snapshot__meta">Anthropic</span>
                 <span class="commitment-snapshot__title">Improving Alignment and Security</span>
                 <span class="commitment-snapshot__summary">Anthropic committed to pausing frontier RL training for a fixed time, hardening internal security, and improving alignment audits.</span>
                 <button class="commitment-snapshot__toggle" type="button" aria-haspopup="dialog">+</button>
@@ -69,7 +72,7 @@
           <li>
             <article class="commitment-snapshot commitment-snapshot--anthropic" data-snapshot-company="anthropic">
               <div class="commitment-snapshot__content">
-                <span class="commitment-snapshot__company">Anthropic</span>
+                <span class="commitment-snapshot__meta">Anthropic</span>
                 <span class="commitment-snapshot__title">Responsible Scaling Policy</span>
                 <span class="commitment-snapshot__summary">Anthropic’s Responsible Scaling Policy is its framework for categorizing different levels of risk and associated commitments as capabilities scale.</span>
                 <button class="commitment-snapshot__toggle" type="button" aria-haspopup="dialog">+</button>
@@ -79,7 +82,7 @@
           <li>
             <article class="commitment-snapshot commitment-snapshot--openai" data-snapshot-company="openai" data-snapshot-section="To submit to independent audits">
               <div class="commitment-snapshot__content">
-                <span class="commitment-snapshot__company">OpenAI</span>
+                <span class="commitment-snapshot__meta">OpenAI</span>
                 <span class="commitment-snapshot__title">Independent Auditing</span>
                 <span class="commitment-snapshot__summary">In February 2023, OpenAI said its efforts should submit to independent audits before releasing new systems.</span>
                 <button class="commitment-snapshot__toggle" type="button" aria-haspopup="dialog">+</button>
@@ -87,9 +90,9 @@
             </article>
           </li>
           <li>
-            <article class="commitment-snapshot commitment-snapshot--openai commitment-snapshot--superalignment" data-snapshot-company="openai" data-snapshot-section="To commit 20% of compute to date to Superalignment">
+            <article class="commitment-snapshot commitment-snapshot--openai" data-snapshot-company="openai" data-snapshot-section="To commit 20% of compute to date to Superalignment">
               <div class="commitment-snapshot__content">
-                <span class="commitment-snapshot__company">OpenAI</span>
+                <span class="commitment-snapshot__meta">OpenAI</span>
                 <span class="commitment-snapshot__title">20% of Compute to Superalignment</span>
                 <span class="commitment-snapshot__summary">OpenAI committed to give its superintelligence alignment effort 20% of the compute it had secured to date.</span>
                 <button class="commitment-snapshot__toggle" type="button" aria-haspopup="dialog">+</button>
@@ -99,7 +102,7 @@
           <li>
             <article class="commitment-snapshot commitment-snapshot--openai" data-snapshot-company="openai">
               <div class="commitment-snapshot__content">
-                <span class="commitment-snapshot__company">OpenAI</span>
+                <span class="commitment-snapshot__meta">OpenAI</span>
                 <span class="commitment-snapshot__title">Frontier Governance Framework</span>
                 <span class="commitment-snapshot__summary">OpenAI released the Frontier Governance Framework, which contains useful information about how it grades its own models.</span>
                 <button class="commitment-snapshot__toggle" type="button" aria-haspopup="dialog">+</button>
@@ -110,6 +113,7 @@
       </section>
 
       <section class="directory" id="companies" aria-label="Companies">
+        <p class="status-legend" hidden><span class="status-legend__note">Each square is one commitment.</span></p>
         <ul class="company-grid">
           <li>
             <a class="company-card company-card--anthropic" href="#anthropic" data-company="anthropic" aria-expanded="false" aria-controls="company-analysis">
@@ -117,9 +121,8 @@
                 <span class="company-card__topline"><img class="company-logo" src="assets/logos/anthropic.png" width="28" height="28" alt=""></span>
                 <span class="company-card__name">Anthropic</span>
               </span>
-              <span class="company-card__summary">Responsible Scaling Policy; Frontier Safety Roadmap; military use red lines</span>
-              <span class="company-card__arrow" aria-hidden="true">→</span>
             </a>
+            <span class="company-card__summary">Responsible Scaling Policy; Frontier Safety Roadmap; military use red lines</span>
           </li>
           <li>
             <a class="company-card company-card--openai" href="#openai" data-company="openai" aria-expanded="false" aria-controls="company-analysis">
@@ -127,9 +130,8 @@
                 <span class="company-card__topline"><img class="company-logo" src="assets/logos/openai.png" width="28" height="28" alt=""></span>
                 <span class="company-card__name">OpenAI</span>
               </span>
-              <span class="company-card__summary">Preparedness Framework; governance; research and transparency commitments</span>
-              <span class="company-card__arrow" aria-hidden="true">→</span>
             </a>
+            <span class="company-card__summary">Preparedness Framework; governance; research and transparency commitments</span>
           </li>
           <li>
             <a class="company-card company-card--google" href="#google" data-company="google" aria-expanded="false" aria-controls="company-analysis">
@@ -137,9 +139,8 @@
                 <span class="company-card__topline"><img class="company-logo" src="assets/logos/google.png" width="28" height="28" alt=""></span>
                 <span class="company-card__name">Google &amp; DeepMind</span>
               </span>
-              <span class="company-card__summary">Frontier Safety Framework; AI Principles; safety and responsibility policies</span>
-              <span class="company-card__arrow" aria-hidden="true">→</span>
             </a>
+            <span class="company-card__summary">Frontier Safety Framework; AI Principles; safety and responsibility policies</span>
           </li>
           <li>
             <a class="company-card company-card--meta" href="#meta" data-company="meta" aria-expanded="false" aria-controls="company-analysis">
@@ -147,9 +148,8 @@
                 <span class="company-card__topline"><img class="company-logo" src="assets/logos/meta.jpg" width="28" height="28" alt=""></span>
                 <span class="company-card__name">Meta</span>
               </span>
-              <span class="company-card__summary">White House voluntary commitments; responsible AI policies</span>
-              <span class="company-card__arrow" aria-hidden="true">→</span>
             </a>
+            <span class="company-card__summary">White House voluntary commitments; responsible AI policies</span>
           </li>
           <li>
             <a class="company-card company-card--xai" href="#xai" data-company="xai" aria-expanded="false" aria-controls="company-analysis">
@@ -157,9 +157,8 @@
                 <span class="company-card__topline"><img class="company-logo" src="assets/logos/xai.png" width="28" height="28" alt=""></span>
                 <span class="company-card__name">xAI</span>
               </span>
-              <span class="company-card__summary">Risk Management Framework; system prompt transparency</span>
-              <span class="company-card__arrow" aria-hidden="true">→</span>
             </a>
+            <span class="company-card__summary">Risk Management Framework; system prompt transparency</span>
           </li>
           <li>
             <a class="company-card company-card--other" href="#other" data-company="other" aria-expanded="false" aria-controls="company-analysis">
@@ -167,16 +166,11 @@
                 <span class="company-card__topline"><span class="collection-mark" aria-hidden="true">↗</span></span>
                 <span class="company-card__name">Shared &amp; other commitments</span>
               </span>
-              <span class="company-card__summary">White House commitments; AI safety summits; industry initiatives</span>
-              <span class="company-card__arrow" aria-hidden="true">→</span>
             </a>
+            <span class="company-card__summary">White House commitments; AI safety summits; industry initiatives</span>
           </li>
         </ul>
       </section>
-
-      <aside class="reading-guide" aria-label="About this page">
-        <p><strong>We collect AI companies' commitments relevant to AI safety and extreme risks.</strong><br>Safety policies, governance promises, and shared industry commitments included.</p>
-      </aside>
 
       <nav class="company-rail" aria-label="Switch company" hidden>
         <ul class="company-rail__list"></ul>
@@ -201,6 +195,7 @@
     <dialog class="commitment-reader" aria-labelledby="reader-title">
       <form method="dialog"><button class="commitment-reader__close" aria-label="Close commitment">×</button></form>
       <article class="commitment-reader__article">
+        <p class="commitment-reader__meta"></p>
         <h1 id="reader-title" tabindex="-1"></h1>
         <div class="commitment-reader__body archive-record"></div>
       </article>
