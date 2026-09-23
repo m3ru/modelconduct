@@ -17,11 +17,12 @@ The site needs HTTP to fetch the Markdown records.
 ## Design and navigation
 
 A slim masthead (site name and section links) sits above every view; for now
-Commitments is its only section. The homepage opens with the title and a
-one-sentence description, then the Latest row (the newest dated entries across
-all records, built automatically), then the directory. Each assessed company row shows one
-square per commitment, sorted by status, with the counts in words; a legend
-above the rows names each status and gives its definition on hover. Companies
+Commitments is its only section. The homepage opens with the title, then the
+Latest row (the newest dated entries across all records, built automatically),
+then the directory beside the large right-aligned description. Each assessed
+company row shows one square per commitment, sorted by status, with the counts
+in words; a legend above the rows names each status and gives its definition
+on hover. Companies
 not yet assessed show the description of their record from `index.html`.
 Status is shown in words as well as color everywhere it appears. Warm neutrals
 and plum links keep the attention on the information, with company colors
@@ -70,8 +71,8 @@ contents of the public records when the research changes.
 
 ## Saved copy
 
-The homepage subtitle, shown below the title and kept here so the wording
-survives layout changes:
+The homepage subtitle, shown right-aligned beside the directory and kept here so
+the wording survives layout changes:
 
 > **We collect AI companies' commitments relevant to AI safety and extreme risks.**
 > Safety policies, governance promises, and shared industry commitments included.
