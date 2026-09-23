@@ -1223,7 +1223,6 @@ function setupCommitmentCarousel() {
   const track = carousel.querySelector(".commitment-carousel__track");
   const previous = document.querySelector("[data-carousel-previous]");
   const next = document.querySelector("[data-carousel-next]");
-  const snapshots = [...carousel.querySelectorAll(".commitment-snapshot")];
   const prefersReducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
   const updateControls = () => {
@@ -1242,41 +1241,63 @@ function setupCommitmentCarousel() {
   previous.addEventListener("click", () => move(-1));
   next.addEventListener("click", () => move(1));
   track.addEventListener("scroll", updateControls, { passive: true });
-  snapshots.forEach((snapshot) => {
-    const sectionTitle = snapshot.dataset.snapshotSection
-      || snapshot.querySelector(".commitment-snapshot__title").textContent.trim();
-    const trigger = snapshot.querySelector("button");
-    trigger.setAttribute("aria-label", `Read ${sectionTitle}`);
-    trigger.addEventListener("click", () => openCommitmentReader(snapshot.dataset.snapshotCompany, sectionTitle));
-  });
   new ResizeObserver(updateControls).observe(track);
   updateControls();
+  return updateControls;
 }
 
-let companyGridObserver = null;
+const latestCount = 8;
 
-function layoutCompanyCards(grid) {
-  const columnCount = Number(getComputedStyle(grid).getPropertyValue("--card-columns"));
-  const gap = 16;
-  const width = (grid.clientWidth - gap * (columnCount - 1)) / columnCount;
-  const heights = Array(columnCount).fill(0);
-  [...grid.children].filter((card) => !card.hidden).forEach((card) => {
-    const isSummary = card.classList.contains("company-summary");
-    const span = isSummary ? Math.min(2, columnCount) : 1;
-    const column = isSummary ? 0 : heights.indexOf(Math.min(...heights));
-    card.style.width = `${width * span + gap * (span - 1)}px`;
-    card.style.left = `${column * (width + gap)}px`;
-    card.style.top = `${heights[column]}px`;
-    const bottom = heights[column] + card.offsetHeight + gap;
-    for (let offset = 0; offset < span; offset += 1) heights[column + offset] = bottom;
-  });
-  grid.style.height = `${Math.max(0, Math.max(...heights) - gap)}px`;
+function latestCard(company, row) {
+  const title = row.querySelector("h3").textContent.trim();
+  const item = document.createElement("li");
+  const card = document.createElement("article");
+  const content = document.createElement("div");
+  const heading = document.createElement("h2");
+  const summary = document.createElement("p");
+  const meta = document.createElement("span");
+  const trigger = document.createElement("button");
+
+  card.className = "commitment-snapshot";
+  if (row.dataset.status) card.dataset.status = row.dataset.status;
+  else card.classList.add("commitment-snapshot--unassessed");
+  content.className = "commitment-snapshot__content";
+  heading.className = "commitment-snapshot__title";
+  heading.textContent = title;
+  summary.className = "commitment-snapshot__summary";
+  summary.textContent = firstSentence(row.querySelector(".commitment__body"));
+  meta.className = "commitment-snapshot__meta";
+  describeCommitment(meta, { company: companyName(company), date: row.dataset.date, status: row.dataset.status });
+  trigger.type = "button";
+  trigger.className = "commitment-snapshot__toggle";
+  trigger.setAttribute("aria-haspopup", "dialog");
+  trigger.setAttribute("aria-label", `Read ${title}`);
+  trigger.addEventListener("click", () => openCommitmentReader(company, title));
+  content.append(heading, summary, meta, trigger);
+  card.append(content);
+  item.append(card);
+  return item;
+}
+
+// The first sentence of an entry's first paragraph, without notes or citations.
+function firstSentence(body) {
+  const paragraph = body.querySelector("p")?.cloneNode(true);
+  paragraph?.querySelectorAll(".ref, .inline-citation").forEach((note) => note.remove());
+  const paragraphText = paragraph?.textContent.trim() || "";
+  const sentenceText = paragraphText.replace(/\b(?:e\.g\.|i\.e\.|Mr\.|Mrs\.|Dr\.|Prof\.|vs\.)/gi,
+    (abbreviation) => abbreviation.replaceAll(".", "\uE000"));
+  return (sentenceSegmenter.segment(sentenceText)[Symbol.iterator]().next().value?.segment || "").replaceAll("\uE000", ".");
+}
+
+// Newest first; undated entries keep their Markdown order at the end.
+function byNewest(a, b) {
+  return (b.dataset.date || "").localeCompare(a.dataset.date || "");
 }
 
 function buildCompanyGrid(record, company) {
-  companyGridObserver?.disconnect();
   const archive = record.querySelector(".archive-record, .commitment-list");
-  const sections = [...record.querySelectorAll("details.commitment--disclosure")];
+  const sections = [...record.querySelectorAll("details.commitment--disclosure")]
+    .sort((a, b) => byNewest(a.closest(".archive-disclosure-row") || a, b.closest(".archive-disclosure-row") || b));
   const grid = document.createElement("div");
   grid.className = "company-commitments";
   // Text above the first ## heading becomes the Summary card.
@@ -1312,14 +1333,9 @@ function buildCompanyGrid(record, company) {
       const heading = document.createElement("h2");
       heading.className = "commitment-snapshot__title";
       heading.textContent = title === "To submit to independent audits" ? "Independent Auditing" : title;
-      const paragraph = body.querySelector("p")?.cloneNode(true);
-      paragraph?.querySelectorAll(".ref, .inline-citation").forEach((note) => note.remove());
       const summary = document.createElement("p");
       summary.className = "commitment-snapshot__summary";
-      const paragraphText = paragraph?.textContent.trim() || "";
-      const sentenceText = paragraphText.replace(/\b(?:e\.g\.|i\.e\.|Mr\.|Mrs\.|Dr\.|Prof\.|vs\.)/gi,
-        (abbreviation) => abbreviation.replaceAll(".", ""));
-      summary.textContent = (sentenceSegmenter.segment(sentenceText)[Symbol.iterator]().next().value?.segment || "").replaceAll("", ".");
+      summary.textContent = firstSentence(body);
       const meta = document.createElement("span");
       meta.className = "commitment-snapshot__meta";
       describeCommitment(meta, { date: row?.dataset.date, status: row?.dataset.status });
@@ -1342,6 +1358,7 @@ function buildCompanyGrid(record, company) {
         const expanded = expandedBody.hidden;
         expandedBody.hidden = !expanded;
         summary.hidden = expanded;
+        card.classList.toggle("commitment-snapshot--expanded", expanded);
         trigger.setAttribute("aria-expanded", String(expanded));
         trigger.setAttribute("aria-label", `${expanded ? "Collapse" : "Expand"} ${heading.textContent}`);
       });
@@ -1362,9 +1379,6 @@ function buildCompanyGrid(record, company) {
   archive.classList.remove("archive-record--disclosure");
   archive.append(grid, ...furtherReading);
   record.classList.add("analysis--card-grid");
-  companyGridObserver = new ResizeObserver(() => layoutCompanyCards(grid));
-  companyGridObserver.observe(grid);
-  [...grid.children].forEach((card) => companyGridObserver.observe(card));
 }
 
 // Status counts double as the legend and as a filter for the cards.
@@ -1390,7 +1404,6 @@ function buildStatusFilter(record, company) {
       active = active === status ? null : status;
       buttons.forEach((entry) => entry.setAttribute("aria-pressed", String(entry.dataset.status === active)));
       [...grid.children].forEach((card) => { card.hidden = Boolean(active) && card.dataset.status !== active; });
-      layoutCompanyCards(grid);
     });
     filter.append(key);
     return button;
@@ -1422,7 +1435,6 @@ async function openCompany(company, options = {}) {
   if (!activeCompany) directoryScroll = window.scrollY;
   cards.forEach((item) => item.setAttribute("aria-expanded", String(item === card)));
   const useGrid = gridCompanies.has(company);
-  companyGridObserver?.disconnect();
   analysisContent.replaceChildren(record);
   analysisShell.hidden = false;
   activeCompany = company;
@@ -1469,7 +1481,6 @@ function setFullRecordMode(enabled) {
 }
 
 function closeCompany({ restoreFocus = true, updateHash = true } = {}) {
-  companyGridObserver?.disconnect();
   recordRequest += 1;
   const activeCard = document.querySelector(`[data-company="${activeCompany}"]`);
   cards.forEach((card) => card.setAttribute("aria-expanded", "false"));
@@ -1498,6 +1509,15 @@ cards.forEach((card) => {
 });
 
 closeButton.addEventListener("click", () => closeCompany());
+
+// Until the other sections exist, the masthead links lead back to the directory.
+document.querySelectorAll(".masthead a").forEach((link) => {
+  link.addEventListener("click", (event) => {
+    event.preventDefault();
+    if (activeCompany) closeCompany({ restoreFocus: false });
+    window.scrollTo({ top: 0 });
+  });
+});
 
 // "#openai" opens a record; "#openai/commitment-title" also opens that commitment.
 async function routeFromHash({ initial = false } = {}) {
@@ -1563,14 +1583,13 @@ function positionCommitmentTileLabel(tile) {
 }
 
 // Assessed companies get one square per commitment, sorted by status, plus
-// counts; featured cards pick up their date and status from the same records.
+// counts. The Latest row takes the newest dated entries from every record.
 async function decorateFromRecords() {
   const legend = document.querySelector(".status-legend");
+  const dated = [];
 
-  await Promise.all([...gridCompanies].map(async (company) => {
-    const card = cards.find((item) => item.dataset.company === company);
-    if (!card) return;
-
+  await Promise.all(cards.map(async (card) => {
+    const company = card.dataset.company;
     let record;
     try {
       record = await loadMarkdownRecord(company, { full: true });
@@ -1580,18 +1599,14 @@ async function decorateFromRecords() {
 
     const rows = [...record.querySelectorAll(".archive-disclosure-row")]
       .filter((row) => row.querySelector("h3").textContent.trim().toLowerCase() !== "further reading");
-    if (!rows.length) return;
+    rows.filter((row) => row.dataset.date).forEach((row) => dated.push({ company, row }));
+    if (!gridCompanies.has(company) || !rows.length) return;
 
-    const name = companyName(company);
     const rank = (row) => (statusInfo[row.dataset.status] ? statusOrder.indexOf(row.dataset.status) : statusOrder.length);
     const strip = document.createElement("div");
     strip.className = "company-commitment-strip";
-    strip.addEventListener("scroll", () => {
-      strip.querySelectorAll(".company-commitment-tile:hover, .company-commitment-tile:focus-visible")
-        .forEach(positionCommitmentTileLabel);
-    }, { passive: true });
 
-    [...rows].sort((a, b) => rank(a) - rank(b)).forEach((row) => {
+    [...rows].sort((a, b) => rank(a) - rank(b) || byNewest(a, b)).forEach((row) => {
       const title = row.querySelector("h3").textContent.trim();
       const status = statusInfo[row.dataset.status];
       const tile = document.createElement("button");
@@ -1619,18 +1634,14 @@ async function decorateFromRecords() {
     item.classList.add("company-row--assessed");
     item.append(strip, counts);
     legend.hidden = false;
-
-    document.querySelectorAll(`.commitment-snapshot[data-snapshot-company="${company}"]`).forEach((snapshot) => {
-      const row = findCommitmentRow(record, snapshot.dataset.snapshotSection
-        || snapshot.querySelector(".commitment-snapshot__title").textContent);
-      if (!row) return;
-      if (row.dataset.status) snapshot.dataset.status = row.dataset.status;
-      else snapshot.classList.add("commitment-snapshot--unassessed");
-      describeCommitment(snapshot.querySelector(".commitment-snapshot__meta"), {
-        company: name, date: row.dataset.date, status: row.dataset.status,
-      });
-    });
   }));
+
+  // Records load in parallel, so ties keep directory order.
+  const companyOrder = cards.map((card) => card.dataset.company);
+  dated.sort((a, b) => byNewest(a.row, b.row) || companyOrder.indexOf(a.company) - companyOrder.indexOf(b.company));
+  document.querySelector(".commitment-carousel__track")
+    .replaceChildren(...dated.slice(0, latestCount).map(({ company, row }) => latestCard(company, row)));
+  updateCarouselControls?.();
 }
 
 function setupStatusLegend() {
@@ -1638,7 +1649,7 @@ function setupStatusLegend() {
   legend.prepend(...statusOrder.map((status) => statusKey(status, { scope: "legend" })));
 }
 
-setupCommitmentCarousel();
+const updateCarouselControls = setupCommitmentCarousel();
 setupStatusLegend();
 decorateFromRecords();
 setFullRecordMode(fullRecordMode);

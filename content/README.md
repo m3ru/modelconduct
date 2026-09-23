@@ -43,11 +43,11 @@ hover notes. Their structure is even more direct:
 For Anthropic and OpenAI, full-record sections also populate the company card
 grid and the small commitment tiles on the homepage automatically. Text between
 the `# Company name` line and the first `##` heading becomes a Summary card at
-the start of the grid; without such text, no Summary card appears. The featured
-homepage carousel is curated separately in `index.html`. Its cards open the
-matching Markdown section by title; an abbreviated display title needs a
-`data-snapshot-section` attribute with the exact `##` heading. Carousel order
-does not affect which section opens.
+the start of the grid; without such text, no Summary card appears. Cards run
+newest first by `Date:`; entries without a date follow in Markdown order.
+
+The Latest row on the homepage fills itself with the eight newest dated entries
+from every record. An entry without a `Date:` line never appears there.
 
 Each entry also has its own link, made from its heading: `## Model Spec` in
 `openai.md` is `#openai/model-spec`. Renaming a heading changes its link.

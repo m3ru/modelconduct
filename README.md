@@ -16,8 +16,10 @@ The site needs HTTP to fetch the Markdown records.
 
 ## Design and navigation
 
-The homepage opens with the title and a one-sentence description, then the
-featured commitments, then the directory. Each assessed company row shows one
+A slim masthead (site name and section links) sits above every view; for now
+Commitments is its only section. The homepage opens with the title and a
+one-sentence description, then the Latest row (the newest dated entries across
+all records, built automatically), then the directory. Each assessed company row shows one
 square per commitment, sorted by status, with the counts in words; a legend
 above the rows names each status and gives its definition on hover. Companies
 not yet assessed show the description of their record from `index.html`.
@@ -48,9 +50,10 @@ remain visible while a topic is closed.
 ## Edit company content
 
 Anthropic and OpenAI records display as a three-column card grid on wide screens,
-with fewer columns on smaller screens. Each card shows its heading and the full
+with fewer columns on smaller screens. Cards read left to right, newest first. Each card shows its heading and the full
 first sentence of its first paragraph. The plus button expands the text before
-the Specific Commitments heading (or all body text when that heading is absent).
+the Specific Commitments heading (or all body text when that heading is absent),
+and the expanded card takes the full row.
 Each card also shows its date and status. The expanded card's See more
 button opens the complete section in a dialog;
 Further reading stays below the grid. Card text comes directly from

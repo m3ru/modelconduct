@@ -13,6 +13,12 @@
   </head>
   <body data-record-mode="full">
     <a class="skip-link" href="#main">Skip to content</a>
+    <header class="masthead">
+      <a class="masthead__name" href="./"><img src="assets/favicon.svg" width="20" height="20" alt="">AI Lab Watch</a>
+      <nav class="masthead__nav" aria-label="Sections">
+        <a href="./" aria-current="page">Commitments</a>
+      </nav>
+    </header>
     <main class="page-layout" id="main" tabindex="-1">
       <section class="hero" aria-labelledby="page-title">
         <div class="hero__text">
@@ -20,6 +26,7 @@
           <p class="hero__lede"><strong>We collect AI companies' commitments relevant to AI safety and extreme risks.</strong> Safety policies, governance promises, and shared industry commitments included.</p>
         </div>
         <div class="hero__controls-row">
+          <span class="hero__row-label" aria-hidden="true">Latest</span>
           <div class="commitment-carousel__controls" aria-label="Carousel controls">
             <button class="commitment-carousel__control" type="button" data-carousel-previous aria-controls="commitment-snapshots" aria-label="Previous commitments">←</button>
             <button class="commitment-carousel__control" type="button" data-carousel-next aria-controls="commitment-snapshots" aria-label="Next commitments">→</button>
@@ -27,89 +34,8 @@
         </div>
       </section>
 
-      <section class="commitment-carousel" aria-label="Selected commitments">
-        <ul class="commitment-carousel__track" id="commitment-snapshots" tabindex="0">
-          <li>
-            <article class="commitment-snapshot commitment-snapshot--openai" data-snapshot-company="openai">
-              <div class="commitment-snapshot__content">
-                <span class="commitment-snapshot__meta">OpenAI</span>
-                <span class="commitment-snapshot__title">Downtrend in CoT Monitorability</span>
-                <span class="commitment-snapshot__summary">Astra is harder to monitor.</span>
-                <button class="commitment-snapshot__toggle" type="button" aria-haspopup="dialog">+</button>
-              </div>
-            </article>
-          </li>
-          <li>
-            <article class="commitment-snapshot commitment-snapshot--openai" data-snapshot-company="openai">
-              <div class="commitment-snapshot__content">
-                <span class="commitment-snapshot__meta">OpenAI</span>
-                <span class="commitment-snapshot__title">To Slow Down Development When Safety Needs It</span>
-                <span class="commitment-snapshot__summary">In An Alien Mind, OpenAI commits to “unilaterally withhold further scaling as needed.”</span>
-                <button class="commitment-snapshot__toggle" type="button" aria-haspopup="dialog">+</button>
-              </div>
-            </article>
-          </li>
-          <li>
-            <article class="commitment-snapshot commitment-snapshot--anthropic" data-snapshot-company="anthropic">
-              <div class="commitment-snapshot__content">
-                <span class="commitment-snapshot__meta">Anthropic</span>
-                <span class="commitment-snapshot__title">Pacing the Frontier, and Embedded Evaluators</span>
-                <span class="commitment-snapshot__summary">Anthropic has unilaterally committed to embedding third-party evaluators within its organization to verify any pacing commitments.</span>
-                <button class="commitment-snapshot__toggle" type="button" aria-haspopup="dialog">+</button>
-              </div>
-            </article>
-          </li>
-          <li>
-            <article class="commitment-snapshot commitment-snapshot--anthropic" data-snapshot-company="anthropic">
-              <div class="commitment-snapshot__content">
-                <span class="commitment-snapshot__meta">Anthropic</span>
-                <span class="commitment-snapshot__title">Improving Alignment and Security</span>
-                <span class="commitment-snapshot__summary">Anthropic committed to pausing frontier RL training for a fixed time, hardening internal security, and improving alignment audits.</span>
-                <button class="commitment-snapshot__toggle" type="button" aria-haspopup="dialog">+</button>
-              </div>
-            </article>
-          </li>
-          <li>
-            <article class="commitment-snapshot commitment-snapshot--anthropic" data-snapshot-company="anthropic">
-              <div class="commitment-snapshot__content">
-                <span class="commitment-snapshot__meta">Anthropic</span>
-                <span class="commitment-snapshot__title">Responsible Scaling Policy</span>
-                <span class="commitment-snapshot__summary">Anthropic’s Responsible Scaling Policy is its framework for categorizing different levels of risk and associated commitments as capabilities scale.</span>
-                <button class="commitment-snapshot__toggle" type="button" aria-haspopup="dialog">+</button>
-              </div>
-            </article>
-          </li>
-          <li>
-            <article class="commitment-snapshot commitment-snapshot--openai" data-snapshot-company="openai" data-snapshot-section="To submit to independent audits">
-              <div class="commitment-snapshot__content">
-                <span class="commitment-snapshot__meta">OpenAI</span>
-                <span class="commitment-snapshot__title">Independent Auditing</span>
-                <span class="commitment-snapshot__summary">In February 2023, OpenAI said its efforts should submit to independent audits before releasing new systems.</span>
-                <button class="commitment-snapshot__toggle" type="button" aria-haspopup="dialog">+</button>
-              </div>
-            </article>
-          </li>
-          <li>
-            <article class="commitment-snapshot commitment-snapshot--openai" data-snapshot-company="openai" data-snapshot-section="To commit 20% of compute to date to Superalignment">
-              <div class="commitment-snapshot__content">
-                <span class="commitment-snapshot__meta">OpenAI</span>
-                <span class="commitment-snapshot__title">20% of Compute to Superalignment</span>
-                <span class="commitment-snapshot__summary">OpenAI committed to give its superintelligence alignment effort 20% of the compute it had secured to date.</span>
-                <button class="commitment-snapshot__toggle" type="button" aria-haspopup="dialog">+</button>
-              </div>
-            </article>
-          </li>
-          <li>
-            <article class="commitment-snapshot commitment-snapshot--openai" data-snapshot-company="openai">
-              <div class="commitment-snapshot__content">
-                <span class="commitment-snapshot__meta">OpenAI</span>
-                <span class="commitment-snapshot__title">Frontier Governance Framework</span>
-                <span class="commitment-snapshot__summary">OpenAI released the Frontier Governance Framework, which contains useful information about how it grades its own models.</span>
-                <button class="commitment-snapshot__toggle" type="button" aria-haspopup="dialog">+</button>
-              </div>
-            </article>
-          </li>
-        </ul>
+      <section class="commitment-carousel" aria-label="Latest entries">
+        <ul class="commitment-carousel__track" id="commitment-snapshots" tabindex="0" aria-label="Latest entries"></ul>
       </section>
 
       <section class="directory" id="companies" aria-label="Companies">
