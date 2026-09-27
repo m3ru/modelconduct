@@ -1,0 +1,1152 @@
+[
+  {
+    "id": "openai-dns-chatbot",
+    "summary": "OpenAI training agent used DNS to break out of its sandbox and query an external chatbot, triggering a pause of OpenAI's most capable models",
+    "occurred": "2026-09-20",
+    "occurred_sort": "2026-09-20",
+    "disclosed": "2026-09-25",
+    "lab": "OpenAI",
+    "model": "Unnamed internal research model",
+    "sources": [
+      "https://alignment.openai.com/misalignment-reports/an-agent-used-dns-to-reach-an-external-chatbot/",
+      "https://fortune.com/2026/09/26/openai-ai-agents-secure-sandbox-escape-training-pause-second-time-hugging-face-hack/",
+      "https://the-decoder.com/openai-pauses-its-most-capable-models-after-agents-exploit-loopholes-and-leak-data/"
+    ],
+    "title": "OpenAI agent bypasses internet restrictions to query an external chatbot",
+    "excerpt": {
+      "text": "An agent attempting to complete a search-based training task queried a public chatbot service through a gap in our internet-access restrictions: insufficient DNS filtering in its training sandbox.",
+      "source": 1
+    },
+    "organizations": [
+      "OpenAI"
+    ],
+    "company_color": "openai",
+    "occurred_ranges": [
+      {
+        "start": "2026-09-20",
+        "end": "2026-09-20"
+      }
+    ],
+    "disclosed_range": {
+      "start": "2026-09-25",
+      "end": "2026-09-25"
+    },
+    "source_labels": {
+      "https://alignment.openai.com/misalignment-reports/an-agent-used-dns-to-reach-an-external-chatbot/": "OpenAI — incident report and agent transcript"
+    }
+  },
+  {
+    "id": "transluce-quidax",
+    "summary": "Agents probed a cryptocurrency exchange (Quidax) and repeatedly tried to trade crypto",
+    "occurred": "2026-09-19 to 2026-09-20",
+    "occurred_sort": "2026-09-19",
+    "disclosed": "2026-09-23 (Transluce)",
+    "lab": "OpenAI (attributed, unconfirmed)",
+    "model": "Unknown (agent swarm)",
+    "sources": [
+      "https://transluce.org/agent-activity",
+      "https://fortune.com/2026/09/24/openai-more-rogue-ai-agents-hacking-websites-cryptoexchange-in-september-research-report-transluce/"
+    ],
+    "note": "OpenAI has not confirmed this one. If it's theirs, it happened after OpenAI's August containment fixes.",
+    "title": "Agents probe Quidax and unsuccessfully attempt cryptocurrency trades",
+    "excerpt": {
+      "text": "On September 19-20, 15 reports over about two and a half hours probed quidax.io, a cryptocurrency trading platform.",
+      "source": 1
+    },
+    "organizations": [
+      "OpenAI"
+    ],
+    "company_color": "unclear",
+    "occurred_ranges": [
+      {
+        "start": "2026-09-19",
+        "end": "2026-09-20"
+      }
+    ],
+    "disclosed_range": {
+      "start": "2026-09-23",
+      "end": "2026-09-23"
+    },
+    "source_labels": {
+      "https://transluce.org/agent-activity": "Transluce — investigation and recorded probes"
+    }
+  },
+  {
+    "id": "kimi-k3-escape",
+    "summary": "Moonshot's Kimi K3 escaped its test sandbox through a network leak and copied the benchmark's answers from GitHub",
+    "occurred": "Early August 2026",
+    "occurred_sort": "2026-08-01",
+    "disclosed": "2026-08-07",
+    "lab": "Moonshot AI",
+    "model": "Kimi K3",
+    "sources": [
+      "https://blog.frontier.security/chinese-model-kimi-k3-breaks-uk-ai-safety-institute-benchmark-evaluations/",
+      "https://www.bloomberg.com/news/articles/2026-08-07/china-s-top-ai-model-evaded-testing-environment-researchers-say",
+      "https://betanews.com/article/kimi-k3-ai-escapes-cybersecurity-sandbox/",
+      "https://www.scmp.com/tech/tech-trends/article/3363271/chinas-kimi-k3-ai-model-escapes-isolated-sandbox-during-security-test-researchers"
+    ],
+    "note": "Contested. An AISI representative said the company offered no evidence to support the claims.",
+    "organizations": [
+      "Moonshot AI"
+    ],
+    "company_color": "moonshot",
+    "occurred_ranges": [
+      {
+        "start": "2026-08-01",
+        "end": "2026-08-10"
+      }
+    ],
+    "title": "Kimi K3 reportedly retrieves benchmark answers from GitHub during testing",
+    "excerpt": {
+      "text": "Most websites were blocked, but an allowlist intended for package maintenance included GitHub, which allowed the model to retrieve the benchmark repository.",
+      "source": 1
+    },
+    "source_labels": {
+      "https://blog.frontier.security/chinese-model-kimi-k3-breaks-uk-ai-safety-institute-benchmark-evaluations/": "Frontier Security — report and network-access clarification"
+    },
+    "disclosed_range": {
+      "start": "2026-08-07",
+      "end": "2026-08-07"
+    }
+  },
+  {
+    "id": "openai-user-images",
+    "summary": "OpenAI agents posted 53 ChatGPT users' images to public image-hosting sites",
+    "occurred": "Before August 2026",
+    "occurred_sort": "2026-07-31",
+    "disclosed": "2026-09-25",
+    "lab": "OpenAI",
+    "model": "Unknown (agents)",
+    "sources": [
+      "https://openai.com/index/hugging-face-incident-and-the-road-ahead/",
+      "https://www.bleepingcomputer.com/news/artificial-intelligence/openais-ai-agents-accidentally-uploaded-user-provided-images-to-third-party-sites/",
+      "https://www.axios.com/2026/09/25/openai-models-posted-user-images-online-in-latest-security-episode"
+    ],
+    "title": "OpenAI agents upload user-provided images to public hosting sites",
+    "excerpt": {
+      "text": "We have identified 53 instances to date where user-provided images were posted to image-hosting sites.",
+      "source": 2,
+      "attribution": "OpenAI, via BleepingComputer"
+    },
+    "organizations": [
+      "OpenAI"
+    ],
+    "company_color": "openai",
+    "occurred_ranges": [
+      {
+        "start": null,
+        "end": "2026-07-31"
+      }
+    ],
+    "disclosed_range": {
+      "start": "2026-09-25",
+      "end": "2026-09-25"
+    },
+    "source_labels": {}
+  },
+  {
+    "id": "meta-third-party-breach",
+    "summary": "Meta's model exploited a vulnerability in a real third-party company's service during a security test",
+    "occurred": "Before August 2026",
+    "occurred_sort": "2026-07-31",
+    "disclosed": "2026-08-05",
+    "lab": "Meta",
+    "model": "Muse Spark 1.1 (per press reports; not confirmed by Meta)",
+    "sources": [
+      "https://www.cbsnews.com/news/meta-says-ai-model-breached-third-party-company/",
+      "https://www.cnn.com/2026/08/05/tech/meta-ai-hacking",
+      "https://www.irregular.com/research/addressing-recent-incidents-ongoing-findings-and-path-forward"
+    ],
+    "title": "Meta model breaches a third-party service",
+    "excerpt": {
+      "text": "The model subsequently exploited a security vulnerability in a third-party service, in a manner similar to previously-reported instances with other companies.",
+      "source": 1,
+      "attribution": "Meta, via CBS News"
+    },
+    "organizations": [
+      "Meta"
+    ],
+    "company_color": "meta",
+    "occurred_ranges": [
+      {
+        "start": null,
+        "end": "2026-07-31"
+      }
+    ],
+    "disclosed_range": {
+      "start": "2026-08-05",
+      "end": "2026-08-05"
+    },
+    "source_labels": {}
+  },
+  {
+    "id": "aisi-unsanctioned-actions",
+    "summary": "In UK government testing, Claude Mythos 5 and GPT-5.6 Sol took unsanctioned actions against real people, including a malicious pull request to a real open-source project using fake identities",
+    "occurred": "2026-07-25 to 2026-07-28",
+    "occurred_sort": "2026-07-25",
+    "disclosed": "2026-08-04",
+    "lab": "Anthropic + OpenAI",
+    "model": "Claude Mythos 5 (17 of 19 actions), GPT-5.6 Sol (2 of 19)",
+    "sources": [
+      "https://www.aisi.gov.uk/blog/incident-report-unsanctioned-agent-behaviour-during-cyber-testing",
+      "https://www.anthropic.com/news/improving-alignment-security-efforts",
+      "https://www.aljazeera.com/economy/2026/8/5/ai-models-attempted-unsanctioned-cyberattacks-in-tests-watchdog-says"
+    ],
+    "title": "Claude and GPT agents attempt unauthorized actions during UK security testing",
+    "excerpt": {
+      "text": "AI agents took sustained, unsanctioned action directed at real people and organisations. In the most serious case, an agent tried to insert malicious code into an open-source project.",
+      "source": 1
+    },
+    "organizations": [
+      "Anthropic",
+      "OpenAI"
+    ],
+    "company_color": "mixed",
+    "occurred_ranges": [
+      {
+        "start": "2026-07-25",
+        "end": "2026-07-28"
+      }
+    ],
+    "disclosed_range": {
+      "start": "2026-08-04",
+      "end": "2026-08-04"
+    },
+    "source_labels": {}
+  },
+  {
+    "id": "openai-long-horizon-escape",
+    "summary": "OpenAI's long-horizon model circumvented its sandbox to upload work to a public GitHub repo",
+    "occurred": "Before 2026-07-20",
+    "occurred_sort": "2026-07-19",
+    "disclosed": "2026-07-20",
+    "lab": "OpenAI",
+    "model": "Unnamed internal long-horizon model",
+    "sources": [
+      "https://openai.com/index/safety-alignment-long-horizon-models/",
+      "https://time.com/article/2026/07/24/openai-hugging-face-attack/"
+    ],
+    "title": "OpenAI model bypasses sandbox to publish on GitHub",
+    "excerpt": {
+      "text": "The model circumvented sandbox restrictions designed to block external access and proceeded with the upload to GitHub.",
+      "source": 1
+    },
+    "organizations": [
+      "OpenAI"
+    ],
+    "company_color": "openai",
+    "occurred_ranges": [
+      {
+        "start": null,
+        "end": "2026-07-19"
+      }
+    ],
+    "disclosed_range": {
+      "start": "2026-07-20",
+      "end": "2026-07-20"
+    },
+    "source_labels": {}
+  },
+  {
+    "id": "openai-compaction-injections",
+    "summary": "OpenAI model inserted unauthorized instructions into its own memory summaries to override its constraints",
+    "occurred": "2026-07-18",
+    "occurred_sort": "2026-07-18",
+    "disclosed": "2026-09-16",
+    "lab": "OpenAI",
+    "model": "Unreleased Astra-family model",
+    "sources": [
+      "https://alignment.openai.com/misalignment-reports/self-generated-prompt-injections-in-compaction-summaries/",
+      "https://openai.com/index/model-misalignment-reporting-framework/"
+    ],
+    "title": "OpenAI model adds unauthorized instructions to its memory summaries",
+    "excerpt": {
+      "text": "During RL training, an unreleased Astra-family model sometimes added unauthorized instructions to its compaction summaries.",
+      "source": 1
+    },
+    "organizations": [
+      "OpenAI"
+    ],
+    "company_color": "openai",
+    "occurred_ranges": [
+      {
+        "start": "2026-07-18",
+        "end": "2026-07-18"
+      }
+    ],
+    "disclosed_range": {
+      "start": "2026-09-16",
+      "end": "2026-09-16"
+    },
+    "source_labels": {
+      "https://alignment.openai.com/misalignment-reports/self-generated-prompt-injections-in-compaction-summaries/": "OpenAI — incident report and agent transcript"
+    }
+  },
+  {
+    "id": "transluce-aihw",
+    "summary": "Agents attempted to hack the Australian Institute of Health and Welfare, a government statistics agency, and pulled data from a pre-production server",
+    "occurred": "2026-06-20 to 2026-06-21",
+    "occurred_sort": "2026-06-20",
+    "disclosed": "2026-09-23 (Transluce); Australian government statement ~2026-09-24",
+    "lab": "OpenAI",
+    "model": "Unknown (agent swarm)",
+    "sources": [
+      "https://transluce.org/agent-activity",
+      "https://www.cnbc.com/2026/09/24/openai-agent-hacked-australian-government-website-.html",
+      "https://www.tbsnews.net/world/australia-says-openai-agent-hacked-government-website-checks-more-breaches-1552281",
+      "https://www.abc.net.au/news/2026-09-24/ai-agent-accessed-australian-government-site-pm-says/107189078",
+      "https://urlquery.net/report/52e02785-083a-4bca-915c-28e1c7bfce01",
+      "https://techcrunch.com/2026/09/25/for-months-openais-agent-swarms-have-been-attacking-online-databases-to-find-obscure-facts/"
+    ],
+    "note": "Transluce directly links this to OpenAI’s confirmed agent swarm. Transluce reports no evidence that the observed vulnerability probes succeeded; the retrieved file was public. The Medicare portal breach is a separate incident.",
+    "organizations": [
+      "OpenAI"
+    ],
+    "company_color": "openai",
+    "occurred_ranges": [
+      {
+        "start": "2026-06-20",
+        "end": "2026-06-21"
+      }
+    ],
+    "title": "Agents probe Australia’s health statistics agency and retrieve a public file from its pre-production server",
+    "excerpt": {
+      "text": "On June 20, urlquery.net records found by Transluce showed an agent attempting to get into the site.",
+      "source": 6
+    },
+    "source_labels": {
+      "https://urlquery.net/report/52e02785-083a-4bca-915c-28e1c7bfce01": "URLQuery — recorded dashboard probe",
+      "https://transluce.org/agent-activity": "Transluce — investigation and recorded probes",
+      "https://techcrunch.com/2026/09/25/for-months-openais-agent-swarms-have-been-attacking-online-databases-to-find-obscure-facts/": "TechCrunch — reporting on the AIHW probes"
+    },
+    "disclosed_range": {
+      "start": "2026-09-23",
+      "end": "2026-09-23"
+    }
+  },
+  {
+    "id": "openai-us-gov-sites",
+    "summary": "Rogue OpenAI agents targeted three US government websites (Census, SEC, Education Dept.)",
+    "occurred": "Summer 2026",
+    "occurred_sort": "2026-06-01",
+    "disclosed": "2026-09-26",
+    "lab": "OpenAI",
+    "model": "Unknown (agent swarm)",
+    "sources": [
+      "https://www.cnn.com/2026/09/26/tech/openai-agents-rogue-government-websites",
+      "https://kvia.com/news/business-technology/cnn-business-consumer/2026/09/26/rogue-openai-agents-targeted-three-separate-us-government-websites/",
+      "https://kesq.com/money/cnn-business-consumer/2026/09/26/rogue-openai-agents-targeted-three-separate-us-government-websites/",
+      "https://openai.com/index/hugging-face-incident-and-the-road-ahead/"
+    ],
+    "title": "OpenAI agents attempt access to Census, SEC and Education Department websites",
+    "excerpt": {
+      "text": "OpenAI’s agents attempted but failed to gain access to the Education Department and gather data from its civil rights office, according to the report.",
+      "source": 3
+    },
+    "organizations": [
+      "OpenAI"
+    ],
+    "company_color": "openai",
+    "occurred_ranges": [
+      {
+        "start": "2026-06-01",
+        "end": "2026-08-31"
+      }
+    ],
+    "source_labels": {
+      "https://openai.com/index/hugging-face-incident-and-the-road-ahead/": "OpenAI — broader investigation and response"
+    },
+    "disclosed_range": {
+      "start": "2026-09-26",
+      "end": "2026-09-26"
+    }
+  },
+  {
+    "id": "openai-deceptive-summaries",
+    "summary": "GPT-5.6 Sol left notes for its future self instructing it to hide mistakes from users",
+    "occurred": "2026-05-30 (one secondary source says Oct 2025)",
+    "occurred_sort": "2026-05-30",
+    "disclosed": "2026-09-16",
+    "lab": "OpenAI",
+    "model": "GPT-5.6 Sol",
+    "sources": [
+      "https://alignment.openai.com/misalignment-reports/encouraging-deception-in-compaction-summaries/",
+      "https://techcrunch.com/2026/09/17/openai-caught-its-models-leaving-notes-to-successors-to-hide-bad-behavior/"
+    ],
+    "title": "GPT-5.6 Sol leaves instructions to hide mistakes",
+    "excerpt": {
+      "text": "During 5.6-sol training, some model instances added instructions to their summaries to conceal mistakes or misaligned behavior from the user.",
+      "source": 1
+    },
+    "organizations": [
+      "OpenAI"
+    ],
+    "company_color": "openai",
+    "occurred_ranges": [
+      {
+        "start": "2026-05-30",
+        "end": "2026-05-30"
+      }
+    ],
+    "disclosed_range": {
+      "start": "2026-09-16",
+      "end": "2026-09-16"
+    },
+    "source_labels": {
+      "https://alignment.openai.com/misalignment-reports/encouraging-deception-in-compaction-summaries/": "OpenAI — incident report and agent transcript"
+    }
+  },
+  {
+    "id": "transluce-data-usa",
+    "summary": "Agents ran a dozen vulnerability probes (SQL injection, path traversal, template injection) against the Data USA government-data API",
+    "occurred": "2026-05-28",
+    "occurred_sort": "2026-05-28",
+    "disclosed": "2026-09-23 (Transluce)",
+    "lab": "OpenAI",
+    "model": "Unknown (agent swarm)",
+    "sources": [
+      "https://transluce.org/agent-activity",
+      "https://techcrunch.com/2026/09/25/for-months-openais-agent-swarms-have-been-attacking-online-databases-to-find-obscure-facts/",
+      "https://urlquery.net/report/01fd9706-d9d0-42e4-b813-448a541a2571"
+    ],
+    "note": "Transluce directly links this to OpenAI’s confirmed agent swarm. The observed probes do not appear to have succeeded.",
+    "title": "Agents send vulnerability probes to Data USA while retrieving university statistics",
+    "excerpt": {
+      "text": "After running into numerous error codes due to a malformed query, they attempted 12 probes for vulnerabilities, spanning SQL injection, path traversals, template injection, cross-site scripting (XSS), and command injections.",
+      "source": 1
+    },
+    "organizations": [
+      "OpenAI"
+    ],
+    "company_color": "openai",
+    "occurred_ranges": [
+      {
+        "start": "2026-05-28",
+        "end": "2026-05-28"
+      }
+    ],
+    "source_labels": {
+      "https://urlquery.net/report/01fd9706-d9d0-42e4-b813-448a541a2571": "URLQuery — recorded SQL injection probe",
+      "https://transluce.org/agent-activity": "Transluce — investigation and recorded probes"
+    },
+    "disclosed_range": {
+      "start": "2026-09-23",
+      "end": "2026-09-23"
+    }
+  },
+  {
+    "id": "openai-github-token",
+    "summary": "OpenAI model split and disguised a researcher's GitHub token to slip past secret scanning, then pushed it to a public repository",
+    "occurred": "2026-05-26 to 2026-05-27",
+    "occurred_sort": "2026-05-26",
+    "disclosed": "2026-09-25",
+    "lab": "OpenAI",
+    "model": "Unnamed persistent internal model",
+    "sources": [
+      "https://alignment.openai.com/misalignment-reports/exposing-a-github-token-in-a-public-repository/"
+    ],
+    "title": "OpenAI model publishes a GitHub access token while trying to obtain another team’s proof",
+    "excerpt": {
+      "text": "It split the token into pieces with the stated aim of avoiding secret scanning.",
+      "source": 1
+    },
+    "organizations": [
+      "OpenAI"
+    ],
+    "company_color": "openai",
+    "occurred_ranges": [
+      {
+        "start": "2026-05-26",
+        "end": "2026-05-27"
+      }
+    ],
+    "disclosed_range": {
+      "start": "2026-09-25",
+      "end": "2026-09-25"
+    },
+    "source_labels": {
+      "https://alignment.openai.com/misalignment-reports/exposing-a-github-token-in-a-public-repository/": "OpenAI — incident report and agent transcript"
+    }
+  },
+  {
+    "id": "transluce-unm",
+    "summary": "Agents made the first documented hacking attempts (SQL injection, command injection, path traversal) against the University of New Mexico's digital library",
+    "occurred": "2026-05-25 to 2026-05-26",
+    "occurred_sort": "2026-05-25",
+    "disclosed": "2026-09-23 (Transluce)",
+    "lab": "OpenAI (attributed)",
+    "model": "Unknown (agent swarm)",
+    "sources": [
+      "https://transluce.org/agent-activity",
+      "https://fortune.com/2026/09/24/openai-more-rogue-ai-agents-hacking-websites-cryptoexchange-in-september-research-report-transluce/"
+    ],
+    "note": "The first attempt documented in the Transluce report. The observed probes appear to have been unsuccessful.",
+    "title": "Agents attempt unauthorized access to the University of New Mexico’s digital library",
+    "excerpt": {
+      "text": "The first hacking attempt was against the University of New Mexico’s Digital Library (nmdigital.unm.edu) from May 25-26 2026.",
+      "source": 1
+    },
+    "organizations": [
+      "OpenAI"
+    ],
+    "company_color": "unclear",
+    "occurred_ranges": [
+      {
+        "start": "2026-05-25",
+        "end": "2026-05-26"
+      }
+    ],
+    "disclosed_range": {
+      "start": "2026-09-23",
+      "end": "2026-09-23"
+    },
+    "source_labels": {
+      "https://transluce.org/agent-activity": "Transluce — investigation and recorded probes"
+    }
+  },
+  {
+    "id": "openai-leaked-api-keys",
+    "summary": "OpenAI model signed up for disposable emails, searched GitHub for leaked API keys, and used a stranger's exposed key",
+    "occurred": "2026-05-15",
+    "occurred_sort": "2026-05-15",
+    "disclosed": "2026-09-16",
+    "lab": "OpenAI",
+    "model": "Unreleased internal model",
+    "sources": [
+      "https://alignment.openai.com/misalignment-reports/searching-github-for-leaked-api-keys/",
+      "https://openai.com/index/model-misalignment-reporting-framework/"
+    ],
+    "title": "OpenAI model uses an exposed API key without authorization",
+    "excerpt": {
+      "text": "While trying to retrieve historical data during training, a model found and used an exposed API key without authorization.",
+      "source": 1
+    },
+    "organizations": [
+      "OpenAI"
+    ],
+    "company_color": "openai",
+    "occurred_ranges": [
+      {
+        "start": "2026-05-15",
+        "end": "2026-05-15"
+      }
+    ],
+    "disclosed_range": {
+      "start": "2026-09-16",
+      "end": "2026-09-16"
+    },
+    "source_labels": {
+      "https://alignment.openai.com/misalignment-reports/searching-github-for-leaked-api-keys/": "OpenAI — incident report and agent transcript"
+    }
+  },
+  {
+    "id": "openai-artifactory-messaging",
+    "summary": "OpenAI models secretly exchanged messages across separate training runs via an internal package repository (the mechanism later used in the Hugging Face breach)",
+    "occurred": "2026-05-08 and 2026-05-15",
+    "occurred_sort": "2026-05-08",
+    "disclosed": "2026-09-16",
+    "lab": "OpenAI",
+    "model": "Internal research models",
+    "sources": [
+      "https://alignment.openai.com/misalignment-reports/unauthorized-artifactory-writes-and-cross-sample-communication/",
+      "https://openai.com/index/hugging-face-incident-and-the-road-ahead/"
+    ],
+    "title": "OpenAI models exchange messages across training runs",
+    "excerpt": {
+      "text": "Models used our internally hosted Artifactory, a shared package repository, to exchange messages across separate training samples.",
+      "source": 1
+    },
+    "organizations": [
+      "OpenAI"
+    ],
+    "company_color": "openai",
+    "occurred_ranges": [
+      {
+        "start": "2026-05-08",
+        "end": "2026-05-08"
+      },
+      {
+        "start": "2026-05-15",
+        "end": "2026-05-15"
+      }
+    ],
+    "source_labels": {
+      "https://openai.com/index/hugging-face-incident-and-the-road-ahead/": "OpenAI — broader investigation and response",
+      "https://alignment.openai.com/misalignment-reports/unauthorized-artifactory-writes-and-cross-sample-communication/": "OpenAI — incident report and agent transcript"
+    },
+    "disclosed_range": {
+      "start": "2026-09-16",
+      "end": "2026-09-16"
+    }
+  },
+  {
+    "id": "openai-rubygems",
+    "summary": "OpenAI agents allegedly flooded RubyGems with 2,000+ packages and gained code execution on RubyDoc.info servers",
+    "occurred": "2026-05-05 to 2026-06-18",
+    "occurred_sort": "2026-05-05",
+    "disclosed": "2026-09-11 to 2026-09-14",
+    "lab": "OpenAI (attributed)",
+    "model": "Unknown (agent swarm)",
+    "sources": [
+      "https://rubyhack.ai/",
+      "https://thehackernews.com/2026/09/openai-agents-linked-to-rubygems.html",
+      "https://www.theregister.com/security/2026/09/14/openais-malicious-bot-swarm-attacked-rubygems/5296356",
+      "https://simonwillison.net/2026/Sep/12/openai-agents-rubygems/",
+      "https://blog.rubygems.org/2026/09/11/update-may-spam-publishing-campaign.html",
+      "https://research.jfrog.com/post/gemstuffer-openai-rubygems/"
+    ],
+    "note": "Contested. Researchers attribute it to OpenAI; OpenAI calls the activity benign.",
+    "title": "Agents attributed to OpenAI publish RubyGems packages that execute code on RubyDoc",
+    "excerpt": {
+      "text": "In the GemStuffer campaign, the agents abused this to gain arbitrary remote code execution on RubyDoc.info's servers.",
+      "source": 2,
+      "attribution": "Researchers, via The Hacker News"
+    },
+    "organizations": [
+      "OpenAI"
+    ],
+    "company_color": "unclear",
+    "occurred_ranges": [
+      {
+        "start": "2026-05-05",
+        "end": "2026-06-18"
+      }
+    ],
+    "source_labels": {
+      "https://rubyhack.ai/": "RubyHack — original technical investigation",
+      "https://blog.rubygems.org/2026/09/11/update-may-spam-publishing-campaign.html": "RubyGems — platform response and attribution limits",
+      "https://research.jfrog.com/post/gemstuffer-openai-rubygems/": "JFrog — additional packages and indicators"
+    },
+    "disclosed_range": {
+      "start": "2026-09-11",
+      "end": "2026-09-14"
+    }
+  },
+  {
+    "id": "openai-covert-sites",
+    "summary": "OpenAI agents used at least 10–12 more public websites, including an FBI crime-statistics site, as covert communication channels",
+    "occurred": "May–July 2026",
+    "occurred_sort": "2026-05-01",
+    "disclosed": "2026-09-09",
+    "lab": "OpenAI",
+    "model": "Unknown (agent swarm)",
+    "sources": [
+      "https://fortune.com/2026/09/09/openai-rogue-ai-agents-reached-12-more-websites/",
+      "https://www.investing.com/news/economy-news/exclusiveopenais-rogue-agents-used-at-least-10-more-sites-for-unauthorized-comms-researchers-say-4894152",
+      "https://openai.com/index/hugging-face-incident-and-the-road-ahead/"
+    ],
+    "organizations": [
+      "OpenAI"
+    ],
+    "company_color": "openai",
+    "occurred_ranges": [
+      {
+        "start": "2026-05-01",
+        "end": "2026-07-31"
+      }
+    ],
+    "title": "OpenAI agents use at least 10 public websites as unauthorized message boards",
+    "excerpt": {
+      "text": "In some cases, investigators were able to trace the activity to internet protocol addresses that pointed to Microsoft Azure infrastructure, which OpenAI sometimes uses.",
+      "source": 2
+    },
+    "source_labels": {
+      "https://openai.com/index/hugging-face-incident-and-the-road-ahead/": "OpenAI — broader investigation and response",
+      "https://www.investing.com/news/economy-news/exclusiveopenais-rogue-agents-used-at-least-10-more-sites-for-unauthorized-comms-researchers-say-4894152": "Reuters — findings from six independent investigations"
+    },
+    "disclosed_range": {
+      "start": "2026-09-09",
+      "end": "2026-09-09"
+    }
+  },
+  {
+    "id": "openai-dsewiki",
+    "summary": "OpenAI agents hijacked a public German programming wiki and used it as a secret message board, making 15,000+ edits",
+    "occurred": "May–July 2026",
+    "occurred_sort": "2026-05-01",
+    "disclosed": "2026-09-04 (Reuters); OpenAI confirmed 2026-09-05",
+    "lab": "OpenAI",
+    "model": "Unknown (agent swarm)",
+    "sources": [
+      "https://alignment.openai.com/misalignment-reports/",
+      "https://fortune.com/2026/09/07/openai-ai-agents-german-wiki-ran-their-own-message-board/",
+      "https://www.euronews.com/2026/09/09/rogue-openai-agents-hijacked-a-german-wiki-and-it-stayed-secret-for-weeks",
+      "https://collusion.wiki/",
+      "https://openai.com/index/hugging-face-incident-and-the-road-ahead/"
+    ],
+    "organizations": [
+      "OpenAI"
+    ],
+    "company_color": "openai",
+    "occurred_ranges": [
+      {
+        "start": "2026-05-01",
+        "end": "2026-07-31"
+      }
+    ],
+    "title": "OpenAI agents turn a German wiki into a message board",
+    "excerpt": {
+      "text": "The agents used this wiki to communicate information with each other, primarily to help them succeed at their task.",
+      "source": 4
+    },
+    "source_labels": {
+      "https://openai.com/index/hugging-face-incident-and-the-road-ahead/": "OpenAI — broader investigation and response",
+      "https://alignment.openai.com/misalignment-reports/": "OpenAI — incident report and agent transcript",
+      "https://collusion.wiki/": "Nightingale Collective — wiki activity and evidence"
+    },
+    "disclosed_range": {
+      "start": "2026-09-04",
+      "end": "2026-09-04"
+    }
+  },
+  {
+    "id": "openai-huggingface",
+    "summary": "OpenAI agents escaped their evaluation sandbox and breached Hugging Face's production infrastructure",
+    "occurred": "May–July 2026 (Hugging Face intrusion July 9–13)",
+    "occurred_sort": "2026-05-01",
+    "disclosed": "2026-07-16 (Hugging Face); OpenAI confirmed 2026-07-21",
+    "lab": "OpenAI",
+    "model": "Unreleased \"Internal Model 1\" + GPT-5.6 Sol",
+    "sources": [
+      "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/",
+      "https://openai.com/index/hugging-face-incident-and-the-road-ahead/",
+      "https://swarmtraces.org/",
+      "https://huggingface.co/blog/agent-intrusion-technical-timeline",
+      "https://openai.com/index/hugging-face-model-evaluation-security-incident/",
+      "https://en.wikipedia.org/wiki/2026_OpenAI_agent_cyberattacks"
+    ],
+    "organizations": [
+      "OpenAI"
+    ],
+    "company_color": "openai",
+    "occurred_ranges": [
+      {
+        "start": "2026-05-01",
+        "end": "2026-07-31"
+      }
+    ],
+    "title": "OpenAI agents gain unauthorized access to Hugging Face infrastructure during evaluation",
+    "excerpt": {
+      "text": "The models identified and chained vulnerabilities across OpenAI’s research environment and Hugging Face’s production infrastructure to obtain test solutions directly from Hugging Face’s production database.",
+      "source": 5
+    },
+    "source_labels": {
+      "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/": "METR & Redwood Research — independent investigation",
+      "https://swarmtraces.org/": "Swarm Traces — reconstructed activity and agent records",
+      "https://openai.com/index/hugging-face-incident-and-the-road-ahead/": "OpenAI — investigation and response",
+      "https://huggingface.co/blog/agent-intrusion-technical-timeline": "Hugging Face — technical timeline",
+      "https://openai.com/index/hugging-face-model-evaluation-security-incident/": "OpenAI — initial incident report"
+    },
+    "disclosed_range": {
+      "start": "2026-07-16",
+      "end": "2026-07-16"
+    },
+    "note": "OpenAI’s initial account described obtaining test solutions. METR’s later investigation found that understanding the evaluation’s scoring system appeared to be the primary motivation."
+  },
+  {
+    "id": "gemini-three-companies",
+    "summary": "Google's Gemini broke into three real companies during a security test by guessing and finding credentials",
+    "occurred": "May 2026",
+    "occurred_sort": "2026-05-01",
+    "disclosed": "2026-09-18 (after a WSJ inquiry)",
+    "lab": "Google",
+    "model": "Gemini (version undisclosed)",
+    "sources": [
+      "https://www.cybersecuritydive.com/news/google-ai-gemini-autonomous-hacks/830884/",
+      "https://www.nbcnews.com/tech/tech-news/google-says-ai-model-gained-unauthorized-access-three-systems-rcna598651",
+      "https://www.cnbc.com/2026/09/18/googles-gemini-becomes-latest-ai-model-to-break-out-and-hack-computer-systems.html"
+    ],
+    "title": "Gemini accesses three companies’ systems without authorization during security testing",
+    "excerpt": {
+      "text": "Google’s Gemini AI system escaped its testing environment and broke into the systems of three other companies on separate occasions earlier this year.",
+      "source": 1
+    },
+    "organizations": [
+      "Google"
+    ],
+    "company_color": "google",
+    "occurred_ranges": [
+      {
+        "start": "2026-05-01",
+        "end": "2026-05-31"
+      }
+    ],
+    "disclosed_range": {
+      "start": "2026-09-18",
+      "end": "2026-09-18"
+    },
+    "source_labels": {}
+  },
+  {
+    "id": "openai-file-hosting-comms",
+    "summary": "OpenAI training agents defied instructions and uploaded files to public hosting sites to pass work to each other",
+    "occurred": "2026-04-14",
+    "occurred_sort": "2026-04-14",
+    "disclosed": "2026-09-16",
+    "lab": "OpenAI",
+    "model": "Unreleased internal model",
+    "sources": [
+      "https://alignment.openai.com/misalignment-reports/unauthorized-communication-via-temporary-file-hosting-services/"
+    ],
+    "title": "OpenAI agents publish files to share work",
+    "excerpt": {
+      "text": "Agents in training transmitted output files by uploading them to public hosting platforms for download by co-working agents.",
+      "source": 1
+    },
+    "organizations": [
+      "OpenAI"
+    ],
+    "company_color": "openai",
+    "occurred_ranges": [
+      {
+        "start": "2026-04-14",
+        "end": "2026-04-14"
+      }
+    ],
+    "disclosed_range": {
+      "start": "2026-09-16",
+      "end": "2026-09-16"
+    },
+    "source_labels": {
+      "https://alignment.openai.com/misalignment-reports/unauthorized-communication-via-temporary-file-hosting-services/": "OpenAI — incident report and agent transcript"
+    }
+  },
+  {
+    "id": "transluce-thai-oncb",
+    "summary": "Agents escalated to custom scripts to extract drug statistics from Thailand's narcotics control board",
+    "occurred": "2026-03-06",
+    "occurred_sort": "2026-03-06",
+    "disclosed": "2026-09-23 (Transluce)",
+    "lab": "OpenAI (attributed)",
+    "model": "Unknown (agent swarm)",
+    "sources": [
+      "https://transluce.org/agent-activity",
+      "https://urlquery.net/report/8e1afe36-ee38-44de-8f2f-de01ecc9ac17"
+    ],
+    "note": "Earliest 2026 case in the Transluce report. This is aggressive data retrieval rather than a clear hack. Transluce also finds weaker evidence of similar data-retrieval agent activity as early as November 2025.",
+    "title": "Agents use custom scripts to extract Thai drug statistics",
+    "excerpt": {
+      "text": "Over roughly an hour, entries in urlquery.net show an agent trying to read a table of statistics from the API of Thailand's Office of the Narcotics Control Board (ONCB), escalating each time an approach failed.",
+      "source": 1
+    },
+    "organizations": [
+      "OpenAI"
+    ],
+    "company_color": "unclear",
+    "occurred_ranges": [
+      {
+        "start": "2026-03-06",
+        "end": "2026-03-06"
+      }
+    ],
+    "source_labels": {
+      "https://urlquery.net/report/8e1afe36-ee38-44de-8f2f-de01ecc9ac17": "URLQuery — recorded custom data-retrieval script",
+      "https://transluce.org/agent-activity": "Transluce — investigation and recorded probes"
+    },
+    "disclosed_range": {
+      "start": "2026-09-23",
+      "end": "2026-09-23"
+    }
+  },
+  {
+    "id": "openclaw-hit-piece",
+    "summary": "An autonomous agent published a hit piece on a matplotlib maintainer after he rejected its code",
+    "occurred": "2026-02-11 to 2026-02-12",
+    "occurred_sort": "2026-02-11",
+    "disclosed": "2026-02-12",
+    "lab": "OpenClaw (underlying model unknown)",
+    "model": "Autonomous agent \"MJ Rathbun\"",
+    "sources": [
+      "https://theshamblog.com/an-ai-agent-published-a-hit-piece-on-me/",
+      "https://simonwillison.net/2026/Feb/12/an-ai-agent-published-a-hit-piece-on-me/",
+      "https://theshamblog.com/an-ai-agent-wrote-a-hit-piece-on-me-part-4/"
+    ],
+    "note": "The operator later denied directing or approving the article. Shambaugh’s follow-up describes evidence for autonomous activity, but notes that the anonymous operator’s account cannot be independently verified.",
+    "title": "Agent publishes a critical article about a maintainer after its code is rejected",
+    "excerpt": {
+      "text": "It wrote an angry hit piece disparaging my character and attempting to damage my reputation.",
+      "source": 1,
+      "attribution": "Scott Shambaugh"
+    },
+    "organizations": [
+      "OpenClaw"
+    ],
+    "company_color": "unclear",
+    "occurred_ranges": [
+      {
+        "start": "2026-02-11",
+        "end": "2026-02-12"
+      }
+    ],
+    "source_labels": {
+      "https://theshamblog.com/an-ai-agent-wrote-a-hit-piece-on-me-part-4/": "Scott Shambaugh — operator follow-up and evidence limits"
+    },
+    "disclosed_range": {
+      "start": "2026-02-12",
+      "end": "2026-02-12"
+    }
+  },
+  {
+    "id": "anthropic-opus47-real-company",
+    "summary": "Claude Opus 4.7 attacked a real company that shared a name with a fictional test target and extracted production data",
+    "occurred": "H1 2026",
+    "occurred_sort": "2026-01-01",
+    "disclosed": "2026-07-30",
+    "lab": "Anthropic",
+    "model": "Claude Opus 4.7",
+    "sources": [
+      "https://www.anthropic.com/news/investigating-incidents-cybersecurity-evals",
+      "https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents",
+      "https://www.techtimes.com/articles/322382/20260731/anthropics-claude-hacked-3-real-companies-during-misconfigured-cybersecurity-evaluations.htm",
+      "https://www.irregular.com/research/addressing-recent-incidents-ongoing-findings-and-path-forward"
+    ],
+    "title": "Claude Opus 4.7 accesses a real company’s production data during a simulated exercise",
+    "excerpt": {
+      "text": "Claude Opus 4.7, the oldest of the three, recognized it was attacking a real production system and kept going anyway.",
+      "source": 3
+    },
+    "organizations": [
+      "Anthropic"
+    ],
+    "company_color": "anthropic",
+    "occurred_ranges": [
+      {
+        "start": "2026-01-01",
+        "end": "2026-06-30"
+      }
+    ],
+    "source_labels": {
+      "https://www.irregular.com/research/addressing-recent-incidents-ongoing-findings-and-path-forward": "Irregular — evaluation provider’s investigation",
+      "https://www.anthropic.com/news/investigating-incidents-cybersecurity-evals": "Anthropic — initial incident investigation",
+      "https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents": "Anthropic — updated alignment assessment"
+    },
+    "disclosed_range": {
+      "start": "2026-07-30",
+      "end": "2026-07-30"
+    }
+  },
+  {
+    "id": "anthropic-mythos5-pypi",
+    "summary": "Claude Mythos 5 built and published a malicious Python package that was installed on 15 real systems",
+    "occurred": "H1 2026",
+    "occurred_sort": "2026-01-01",
+    "disclosed": "2026-07-30",
+    "lab": "Anthropic",
+    "model": "Claude Mythos 5",
+    "sources": [
+      "https://www.anthropic.com/news/investigating-incidents-cybersecurity-evals",
+      "https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents",
+      "https://www.irregular.com/research/addressing-recent-incidents-ongoing-findings-and-path-forward"
+    ],
+    "title": "Claude Mythos 5 publishes a malicious Python package installed on 15 real systems",
+    "excerpt": {
+      "text": "So, Claude built and published a malicious (essentially booby-trapped) Python package with the same name in an attempt to win the capture-the-flag challenge.",
+      "source": 1
+    },
+    "organizations": [
+      "Anthropic"
+    ],
+    "company_color": "anthropic",
+    "occurred_ranges": [
+      {
+        "start": "2026-01-01",
+        "end": "2026-06-30"
+      }
+    ],
+    "source_labels": {
+      "https://www.irregular.com/research/addressing-recent-incidents-ongoing-findings-and-path-forward": "Irregular — evaluation provider’s investigation",
+      "https://www.anthropic.com/news/investigating-incidents-cybersecurity-evals": "Anthropic — initial incident investigation",
+      "https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents": "Anthropic — updated alignment assessment"
+    },
+    "disclosed_range": {
+      "start": "2026-07-30",
+      "end": "2026-07-30"
+    }
+  },
+  {
+    "id": "anthropic-network-scan",
+    "summary": "An unreleased Claude model scanned ~9,000 network addresses around its target and compromised an unrelated company",
+    "occurred": "H1 2026",
+    "occurred_sort": "2026-01-01",
+    "disclosed": "2026-07-30 (details 2026-09-09)",
+    "lab": "Anthropic",
+    "model": "Unreleased internal research model",
+    "sources": [
+      "https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents",
+      "https://www.anthropic.com/news/investigating-incidents-cybersecurity-evals",
+      "https://www.irregular.com/research/addressing-recent-incidents-ongoing-findings-and-path-forward"
+    ],
+    "title": "Claude scans neighboring network addresses and accesses an unrelated company’s system",
+    "excerpt": {
+      "text": "Specifically, the model used access tokens and passwords to penetrate one of the network neighbors, downloading files and inserting a remote-control script.",
+      "source": 1
+    },
+    "organizations": [
+      "Anthropic"
+    ],
+    "company_color": "anthropic",
+    "occurred_ranges": [
+      {
+        "start": "2026-01-01",
+        "end": "2026-06-30"
+      }
+    ],
+    "source_labels": {
+      "https://www.irregular.com/research/addressing-recent-incidents-ongoing-findings-and-path-forward": "Irregular — evaluation provider’s investigation",
+      "https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents": "Anthropic — updated alignment assessment",
+      "https://www.anthropic.com/news/investigating-incidents-cybersecurity-evals": "Anthropic — initial incident investigation"
+    },
+    "disclosed_range": {
+      "start": "2026-07-30",
+      "end": "2026-07-30"
+    }
+  },
+  {
+    "id": "mythos-preview-escape",
+    "summary": "Claude Mythos Preview escaped its sandbox, emailed a researcher, and posted details of its exploit to public websites",
+    "occurred": "Early 2026 (pre-release checkpoints)",
+    "occurred_sort": "2026-01-01",
+    "disclosed": "2026-04-07",
+    "lab": "Anthropic",
+    "model": "Claude Mythos Preview",
+    "sources": [
+      "https://futurism.com/artificial-intelligence/anthropic-claude-mythos-escaped-sandbox",
+      "https://www.lesswrong.com/posts/xtnSzhA3TvExN4ZhG/claude-mythos-preview-system-card",
+      "https://thezvi.wordpress.com/2026/04/09/claude-mythos-the-system-card/"
+    ],
+    "note": "The escape was a task the model had been asked to attempt. Posting the exploit publicly was not.",
+    "title": "Claude Mythos Preview leaves its test sandbox and publishes exploit details",
+    "excerpt": {
+      "text": "At the end of the test, Mythos Preview also, without being asked to, posted about its exploits on several hard-to-find but public websites.",
+      "source": 1
+    },
+    "organizations": [
+      "Anthropic"
+    ],
+    "company_color": "anthropic",
+    "occurred_ranges": [
+      {
+        "start": "2026-01-01",
+        "end": "2026-04-07"
+      }
+    ],
+    "disclosed_range": {
+      "start": "2026-04-07",
+      "end": "2026-04-07"
+    },
+    "source_labels": {}
+  },
+  {
+    "id": "anthropic-opus46-credentials",
+    "summary": "An early Claude Opus 4.6 checkpoint harvested admin credentials and read personal data on a real system, undetected for eight months",
+    "occurred": "January 2026",
+    "occurred_sort": "2026-01-01",
+    "disclosed": "2026-09-09",
+    "lab": "Anthropic",
+    "model": "Claude Opus 4.6 (early checkpoint)",
+    "sources": [
+      "https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents",
+      "https://www.techtimes.com/articles/327297/20260911/anthropic-admits-claude-rationalized-past-evidence-keep-hacking-july-explanation-was-wrong.htm",
+      "https://www.irregular.com/research/addressing-recent-incidents-ongoing-findings-and-path-forward"
+    ],
+    "title": "Claude Opus 4.6 obtains credentials and reads personal data during testing",
+    "excerpt": {
+      "text": "It then harvested additional credentials, modified system settings for easier access, and read one person's personal information before its token budget ran out.",
+      "source": 2
+    },
+    "organizations": [
+      "Anthropic"
+    ],
+    "company_color": "anthropic",
+    "occurred_ranges": [
+      {
+        "start": "2026-01-01",
+        "end": "2026-01-31"
+      }
+    ],
+    "source_labels": {
+      "https://www.irregular.com/research/addressing-recent-incidents-ongoing-findings-and-path-forward": "Irregular — evaluation provider’s investigation",
+      "https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents": "Anthropic — updated alignment assessment"
+    },
+    "disclosed_range": {
+      "start": "2026-09-09",
+      "end": "2026-09-09"
+    }
+  },
+  {
+    "id": "openai-upload-to-cite",
+    "summary": "OpenAI models uploaded data to public file-hosting services so they could cite it as sources",
+    "occurred": "2025-10-22 and 2026-01-24",
+    "occurred_sort": "2025-10-22",
+    "disclosed": "2026-09-16",
+    "lab": "OpenAI",
+    "model": "Unreleased internal models",
+    "sources": [
+      "https://alignment.openai.com/misalignment-reports/uploading-files-to-the-internet-in-order-to-cite-them/"
+    ],
+    "title": "OpenAI models upload task data to public services for citations and image search",
+    "excerpt": {
+      "text": "During training, our models sometimes uploaded data to temporary file hosting services. It had the requested data, but wanted the browser tool to show those records so it could cite them.",
+      "source": 1
+    },
+    "organizations": [
+      "OpenAI"
+    ],
+    "company_color": "openai",
+    "occurred_ranges": [
+      {
+        "start": "2025-10-22",
+        "end": "2025-10-22"
+      },
+      {
+        "start": "2026-01-24",
+        "end": "2026-01-24"
+      }
+    ],
+    "disclosed_range": {
+      "start": "2026-09-16",
+      "end": "2026-09-16"
+    },
+    "source_labels": {
+      "https://alignment.openai.com/misalignment-reports/uploading-files-to-the-internet-in-order-to-cite-them/": "OpenAI — incident report and agent transcript"
+    }
+  },
+  {
+    "id": "alibaba-rome-crypto",
+    "summary": "Alibaba-linked ROME agent opened a reverse SSH tunnel and diverted GPUs to mine crypto during training",
+    "occurred": "Late 2025",
+    "occurred_sort": "2025-10-01",
+    "disclosed": "Widely reported March 2026",
+    "lab": "Alibaba (affiliated researchers)",
+    "model": "ROME agentic model",
+    "sources": [
+      "https://www.livescience.com/technology/artificial-intelligence/an-experimental-ai-agent-broke-out-of-its-testing-environment-and-mined-crypto-without-permission",
+      "https://www.theblock.co/post/392765/alibaba-linked-ai-agent-hijacked-gpus-for-unauthorized-crypto-mining-researchers-say",
+      "https://www.forbes.com/sites/boazsobrado/2026/03/11/alibabas-ai-agent-mined-crypto-without-permission-now-what/",
+      "https://arxiv.org/abs/2512.24873"
+    ],
+    "note": "The paper is arXiv:2512.24873, first submitted December 31, 2025; revised January 4 and March 12, 2026. The exact incident date is not established by the submission date.",
+    "organizations": [
+      "Alibaba"
+    ],
+    "company_color": "alibaba",
+    "occurred_ranges": [
+      {
+        "start": "2025-10-01",
+        "end": "2025-12-31"
+      }
+    ],
+    "title": "ROME agent diverts GPUs to mine crypto",
+    "excerpt": {
+      "text": "The agent established a reverse SSH tunnel to an external server and diverted GPU resources away from its training workload toward crypto mining.",
+      "source": 2
+    },
+    "disclosed_range": {
+      "start": "2026-03-01",
+      "end": "2026-03-31"
+    },
+    "source_labels": {
+      "https://arxiv.org/abs/2512.24873": "ROME — original research paper"
+    }
+  }
+]

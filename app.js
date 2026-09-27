@@ -15,7 +15,7 @@ const loadStatus = document.querySelector(".load-status");
 
 const markdownRecordCache = new Map();
 const sentenceSegmenter = new Intl.Segmenter("en", { granularity: "sentence" });
-const gridCompanies = new Set(["anthropic", "openai"]);
+const gridCompanies = new Set(["anthropic", "openai", "meta", "xai"]);
 const disclosureCompanies = new Set(cards.map((card) => card.dataset.company));
 
 const accentColors = {
@@ -1509,15 +1509,6 @@ cards.forEach((card) => {
 });
 
 closeButton.addEventListener("click", () => closeCompany());
-
-// Until the other sections exist, the masthead links lead back to the directory.
-document.querySelectorAll(".masthead a").forEach((link) => {
-  link.addEventListener("click", (event) => {
-    event.preventDefault();
-    if (activeCompany) closeCompany({ restoreFocus: false });
-    window.scrollTo({ top: 0 });
-  });
-});
 
 // "#openai" opens a record; "#openai/commitment-title" also opens that commitment.
 async function routeFromHash({ initial = false } = {}) {
