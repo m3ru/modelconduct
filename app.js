@@ -1163,7 +1163,7 @@ let companyGridObserver = null;
 
 function layoutCompanyCards(grid) {
   const columnCount = Number(getComputedStyle(grid).getPropertyValue("--card-columns"));
-  const gap = 16;
+  const gap = parseFloat(getComputedStyle(grid).getPropertyValue("--card-gap")) || 16;
   const width = (grid.clientWidth - gap * (columnCount - 1)) / columnCount;
   const heights = Array(columnCount).fill(0);
   [...grid.children].forEach((card, index) => {

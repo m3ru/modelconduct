@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <base href="/">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A record of incidents involving AI systems acting outside their intended bounds.">
+    <meta name="theme-color" content="#faf9f6">
+    <title>AI incidents · ModelConduct</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="assets/fonts/HelveticaNeue-Regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="styles.css">
+    <script src="incidents/incidents.js" type="module"></script>
+  </head>
+  <body class="incidents-page">
+    <a class="skip-link" href="/incidents/#main">Skip to content</a>
+    <header class="site-nav">
+      <div class="site-nav__inner">
+        <a class="site-nav__brand" href="/">Model<span>Conduct</span></a>
+        <nav class="site-nav__links" aria-label="Primary">
+          <a href="/commitments/">Commitments</a>
+          <a href="/incidents/" aria-current="page">Incidents</a>
+        </nav>
+      </div>
+    </header>
+    <main class="incident-workspace" id="main" tabindex="-1">
+      <header class="incident-heading">
+        <h1><span id="incident-status" class="incident-heading__count" role="status" aria-live="polite" aria-label="Incident count">…</span><span>AI incidents</span></h1>
+        <p>AI systems acting outside their operators’ intent.</p>
+        <section class="incident-chart" aria-labelledby="occurrence-heading">
+          <h2 id="occurrence-heading">When incidents occurred</h2>
+          <div id="occurrence-chart"></div>
+          <p id="occurrence-note"></p>
+        </section>
+        <section class="incident-chart" aria-labelledby="delay-heading">
+          <h2 id="delay-heading">Time until public disclosure</h2>
+          <div id="delay-chart"></div>
+          <p id="delay-note"></p>
+        </section>
+        <!-- About copy retained for later use:
+        Newest first by occurrence. Some reports describe related activity and may overlap. Contested claims are noted within each entry.
+        Dates retain their original uncertainty. Filters include incidents whose possible date ranges overlap the selected period. “Before” dates have no known start; repeated events match either date.
+        Approximate periods sort by their beginning; “before” dates sort by their upper boundary. Source excerpts are reproduced verbatim and linked by footnote. Charts count each entry once, using its first occurrence and first public disclosure. A date interval is counted only when it fits entirely within one bin. The occurrence chart groups dates into calendar quarters. Delay bins use 30-day months (a year is 365 days). These are counts of this record, not estimates of all incidents.
+        -->
+      </header>
+      <section class="incident-viewport" aria-label="Incidents">
+        <div class="incident-scroll" id="incident-scroll" tabindex="0" role="region" aria-label="Scrollable incident list" aria-busy="true">
+          <p class="incident-empty" id="incident-empty" hidden>No incident records are available.</p>
+          <noscript><p>Enable JavaScript to view the incident list, or <a href="content/incidents.json">read the incident data</a>.</p></noscript>
+          <ol class="incident-list" id="incident-list"></ol>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
