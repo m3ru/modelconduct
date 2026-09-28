@@ -40,10 +40,11 @@ hover notes. Their structure is even more direct:
 - Records without `##` headings appear as continuous text.
 - `### Heading` creates a smaller heading within that section.
 
-For Anthropic, OpenAI, Meta, and xAI, full-record sections also populate the
+For Anthropic, OpenAI, Google, Meta, and xAI, full-record sections also populate the
 company card grid and the small commitment tiles on the homepage automatically.
 Text between the `# Company name` line and the first `##` heading becomes a
-Summary card at the start of the grid; without such text, no Summary card appears.
+Summary card at the start of the grid. OpenAI and Anthropic retain empty Summary
+cards as placeholders when that text has not been written yet.
 Cards run newest first by `Date:`; entries without a date follow in Markdown order.
 
 The Latest row on the homepage fills itself with the eight newest dated entries

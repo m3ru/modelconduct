@@ -15,7 +15,7 @@ const loadStatus = document.querySelector(".load-status");
 
 const markdownRecordCache = new Map();
 const sentenceSegmenter = new Intl.Segmenter("en", { granularity: "sentence" });
-const gridCompanies = new Set(["anthropic", "openai", "meta", "xai"]);
+const gridCompanies = new Set(["anthropic", "openai", "google", "meta", "xai"]);
 const summaryPlaceholderCompanies = new Set(["anthropic", "openai"]);
 const disclosureCompanies = new Set(cards.map((card) => card.dataset.company));
 
