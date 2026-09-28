@@ -3,14 +3,12 @@
 ## Frontier Safety Framework
 
 Date: 2024-05
-Status: unconfirmed
 
 DeepMind's [Frontier Safety Framework](https://storage.googleapis.com/deepmind-media/DeepMind.com/Blog/updating-the-frontier-safety-framework/Frontier%20Safety%20Framework%202.0.pdf) has some risk assessment and associated safety plans.
 
 ## AI Principles on Harm and Weapons
 
 Date: 2018-06
-Status: unfulfilled
 
 Google’s AI Principles [originally claimed](https://blog.google/technology/ai/ai-principles/) "we will not design or deploy AI" in areas including "Technologies that cause or are likely to cause overall harm. Where there is a material risk of harm, we will proceed only where we believe that the benefits substantially outweigh the risks, and will incorporate appropriate safety constraints." They also said "we will not design or deploy AI" as "Weapons," and DeepMind signed the [Lethal Autonomous Weapons Pledge](https://futureoflife.org/open-letter/lethal-autonomous-weapons-pledge/). They made similar statements in a [written letter to the UK parliament](https://committees.parliament.uk/writtenevidence/121979/pdf/) in 2023.
 

@@ -3,7 +3,6 @@
 ## Pacing the Frontier, and Embedded Evaluators
 
 Date: 2026-09
-Status: unconfirmed
 
 Anthropic has unilaterally committed to embedding third-party evaluators (e.g. METR) within their organization in order to verify any pacing commitments. In line with this, they additionally certified an agreement with METR to conduct an independent investigation into their recent alignment and security failures which led to specific incidents involving Claude models on the open internet.
 
@@ -20,7 +19,6 @@ Apart from explicit commitments to embedded evaluators, Anthropic has clearly st
 ## Improving Alignment and Security
 
 Date: 2026-08
-Status: unconfirmed
 
 In light of [recent events](https://www.anthropic.com/news/investigating-incidents-cybersecurity-evals) where Claude models gained unauthorized internet access and compromised real-world infrastructure, Anthropic [committed](https://www.anthropic.com/news/improving-alignment-security-efforts) to pausing its frontier RL training for a fixed amount of time, hardening its internal security and defense-in-depth practices, and improving their alignment auditing techniques.
 
@@ -38,7 +36,6 @@ In light of [recent events](https://www.anthropic.com/news/investigating-inciden
 ## Long-Term Benefit Trust
 
 Date: 2023-09
-Status: unconfirmed
 
 Anthropic’s [Long-Term Benefit Trust](https://www.anthropic.com/news/the-long-term-benefit-trust) is **an independent body of five Trustees committed to preserving Anthropic’s mission of long-term safety and benefit-sharing**. It originally started with the ability to elect a singular board seat, and the LTBT now controls 4/7 board seats (or 3 of 6 active seats, since 1 seat is unassigned).
 
@@ -75,7 +72,6 @@ Anthropic’s [Long-Term Benefit Trust](https://www.anthropic.com/news/the-long-
 ## Responsible Scaling Policy
 
 Date: 2026-02
-Status: unconfirmed
 
 Anthropic’s [Responsible Scaling Policy](https://www.anthropic.com/responsible-scaling-policy) (RSP) is their framework for categorizing different levels of risks and specific commitments as capabilities continue to scale. Anthropic has recently **shifted away from concrete commitments** that they will abide by, and has shifted to prioritizing *ambitious, yet achievable* goals they can track progress on.
 
@@ -105,14 +101,12 @@ Risk used to be categorized as **AI Safety Levels** (ASL), which map onto differ
 ## Voluntary Commitments
 
 Date: 2026-07
-Status: unconfirmed
 
 See [https://www.anthropic.com/transparency/voluntary-commitments](https://www.anthropic.com/transparency/voluntary-commitments).
 
 ## Frontier Safety Roadmap
 
 Date: 2026-02
-Status: unconfirmed
 
 Anthropic’s [Frontier Safety Roadmap](https://www.anthropic.com/responsible-scaling-policy/roadmap) lists their ambitious, but achievable short-term and long-term goals for improving AI safety at Anthropic. These are not strict commitments they promise to deliver on, but rather targets they are aiming for.
 
@@ -130,7 +124,6 @@ Anthropic’s [Frontier Safety Roadmap](https://www.anthropic.com/responsible-sc
 ## Military Use Red Lines
 
 Date: 2026-02
-Status: unconfirmed
 
 Anthropic [clearly stated](https://www.anthropic.com/news/statement-department-of-war) their stance against two critical applications of advanced AI: **mass domestic surveillance**, and **fully autonomous weaponry**. Specifically, they could not “in good conscience accede to [the Department of War’s] request” to share Claude for *any lawful use* and remove safeguards when necessary. Anthropic claims they “will not *knowingly* provide a product that puts America’s warfighters and civilians at risk.”
 
@@ -144,15 +137,11 @@ Anthropic [clearly stated](https://www.anthropic.com/news/statement-department-o
 
 ## Public-frontier commitment
 
-Status: unfulfilled
-
 Anthropic once gave some people the impression that they planned to not release models that push the frontier of publicly available models. In particular, [CEO Dario Amodei gave Dustin Moskovitz the impression that Anthropic committed “to not meaningfully advance the frontier with a launch.”](https://www.lesswrong.com/posts/JbE7KynwshwkXPJAJ/anthropic-release-claude-3-claims-greater-than-gpt-4?commentId=JhBNSujBa3c78Epdn)
 
 Anthropic has not clarified this commitment, even after their Claude 3 launch resulted in [confusion about whether this commitment ever existed and what their current status is](https://www.lesswrong.com/posts/JbE7KynwshwkXPJAJ/anthropic-release-claude-3-claims-greater-than-gpt-4#hwWB4yJyEGhEWud8C). Anthropic has since released increasingly capable models that push the frontier of capabilities, most strikingly [Fable 5](https://www.anthropic.com/news/claude-fable-5-mythos-5), a model designated in its own class at the time of release (e.g. “Mythos-Class Model”) and that was temporarily suspended due to a “national security concern”.
 
 ## Capabilities research publication
-
-Status: unconfirmed
 
 Anthropic [says](https://www.anthropic.com/index/core-views-on-ai-safety#:~:text=Capabilities%3A%20AI,art%20is%20smaller.) "We generally don't publish [capabilities research] because we do not wish to advance the rate of AI capabilities progress." An Anthropic cofounder [says](https://www.lesswrong.com/posts/xhKr5KtvdJRssMeJ3/anthropic-s-core-views-on-ai-safety?commentId=cguvrCn9NZehzdt4r) "we consider all releases on a case by case basis, weighing expected safety benefit against capabilities/acceleratory risk. In the case of difficult scenarios, we have a formal infohazard review procedure."
 
