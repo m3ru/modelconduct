@@ -1,7 +1,5 @@
 # xAI
 
-xAI now publishes a frontier-risk framework, participates in the EU general-purpose AI safety code, and has announced government evaluation and biological-safety measures. Its newer framework is less externally measurable than earlier versions and removes previously explicit whistleblower language.
-
 ## Proceed only when systemic risks are acceptable
 
 Date: 2026-06

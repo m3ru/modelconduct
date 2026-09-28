@@ -1,7 +1,5 @@
 # Meta
 
-Meta now publishes a frontier-risk framework and several specific governance, reporting, and evaluation-containment commitments.
-
 ## Board review of model-release safety criteria
 
 Date: 2026-08
