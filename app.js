@@ -15,7 +15,8 @@ const loadStatus = document.querySelector(".load-status");
 
 const markdownRecordCache = new Map();
 const sentenceSegmenter = new Intl.Segmenter("en", { granularity: "sentence" });
-const gridCompanies = new Set(["anthropic", "openai"]);
+const gridCompanies = new Set(["anthropic", "openai", "google"]);
+const gridCompanyNames = { anthropic: "Anthropic", openai: "OpenAI", google: "Google DeepMind" };
 const disclosureCompanies = new Set(cards.map((card) => card.dataset.company));
 
 const accentColors = {
@@ -1204,7 +1205,7 @@ function buildCompanyGrid(record, company) {
     } else {
       const card = document.createElement("article");
       card.className = "commitment-snapshot";
-      if (/20%.*Superalignment|public-frontier commitment/i.test(title)) card.classList.add("commitment-snapshot--superalignment");
+      if (/20%.*Superalignment|public-frontier commitment|AI Principles on Harm and Weapons/i.test(title)) card.classList.add("commitment-snapshot--superalignment");
       const content = document.createElement("div");
       content.className = "commitment-snapshot__content";
       const heading = document.createElement("h2");
@@ -1220,7 +1221,7 @@ function buildCompanyGrid(record, company) {
       summary.textContent = (sentenceSegmenter.segment(sentenceText)[Symbol.iterator]().next().value?.segment || "").replaceAll("\uE000", ".");
       const attribution = document.createElement("span");
       attribution.className = "commitment-snapshot__company";
-      attribution.textContent = company === "openai" ? "OpenAI" : "Anthropic";
+      attribution.textContent = gridCompanyNames[company];
       const trigger = document.createElement("button");
       trigger.type = "button";
       trigger.className = "commitment-snapshot__toggle";
@@ -1515,7 +1516,7 @@ async function setupCompanyCommitmentStrips() {
       const tile = document.createElement("button");
       tile.type = "button";
       tile.className = "company-commitment-tile";
-      if (/20%.*Superalignment|public-frontier commitment/i.test(title)) tile.classList.add("company-commitment-tile--superalignment");
+      if (/20%.*Superalignment|public-frontier commitment|AI Principles on Harm and Weapons/i.test(title)) tile.classList.add("company-commitment-tile--superalignment");
       tile.dataset.label = title;
       tile.setAttribute("aria-label", `${title} — open in the ${companyName} record`);
       tile.addEventListener("pointerenter", () => positionCommitmentTileLabel(tile));
