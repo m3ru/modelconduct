@@ -16,6 +16,7 @@ const loadStatus = document.querySelector(".load-status");
 const markdownRecordCache = new Map();
 const sentenceSegmenter = new Intl.Segmenter("en", { granularity: "sentence" });
 const gridCompanies = new Set(["anthropic", "openai", "meta", "xai"]);
+const summaryPlaceholderCompanies = new Set(["anthropic", "openai"]);
 const disclosureCompanies = new Set(cards.map((card) => card.dataset.company));
 
 const accentColors = {
@@ -204,11 +205,16 @@ const timelineSources = {
   "Superalignment team dissolved": "https://www.bloomberg.com/news/articles/2024-05-17/openai-dissolves-key-safety-team-after-chief-scientist-ilya-sutskever-exit",
   "Audit provision removed": "https://cdn.openai.com/pdf/18a02b5d-6b67-4cec-ab64-68cdfbddebcd/preparedness-framework-v2.pdf#page=15",
   "AI Safety Summit policy overview": "https://transparency.meta.com/en-gb/policies/ai-safety-policies-for-safety-summit/",
-  "No additional commitments found": "https://ailabwatch.org/resources/commitments#meta",
+  "Advanced AI Scaling Framework v2": "https://ai.meta.com/static-resource/Meta_Advanced-AI-Scaling-Framework-v2",
+  "Independent board review announced": "https://about.fb.com/news/2026/08/the-future-is-for-everyone/",
+  "Evaluation containment strengthened": "https://research.meta.ai/blog/addressing-third-party-testing-misconfiguration-muse-spark-1-1",
   "Draft risk framework": "https://data.x.ai/2025.02.20-RMF-Draft.pdf",
   "Publication deadline passes": "https://data.x.ai/2025.02.20-RMF-Draft.pdf",
   "System prompts promised": "https://github.com/xai-org/grok-prompts/",
   "Framework published": "https://www.lesswrong.com/posts/hQyrTDuTXpqkxrnoH/xai-s-new-safety-framework-is-dreadful",
+  "Government evaluation agreement": "https://www.reuters.com/legal/litigation/microsoft-xai-google-will-share-ai-models-with-us-govt-security-reviews-2026-05-05/",
+  "Framework revised and protections removed": "https://media.x.ai/v1/website/xai-frontier-artificial-intelligence-framework-30-june-2026-99c40684.pdf",
+  "Biological safeguards announced": "https://x.ai/news/biosafety-at-the-frontier",
   "Research priorities letter": "https://futureoflife.org/open-letter/ai-open-letter/",
   "Asilomar AI Principles": "https://futureoflife.org/open-letter/ai-principles/",
   "UK AI Safety Summit": "https://www.gov.uk/government/publications/ai-safety-summit-2023-chairs-statement-safety-testing-2-november/safety-testing-chairs-statement-of-session-outcomes-2-november-2023",
@@ -366,10 +372,22 @@ const timelineData = {
         summary: "Meta publishes an overview of its safety policies for the UK summit.",
       },
       {
-        date: "2025",
-        label: "Current review",
-        title: "No additional commitments found",
-        summary: "The page identifies no separate Meta promises directly addressing extreme AI risks.",
+        date: "2026-04",
+        label: "April 2026",
+        title: "Advanced AI Scaling Framework v2",
+        summary: "Meta adds risk gates, public reporting, protected reporting channels, and loss-of-control safeguards, while weakening its earlier stop rule.",
+      },
+      {
+        date: "2026-08",
+        label: "August 2026",
+        title: "Independent board review announced",
+        summary: "Meta says independent directors will approve model-release safety criteria and review whether releases followed them.",
+      },
+      {
+        date: "2026-08",
+        label: "August 2026",
+        title: "Evaluation containment strengthened",
+        summary: "After a cyber evaluation reached real systems, Meta promises independent verification of test-environment isolation.",
       },
     ],
   },
@@ -398,6 +416,24 @@ const timelineData = {
         label: "August 2025",
         title: "Framework published",
         summary: "The final policy appears six months after the draft; a model has already violated it.",
+      },
+      {
+        date: "2026-05",
+        label: "May 2026",
+        title: "Government evaluation agreement",
+        summary: "xAI says US government evaluators will receive predeployment access, but the signed agreement is not public.",
+      },
+      {
+        date: "2026-06",
+        label: "June 2026",
+        title: "Framework revised and protections removed",
+        summary: "xAI adds an annual acceptable-risk assessment while removing numerical criteria and explicit whistleblower protections from the public framework.",
+      },
+      {
+        date: "2026-09",
+        label: "September 2026",
+        title: "Biological safeguards announced",
+        summary: "xAI describes pre-release biological testing, training and runtime controls, and broader future external evaluation.",
       },
     ],
   },
@@ -1300,9 +1336,10 @@ function buildCompanyGrid(record, company) {
     .sort((a, b) => byNewest(a.closest(".archive-disclosure-row") || a, b.closest(".archive-disclosure-row") || b));
   const grid = document.createElement("div");
   grid.className = "company-commitments";
-  // Text above the first ## heading becomes the Summary card.
+  // Text above the first ## heading becomes the Summary card. Keep empty
+  // placeholders for records whose summaries are still being drafted.
   const intro = [...archive.children].filter((element) => !element.matches(".archive-disclosure-row, .commitment"));
-  if (intro.length) {
+  if (intro.length || summaryPlaceholderCompanies.has(company)) {
     const overview = document.createElement("section");
     overview.className = "company-summary";
     const overviewHeading = document.createElement("h2");

@@ -82,10 +82,9 @@ html { scroll-padding-top: 1.75rem; overflow-x: clip; }
 
 html { font-size: clamp(11px, 1vw, 22px); }
 
-body:not(.has-active-company) { height: 100vh; overflow: hidden; }
-
 body {
   margin: 0;
+  min-height: 100vh;
   background: var(--paper);
   color: var(--ink);
   font: 400 1rem/1.6 var(--sans);
