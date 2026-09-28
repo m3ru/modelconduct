@@ -15,8 +15,14 @@ const loadStatus = document.querySelector(".load-status");
 
 const markdownRecordCache = new Map();
 const sentenceSegmenter = new Intl.Segmenter("en", { granularity: "sentence" });
-const gridCompanies = new Set(["anthropic", "openai", "google"]);
-const gridCompanyNames = { anthropic: "Anthropic", openai: "OpenAI", google: "Google DeepMind" };
+const gridCompanies = new Set(["anthropic", "openai", "google", "meta", "xai"]);
+const gridCompanyNames = {
+  anthropic: "Anthropic",
+  openai: "OpenAI",
+  google: "Google DeepMind",
+  meta: "Meta",
+  xai: "xAI",
+};
 const disclosureCompanies = new Set(cards.map((card) => card.dataset.company));
 
 const accentColors = {
