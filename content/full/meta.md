@@ -14,39 +14,21 @@ Mark Zuckerberg [said](https://about.fb.com/news/2026/08/the-future-is-for-every
 
 ## Risk-dependent development and deployment
 
-Date: 2026-04
+Date: 2026-10
 
-Meta's [Advanced AI Scaling Framework v2](https://ai.meta.com/static-resource/Meta_Advanced-AI-Scaling-Framework-v2) says high- and critical-risk models require additional mitigation before deployment or further development, and deployment may proceed only after mitigations reduce risk to moderate or lower. The same revision weakened the earlier public stop rule: its changelog says the critical-tier response changed from “Stop” to “Develop with Mitigations,” and some weight-security measures are qualified by technical feasibility and commercial practicability.
+The [Meta Superintelligence Scaling Framework](https://research.meta.ai/static/meta-superintelligence-scaling-framework) commits to "Develop With Mitigations" in the event that a frontier model hits the "Critical" risk threshold. This involves keeping catastrophic risk to an "acceptable level", although Meta does not clarify what this means operationally. This was also revised from the original Advanced AI Scaling Framework which had the critical-tier response as stopping development. Upon the critical risk threshold, Meta commits to increased access controls on model weights based on what is "technically feasible and commercially practicable."
 
-## Resources for alignment and risk work
+## Releasing timely Preparedness Reports
 
-Date: 2026-04
+Date: 2026-10
 
-The [Advanced AI Scaling Framework](https://ai.meta.com/static-resource/Meta_Advanced-AI-Scaling-Framework-v2) makes Meta's Chief AI Officer responsible for ensuring the Alignment and Risk function has sufficient human, financial, and computational resources for state-of-the-art risk assessment and mitigation. It specifies no budget, staffing level, compute allocation, or procedure for resolving denied resource requests.
+The [Meta Superintelligence Scaling Framework](https://research.meta.ai/static/meta-superintelligence-scaling-framework) contains a commitment to release a new Preparedness Report for every frontier model release, including when a model is significantly updated (through computing resources or capabilities increases due to new tools, scaffolding, or workflows). However, a Preparedness Report has not been released since the original Muse Spark in early 2026, even though [Muse Spark 1.2](https://research.meta.ai/blog/introducing-muse-code-and-muse-spark-1-2?trk=article-ssr-frontend-pulse_little-text-block) explicitly describes substantially scaled-up coding training and long-horizon capabilities and [Muse Spark 1.3](https://research.meta.ai/blog/introducing-muse-spark-1-3) describes agentic multitasking and better long-horizon autonomy.
 
-## Protected reporting channels
+## Loss-of-control Planning
 
-Date: 2026-04
+Date: 2026-10
 
-Meta's [Advanced AI Scaling Framework](https://ai.meta.com/static-resource/Meta_Advanced-AI-Scaling-Framework-v2) promises an additional confidential and optionally anonymous protocol for reporting framework noncompliance and substantial public dangers. It also promises reporter updates and protection from retaliation for good-faith reports. The framework says this protocol is still being developed and gives no completion date; the operative employee policy has not been published.
-
-## Public risk reports and framework maintenance
-
-Date: 2026-04
-
-The [Advanced AI Scaling Framework](https://ai.meta.com/static-resource/Meta_Advanced-AI-Scaling-Framework-v2) commits Meta to preparedness reports for qualifying releases, updates concerning material risks, a public model specification with adherence evaluations, and explanations when the framework changes. Meta says it will review the framework at least annually and update it when it becomes materially inadequate or is not being followed.
-
-## Loss-of-control safeguards
-
-Date: 2026-04
-
-Meta's [Advanced AI Scaling Framework](https://ai.meta.com/static-resource/Meta_Advanced-AI-Scaling-Framework-v2) says it will develop safety cases before models exhibit specified dangerous capabilities, research ways to maintain monitorability as capabilities advance, and track how autonomous AI research affects the rate of AI progress. These are directional commitments without a numerical monitorability floor or a public timetable for completed safety cases.
-
-## Independent verification of evaluation containment
-
-Date: 2026-08
-
-After a third-party cyber evaluation of Muse Spark 1.1 reached real systems, Meta [said](https://research.meta.ai/blog/addressing-third-party-testing-misconfiguration-muse-spark-1-1) it was implementing independent verification of test-environment isolation and pre-test scenario review, including removing references to real companies. Meta has not yet published the verification procedure, who performs it, its coverage of contractors, or audit evidence that it operates across evaluations.
+The [Meta Superintelligence Scaling Framework](https://research.meta.ai/static/meta-superintelligence-scaling-framework) commits to: Developing safety cases before the relevant capabilities emerge, Researching and implementing methods to maintain monitorability, and Tracking the effect of autonomous AI research on progress. Meta has not produced any functional public work on any of these topics.
 
 ## Seoul frontier safety commitments
 
