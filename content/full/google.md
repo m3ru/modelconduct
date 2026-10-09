@@ -71,6 +71,8 @@ The AGI safety and alignment team plays a strictly advisory role in Google DeepM
 
 ## No safety veto power
 
+Date: 2026-06
+
 The AGI safety and alignment team plays a strictly advisory role in Google DeepMind. Per [Rohin Shah on 80000 hours](https://80000hours.org/podcast/episodes/rohin-shah-google-deepmind-agi-safety/), *If [the AGI safety and alignment team makes] a recommendation, and other decision makers such as Sundar disagree with it, Sundar's decision is the one that will matter.*
 
 ## Further reading
