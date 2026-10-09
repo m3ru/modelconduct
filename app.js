@@ -1219,7 +1219,7 @@ function buildCompanyGrid(record, company) {
     } else {
       const card = document.createElement("article");
       card.className = "commitment-snapshot";
-      if (/20%.*Superalignment|public-frontier commitment|AI Principles on Harm and Weapons/i.test(title)) card.classList.add("commitment-snapshot--superalignment");
+      if (/20%.*Superalignment|public-frontier commitment|AI Principles on Harm and Weapons|Safely releasing open-weight models/i.test(title)) card.classList.add("commitment-snapshot--superalignment");
       const content = document.createElement("div");
       content.className = "commitment-snapshot__content";
       const heading = document.createElement("h2");
@@ -1530,7 +1530,7 @@ async function setupCompanyCommitmentStrips() {
       const tile = document.createElement("button");
       tile.type = "button";
       tile.className = "company-commitment-tile";
-      if (/20%.*Superalignment|public-frontier commitment|AI Principles on Harm and Weapons/i.test(title)) tile.classList.add("company-commitment-tile--superalignment");
+      if (/20%.*Superalignment|public-frontier commitment|AI Principles on Harm and Weapons|Safely releasing open-weight models/i.test(title)) tile.classList.add("company-commitment-tile--superalignment");
       tile.dataset.label = title;
       tile.setAttribute("aria-label", `${title} — open in the ${companyName} record`);
       tile.addEventListener("pointerenter", () => positionCommitmentTileLabel(tile));
