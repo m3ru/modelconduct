@@ -65,10 +65,6 @@ DeepMind [committed to](https://opensource.googleblog.com/2024/02/building-open-
 - Gemma models originally were released with a [Prohibited Use Policy](https://ai.google.dev/gemma/prohibited_use_policy) that limited what developers could use Gemma for, with specific rules against misusing the model. However, Gemma 4 was [released under an Apache 2.0 license](https://www.theregister.com/software/2026/04/02/google-battles-chinese-open-weights-models-with-gemma-4/5223317), which enables far more permissive use of the model, without strict prohibitions.
 - The [Gemma 4 Technical Report](https://arxiv.org/html/2607.02770v1) barely comments on the safety property of the model, with no rigorous safety case beyond *For all areas of safety testing, we saw major improvements in every category of content safety relative to previous Gemma models.*
 
-## Safety veto power
-
-The AGI safety and alignment team plays a strictly advisory role in Google DeepMind. Per [Rohin Shah on 80,000 Hours](https://80000hours.org/podcast/episodes/rohin-shah-google-deepmind-agi-safety/), *“If [the AGI safety and alignment team makes] a recommendation, and other decision makers such as Sundar disagree with it, Sundar's decision is the one that will matter.”*
-
 ## No safety veto power
 
 Date: 2026-06
