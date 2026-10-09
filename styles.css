@@ -281,7 +281,11 @@ body.has-active-company .page-layout {
 body.has-active-company .hero,
 body.has-active-company .commitment-carousel,
 body.has-active-company .directory,
-body.has-active-company .reading-guide { display: none; }
+body.has-active-company .reading-guide,
+.is-opening-company .hero,
+.is-opening-company .commitment-carousel,
+.is-opening-company .directory,
+.is-opening-company .reading-guide { display: none; }
 .company-rail { grid-area: rail; position: sticky; top: 1.875rem; min-width: 0; padding-top: 0.75rem; }
 
 .company-rail__list { display: grid; gap: 0.1875rem; margin: 0; padding: 0; list-style: none; }
