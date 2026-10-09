@@ -53,6 +53,26 @@ Google DeepMind has since removed the specific wording around autonomous weapons
   - *“Google Cloud Services could be used for, or linked to, the facilitation of human rights violations, including Israeli activity in the West Bank,”* resulting in *“reputation harm,”* the company warned.
   - The Project Nimbus contract is written in such a way that Google would be largely kept in the dark about what exactly its customer was up to, and should any abuses ever come to light, obstructed from doing anything about them, [according to The Intercept](https://theintercept.com/2025/05/12/google-nimbus-israel-military-ai-human-rights/).
 
+## Safely releasing open-weight models
+
+Date: 2024-02
+
+DeepMind [committed to](https://opensource.googleblog.com/2024/02/building-open-models-responsibly-gemini-era.html) upholding their AI principles for releasing open-weight models, and indicated that their open-weight releases would be held up to a higher safety standard than their proprietary models. However, Gemma 4 was released under a highly permissive license without strict prohibitions against misuse, and its technical report did not provide a rigorous safety case for the model.
+
+### Specific Commitments / Statements
+
+- *Consistent with our AI Principles, we release models only when we have determined the benefits are significant, and the risks of misuse are low or can be mitigated. Gemma models underwent thorough evaluations, and were held to a higher bar for evaluating risk of abuse or harm than our proprietary models, given the more limited mitigations currently available for open models.*
+- Gemma models originally were released with a [Prohibited Use Policy](https://ai.google.dev/gemma/prohibited_use_policy) that limited what developers could use Gemma for, with specific rules against misusing the model. However, Gemma 4 was [released under an Apache 2.0 license](https://www.theregister.com/software/2026/04/02/google-battles-chinese-open-weights-models-with-gemma-4/5223317), which enables far more permissive use of the model, without strict prohibitions.
+- The [Gemma 4 Technical Report](https://arxiv.org/html/2607.02770v1) barely comments on the safety property of the model, with no rigorous safety case beyond *For all areas of safety testing, we saw major improvements in every category of content safety relative to previous Gemma models.*
+
+## Safety veto power
+
+The AGI safety and alignment team plays a strictly advisory role in Google DeepMind. Per [Rohin Shah on 80,000 Hours](https://80000hours.org/podcast/episodes/rohin-shah-google-deepmind-agi-safety/), *“If [the AGI safety and alignment team makes] a recommendation, and other decision makers such as Sundar disagree with it, Sundar's decision is the one that will matter.”*
+
+## No safety veto power
+
+The AGI safety and alignment team plays a strictly advisory role in Google DeepMind. Per [Rohin Shah on 80000 hours](https://80000hours.org/podcast/episodes/rohin-shah-google-deepmind-agi-safety/), *If [the AGI safety and alignment team makes] a recommendation, and other decision makers such as Sundar disagree with it, Sundar's decision is the one that will matter.*
+
 ## Further reading
 
 See also [AI Safety Summit: An update on our approach to safety and responsibility](https://deepmind.google/public-policy/ai-summit-policies/), Google's [AI Principles Progress Update 2023](https://ai.google/static/documents/ai-principles-2023-progress-update.pdf), Google's [Responsible AI Practices](https://ai.google/responsibility/responsible-ai-practices/), and DeepMind's [Responsibility & Safety](https://deepmind.google/about/responsibility-safety/).
