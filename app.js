@@ -1302,27 +1302,62 @@ function buildCompanyGrid(record, company) {
   [...grid.children].forEach((card) => companyGridObserver.observe(card));
 }
 
+function recordSkeleton(company) {
+  const skeleton = document.createElement("div");
+  skeleton.className = "record-skeleton";
+  skeleton.setAttribute("aria-hidden", "true");
+  const title = document.createElement("div");
+  title.className = "record-skeleton__title";
+  const swatches = document.createElement("div");
+  swatches.className = "record-skeleton__swatches";
+  swatches.append(...Array.from({ length: 3 }, () => document.createElement("span")));
+  const body = document.createElement("div");
+  if (gridCompanies.has(company)) {
+    body.className = "record-skeleton__grid";
+    for (const name of ["summary", "card", "card"]) {
+      const block = document.createElement("div");
+      block.className = `record-skeleton__${name}`;
+      body.append(block);
+    }
+  } else {
+    body.className = "record-skeleton__rows";
+    body.append(...Array.from({ length: 6 }, () => document.createElement("span")));
+  }
+  skeleton.append(title, swatches, body);
+  return skeleton;
+}
+
 async function openCompany(company, options = {}) {
   const card = cards.find((item) => item.dataset.company === company);
   if (!card) return;
   const requestId = ++recordRequest;
   const requestedFullRecord = fullRecordMode;
-  loadStatus.hidden = false;
-  loadStatus.textContent = `Opening ${card.querySelector(".company-card__name").textContent}…`;
+  if (!activeCompany && analysisShell.hidden) directoryScroll = window.scrollY;
+  loadStatus.hidden = true;
+  companyGridObserver?.disconnect();
+  analysisContent.replaceChildren(recordSkeleton(company));
+  analysisShell.setAttribute("aria-busy", "true");
+  analysisShell.hidden = false;
+  showCompanyRail(company);
+  if (options.scroll !== false) window.scrollTo({ top: 0, behavior: "auto" });
 
   let record;
   try {
     record = await loadMarkdownRecord(company, { full: requestedFullRecord });
   } catch (error) {
     if (requestId !== recordRequest) return;
-    loadStatus.textContent = "This record couldn’t be loaded. Please select the company again to retry.";
+    analysisShell.removeAttribute("aria-busy");
+    const message = document.createElement("p");
+    message.className = "record-error";
+    message.setAttribute("role", "alert");
+    message.textContent = "This record couldn’t be loaded. Please select the company again to retry.";
+    analysisContent.replaceChildren(message);
     return;
   }
 
   if (requestId !== recordRequest || requestedFullRecord !== fullRecordMode) return;
 
-  loadStatus.hidden = true;
-  if (!activeCompany) directoryScroll = window.scrollY;
+  analysisShell.removeAttribute("aria-busy");
   cards.forEach((item) => item.setAttribute("aria-expanded", String(item === card)));
   const useGrid = gridCompanies.has(company);
   companyGridObserver?.disconnect();
@@ -1415,6 +1450,7 @@ function closeCompany({ restoreFocus = true, updateHash = true } = {}) {
   cards.forEach((card) => card.setAttribute("aria-expanded", "false"));
   closeReferences();
   analysisShell.hidden = true;
+  analysisShell.removeAttribute("aria-busy");
   analysisContent.replaceChildren();
   loadStatus.hidden = true;
   activeCompany = null;
