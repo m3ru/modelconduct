@@ -1302,28 +1302,15 @@ function buildCompanyGrid(record, company) {
   [...grid.children].forEach((card) => companyGridObserver.observe(card));
 }
 
-function recordSkeleton(company) {
+function recordSkeleton() {
   const skeleton = document.createElement("div");
   skeleton.className = "record-skeleton";
   skeleton.setAttribute("aria-hidden", "true");
   const title = document.createElement("div");
   title.className = "record-skeleton__title";
-  const swatches = document.createElement("div");
-  swatches.className = "record-skeleton__swatches";
-  swatches.append(...Array.from({ length: 3 }, () => document.createElement("span")));
   const body = document.createElement("div");
-  if (gridCompanies.has(company)) {
-    body.className = "record-skeleton__grid";
-    for (const name of ["summary", "card", "card"]) {
-      const block = document.createElement("div");
-      block.className = `record-skeleton__${name}`;
-      body.append(block);
-    }
-  } else {
-    body.className = "record-skeleton__rows";
-    body.append(...Array.from({ length: 6 }, () => document.createElement("span")));
-  }
-  skeleton.append(title, swatches, body);
+  body.className = "record-skeleton__body";
+  skeleton.append(title, body);
   return skeleton;
 }
 
@@ -1335,7 +1322,7 @@ async function openCompany(company, options = {}) {
   if (!activeCompany && analysisShell.hidden) directoryScroll = window.scrollY;
   loadStatus.hidden = true;
   companyGridObserver?.disconnect();
-  analysisContent.replaceChildren(recordSkeleton(company));
+  analysisContent.replaceChildren(recordSkeleton());
   analysisShell.setAttribute("aria-busy", "true");
   analysisShell.hidden = false;
   showCompanyRail(company);

@@ -273,26 +273,16 @@ body.has-commitment-reader { overflow: hidden; }
 
 /* Placeholder shaped like a company record while its Markdown loads. */
 .record-skeleton { display: grid; gap: 1.75rem; }
-.record-skeleton__title,
-.record-skeleton__swatches span,
-.record-skeleton__grid > div,
-.record-skeleton__rows span { background: var(--line); border-radius: 0.1875rem; animation: record-skeleton-pulse 1.4s ease-in-out infinite; }
+.record-skeleton > div { background: var(--line); border-radius: 0.1875rem; animation: record-skeleton-pulse 1.4s ease-in-out infinite; }
 .record-skeleton__title { width: min(36rem, 80%); height: 5rem; }
-.record-skeleton__swatches { display: flex; flex-wrap: wrap; gap: 1.25rem; }
-.record-skeleton__swatches span { width: 7.5rem; height: 2.25rem; }
-.record-skeleton__grid { display: grid; grid-template-columns: 2fr 1fr; gap: 1px; }
-.record-skeleton__summary { grid-row: span 2; min-height: 32.5rem; }
-.record-skeleton__card { min-height: 14rem; }
-.record-skeleton__rows { display: grid; gap: 1px; }
-.record-skeleton__rows span { height: 3.5rem; }
+.record-skeleton__body { min-height: 32.5rem; }
 @keyframes record-skeleton-pulse { 50% { opacity: 0.45; } }
 @media (prefers-reduced-motion: reduce) {
   .record-skeleton * { animation: none; }
 }
 @media (max-width: 700px) {
   .record-skeleton__title { height: 3rem; }
-  .record-skeleton__grid { grid-template-columns: 1fr; }
-  .record-skeleton__summary { grid-row: auto; min-height: 20rem; }
+  .record-skeleton__body { min-height: 20rem; }
 }
 
 /* Records live in the document flow, beside a named company index. */
