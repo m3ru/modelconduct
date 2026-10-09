@@ -519,6 +519,14 @@ function parseMarkdownList(lines, startIndex, notes) {
 
   while (index < lines.length) {
     const itemMatch = lines[index].match(/^(\s*)[-*]\s+(.+)$/);
+    if (!itemMatch && lastItem && !lines[index].trim()) {
+      const next = lines[index + 1] || "";
+      if (next.trim() && !/^\s*[-*]\s+/.test(next) && next.match(/^\s*/)[0].length > baseIndent) {
+        lastItem.append(document.createElement("br"), document.createElement("br"));
+        index += 1;
+        continue;
+      }
+    }
     if (!itemMatch) {
       const continuationIndent = lines[index].match(/^\s*/)[0].length;
       if (lastItem && lines[index].trim() && continuationIndent > baseIndent) {
