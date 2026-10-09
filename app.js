@@ -1559,7 +1559,8 @@ setupCommitmentCarousel();
 setupCompanyCommitmentStrips();
 setFullRecordMode(fullRecordMode);
 if (accentColors[initialCompany]) {
-  openCompany(initialCompany, { scroll: false, updateHash: false });
+  openCompany(initialCompany, { scroll: false, updateHash: false })
+    .finally(() => document.documentElement.classList.remove("is-opening-company"));
 } else {
   renderTimeline();
 }
