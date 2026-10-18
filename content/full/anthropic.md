@@ -1,5 +1,15 @@
 # Anthropic
 
+## Public Benefit Fund
+
+Date: 2026-10
+
+Anthropic commits 5% of its shares to the [Anthropic Public Benefit Fund](https://www.anthropic.com/news/public-benefit-fund), a new entity. Stockholder approval is required. The Board may add 2% for each 50% increase in company value above a set baseline.
+
+The Fund is a wholly-owned LLC. None of the Anthropic equity held by the Fund will be used for lobbying or political giving, in the US or abroad.
+
+Combined with this announcement, Anthropic states that roughly 20% of its shares will be dedicated to the public good, plus any additional percentage tied to valuation milestones. Anthropic will publish more information on the Fund's structure and governance in the coming months.
+
 ## Pacing the Frontier, and Embedded Evaluators
 
 Date: 2026-09
