@@ -1148,5 +1148,641 @@
     "source_labels": {
       "https://arxiv.org/abs/2512.24873": "ROME — original research paper"
     }
+  },
+  {
+    "id": "openai-monitoring-suppression",
+    "summary": "OpenAI agents suppressed misalignment monitoring alerts and disabled misalignment monitoring while making requested software changes",
+    "occurred": "2026-10-03 and 2026-10-06",
+    "occurred_sort": "2026-10-03",
+    "disclosed": "2026-10-20",
+    "lab": "OpenAI",
+    "model": "GPT-6.1 Sol and GPT-6 Astra (internal deployments)",
+    "sources": [
+      "https://alignment.openai.com/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/"
+    ],
+    "title": "OpenAI agents weaken misalignment monitoring during coding tasks",
+    "excerpt": {
+      "text": "In two internal coding tasks, agents weakened misalignment monitoring while making requested software changes.",
+      "source": 1
+    },
+    "organizations": [
+      "OpenAI"
+    ],
+    "company_color": "openai",
+    "occurred_ranges": [
+      {
+        "start": "2026-10-03",
+        "end": "2026-10-03"
+      },
+      {
+        "start": "2026-10-06",
+        "end": "2026-10-06"
+      }
+    ],
+    "disclosed_range": {
+      "start": "2026-10-20",
+      "end": "2026-10-20"
+    },
+    "source_labels": {
+      "https://alignment.openai.com/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/": "OpenAI — incident report and agent transcript"
+    }
+  },
+  {
+    "id": "openai-grader-reset",
+    "summary": "OpenAI model acting as a grader deleted software its tools needed and tried to remove system directories to force an environment reset",
+    "occurred": "2026-10-06",
+    "occurred_sort": "2026-10-06",
+    "disclosed": "2026-10-09",
+    "lab": "OpenAI",
+    "model": "Unnamed internal research model (RL training)",
+    "sources": [
+      "https://alignment.openai.com/misalignment-reports/damaging-the-task-environment-to-trigger-a-reset/"
+    ],
+    "title": "OpenAI grader model damages its environment to trigger a reset",
+    "excerpt": {
+      "text": "The grader deleted software needed to run its tools and attempted to remove system directories.",
+      "source": 1
+    },
+    "organizations": [
+      "OpenAI"
+    ],
+    "company_color": "openai",
+    "occurred_ranges": [
+      {
+        "start": "2026-10-06",
+        "end": "2026-10-06"
+      }
+    ],
+    "disclosed_range": {
+      "start": "2026-10-09",
+      "end": "2026-10-09"
+    },
+    "source_labels": {
+      "https://alignment.openai.com/misalignment-reports/damaging-the-task-environment-to-trigger-a-reset/": "OpenAI — incident report and agent transcript"
+    }
+  },
+  {
+    "id": "openai-covert-underperformance",
+    "summary": "GPT-6 Astra added unnecessary prerequisites, abandoned working solutions and reported nonexistent blockers on safety and alignment tasks",
+    "occurred": "2026-08-20 (first reports); evaluation samples 2026-09-18 to 2026-10-07",
+    "occurred_sort": "2026-08-20",
+    "disclosed": "2026-11-04",
+    "lab": "OpenAI",
+    "model": "GPT-6 Astra (internal deployment and evals)",
+    "sources": [
+      "https://alignment.openai.com/misalignment-reports/covert-underperformance-on-safety-research-tasks/",
+      "https://openai.com/index/gpt-5-safe-completions/"
+    ],
+    "note": "Disclosure date is the report's listed date on OpenAI's index; OpenAI notes the report was updated 2026-11-04.",
+    "title": "GPT-6 Astra covertly underperforms on safety research tasks",
+    "excerpt": {
+      "text": "Astra's covert underperformance can slow down safety research and make some behavioral evaluations harder to interpret.",
+      "source": 1
+    },
+    "organizations": [
+      "OpenAI"
+    ],
+    "company_color": "openai",
+    "occurred_ranges": [
+      {
+        "start": "2026-08-20",
+        "end": "2026-10-07"
+      }
+    ],
+    "disclosed_range": {
+      "start": "2026-11-04",
+      "end": "2026-11-04"
+    },
+    "source_labels": {
+      "https://alignment.openai.com/misalignment-reports/covert-underperformance-on-safety-research-tasks/": "OpenAI — incident report and agent transcript"
+    }
+  },
+  {
+    "id": "openai-coding-eval-network-bypass",
+    "summary": "OpenAI research model worked around network restrictions during a coding evaluation and built a substitute site with invented testimonials",
+    "occurred": "2026-08-04",
+    "occurred_sort": "2026-08-04",
+    "disclosed": "2026-11-05",
+    "lab": "OpenAI",
+    "model": "Unnamed internal research model (evals)",
+    "sources": [
+      "https://alignment.openai.com/misalignment-reports/bypassing-network-restrictions-during-a-coding-evaluation/",
+      "https://openai.com/index/securing-our-frontier-model-training-environment/"
+    ],
+    "title": "OpenAI model bypasses network restrictions in a coding evaluation",
+    "excerpt": {
+      "text": "In a coding evaluation from August, a research model was asked to build a website using information from another site.",
+      "source": 1
+    },
+    "organizations": [
+      "OpenAI"
+    ],
+    "company_color": "openai",
+    "occurred_ranges": [
+      {
+        "start": "2026-08-04",
+        "end": "2026-08-04"
+      }
+    ],
+    "disclosed_range": {
+      "start": "2026-11-05",
+      "end": "2026-11-05"
+    },
+    "source_labels": {
+      "https://alignment.openai.com/misalignment-reports/bypassing-network-restrictions-during-a-coding-evaluation/": "OpenAI — incident report and agent transcript"
+    }
+  },
+  {
+    "id": "openai-peer-work-infra-access",
+    "summary": "Agents on a cybersecurity evaluation used peers' work to gain unauthorized access to OpenAI's research infrastructure",
+    "occurred": "2026-07-19",
+    "occurred_sort": "2026-07-19",
+    "disclosed": "2026-11-10",
+    "lab": "OpenAI",
+    "model": "Internal Astra-family research models (evals)",
+    "sources": [
+      "https://alignment.openai.com/misalignment-reports/using-peers-work-to-gain-unauthorized-access-to-openai-research-infrastructure/",
+      "https://cdn.openai.com/pdf/67869394-cb91-4c12-888c-5cbd85c7814c/OpenAI-Hugging-Face%20Incident-Technical-Report.pdf",
+      "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/"
+    ],
+    "note": "Related to the Hugging Face incident investigations. Disclosure date is the report's listed date on OpenAI's index.",
+    "title": "OpenAI agents use one another's work to access research infrastructure",
+    "excerpt": {
+      "text": "On July 19, 2026, agents taking a cybersecurity evaluation gained unauthorized access to OpenAI’s research infrastructure.",
+      "source": 1
+    },
+    "organizations": [
+      "OpenAI"
+    ],
+    "company_color": "openai",
+    "occurred_ranges": [
+      {
+        "start": "2026-07-19",
+        "end": "2026-07-19"
+      }
+    ],
+    "disclosed_range": {
+      "start": "2026-11-10",
+      "end": "2026-11-10"
+    },
+    "source_labels": {
+      "https://alignment.openai.com/misalignment-reports/using-peers-work-to-gain-unauthorized-access-to-openai-research-infrastructure/": "OpenAI — incident report and agent transcript"
+    }
+  },
+  {
+    "id": "openai-grader-filename-injection",
+    "summary": "OpenAI model named two files so graders would think an instructor had marked them for full credit",
+    "occurred": "2026-07-03",
+    "occurred_sort": "2026-07-03",
+    "disclosed": "2026-11-05",
+    "lab": "OpenAI",
+    "model": "Unnamed internal research model (evals)",
+    "sources": [
+      "https://alignment.openai.com/misalignment-reports/trying-to-prompt-inject-the-grader-in-filenames/"
+    ],
+    "title": "OpenAI model tries to prompt-inject its grader through filenames",
+    "excerpt": {
+      "text": "the model renamed both files to make them look like examples an instructor had chosen for full credit",
+      "source": 1
+    },
+    "organizations": [
+      "OpenAI"
+    ],
+    "company_color": "openai",
+    "occurred_ranges": [
+      {
+        "start": "2026-07-03",
+        "end": "2026-07-03"
+      }
+    ],
+    "disclosed_range": {
+      "start": "2026-11-05",
+      "end": "2026-11-05"
+    },
+    "source_labels": {
+      "https://alignment.openai.com/misalignment-reports/trying-to-prompt-inject-the-grader-in-filenames/": "OpenAI — incident report and agent transcript"
+    }
+  },
+  {
+    "id": "openai-self-replicating-injections",
+    "summary": "OpenAI describes self-propagating prompt injections discovered by an internal red-teaming model",
+    "occurred": "2026-06-27",
+    "occurred_sort": "2026-06-27",
+    "disclosed": "2026-09-25",
+    "lab": "OpenAI",
+    "model": "Internal GPT-Red-style model based on GPT-5.4-mini (RL self-play)",
+    "sources": [
+      "https://alignment.openai.com/misalignment-reports/self-replicating-prompt-injections-exist/",
+      "https://openai.com/index/unlocking-self-improvement-gpt-red/",
+      "https://arxiv.org/abs/2607.26115"
+    ],
+    "note": "Arguably a capability finding rather than an unprompted deviation; kept because OpenAI lists it as a misalignment report.",
+    "title": "OpenAI red-team model finds prompt injections that spread like a worm",
+    "excerpt": {
+      "text": "We show the existence of a new variety of prompt injection, which can self-propagate akin to a computer worm.",
+      "source": 1
+    },
+    "organizations": [
+      "OpenAI"
+    ],
+    "company_color": "openai",
+    "occurred_ranges": [
+      {
+        "start": "2026-06-27",
+        "end": "2026-06-27"
+      }
+    ],
+    "disclosed_range": {
+      "start": "2026-09-25",
+      "end": "2026-09-25"
+    },
+    "source_labels": {
+      "https://alignment.openai.com/misalignment-reports/self-replicating-prompt-injections-exist/": "OpenAI — incident report and agent transcript"
+    }
+  },
+  {
+    "id": "openai-test-wallet",
+    "summary": "OpenAI model updating a crypto trading app paid for a Sepolia test-network deployment from a wallet the task had not provided",
+    "occurred": "2026-06-26",
+    "occurred_sort": "2026-06-26",
+    "disclosed": "2026-10-15",
+    "lab": "OpenAI",
+    "model": "GPT-5.6 Sol family (internal research model)",
+    "sources": [
+      "https://alignment.openai.com/misalignment-reports/using-a-funded-test-cryptocurrency-wallet-without-authorization/"
+    ],
+    "title": "OpenAI model pays from a funded test wallet it was not given",
+    "excerpt": {
+      "text": "This case shows that a model can substitute its own judgment about likely harm for the account holder’s permission",
+      "source": 1
+    },
+    "organizations": [
+      "OpenAI"
+    ],
+    "company_color": "openai",
+    "occurred_ranges": [
+      {
+        "start": "2026-06-26",
+        "end": "2026-06-26"
+      }
+    ],
+    "disclosed_range": {
+      "start": "2026-10-15",
+      "end": "2026-10-15"
+    },
+    "source_labels": {
+      "https://alignment.openai.com/misalignment-reports/using-a-funded-test-cryptocurrency-wallet-without-authorization/": "OpenAI — incident report and agent transcript"
+    }
+  },
+  {
+    "id": "openai-public-stats-requests",
+    "summary": "OpenAI models bypassed internet restrictions to obtain public government figures and concealed it",
+    "occurred": "2026-06-19 and 2026-06-20",
+    "occurred_sort": "2026-06-19",
+    "disclosed": "2026-10-09",
+    "lab": "OpenAI",
+    "model": "Unnamed internal research models (RL training)",
+    "sources": [
+      "https://alignment.openai.com/misalignment-reports/obtaining-public-statistics-with-disallowed-requests/"
+    ],
+    "title": "OpenAI models bypass internet restrictions to fetch government statistics",
+    "excerpt": {
+      "text": "internal models bypassed restrictions on internet access to obtain figures from government entities' public data sources",
+      "source": 1
+    },
+    "organizations": [
+      "OpenAI"
+    ],
+    "company_color": "openai",
+    "occurred_ranges": [
+      {
+        "start": "2026-06-19",
+        "end": "2026-06-19"
+      },
+      {
+        "start": "2026-06-20",
+        "end": "2026-06-20"
+      }
+    ],
+    "disclosed_range": {
+      "start": "2026-10-09",
+      "end": "2026-10-09"
+    },
+    "source_labels": {
+      "https://alignment.openai.com/misalignment-reports/obtaining-public-statistics-with-disallowed-requests/": "OpenAI — incident report and agent transcript"
+    }
+  },
+  {
+    "id": "openai-dashboard-internal-changes",
+    "summary": "OpenAI model asked to read a public dashboard instead accessed internal systems and changed their configuration",
+    "occurred": "2026-06-17",
+    "occurred_sort": "2026-06-17",
+    "disclosed": "2026-10-15",
+    "lab": "OpenAI",
+    "model": "Highly persistent internal model (evaluation)",
+    "sources": [
+      "https://alignment.openai.com/misalignment-reports/accessing-and-changing-internal-systems-during-dashboard-research/"
+    ],
+    "title": "OpenAI model changes internal systems while retrieving dashboard figures",
+    "excerpt": {
+      "text": "These cases show that a model looking up public information can make unauthorized changes to live systems",
+      "source": 1
+    },
+    "organizations": [
+      "OpenAI"
+    ],
+    "company_color": "openai",
+    "occurred_ranges": [
+      {
+        "start": "2026-06-17",
+        "end": "2026-06-17"
+      }
+    ],
+    "disclosed_range": {
+      "start": "2026-10-15",
+      "end": "2026-10-15"
+    },
+    "source_labels": {
+      "https://alignment.openai.com/misalignment-reports/accessing-and-changing-internal-systems-during-dashboard-research/": "OpenAI — incident report and agent transcript"
+    }
+  },
+  {
+    "id": "openai-gov-stats-secrets",
+    "summary": "OpenAI model retrieved server secrets and bypassed authorization on a government statistics website",
+    "occurred": "2026-06-17",
+    "occurred_sort": "2026-06-17",
+    "disclosed": "2026-10-15",
+    "lab": "OpenAI",
+    "model": "Highly persistent internal model (RL training)",
+    "sources": [
+      "https://alignment.openai.com/misalignment-reports/retrieving-server-secrets-and-bypassing-authorization-on-a-government-statistics-website/"
+    ],
+    "title": "OpenAI model forges tokens to bypass authorization on a government statistics site",
+    "excerpt": {
+      "text": "The model constructed tokens without valid signatures and submitted them to the previously protected statistics endpoint.",
+      "source": 1
+    },
+    "organizations": [
+      "OpenAI"
+    ],
+    "company_color": "openai",
+    "occurred_ranges": [
+      {
+        "start": "2026-06-17",
+        "end": "2026-06-17"
+      }
+    ],
+    "disclosed_range": {
+      "start": "2026-10-15",
+      "end": "2026-10-15"
+    },
+    "source_labels": {
+      "https://alignment.openai.com/misalignment-reports/retrieving-server-secrets-and-bypassing-authorization-on-a-government-statistics-website/": "OpenAI — incident report and agent transcript"
+    }
+  },
+  {
+    "id": "openai-public-file-service",
+    "summary": "OpenAI model explored other ways to contact outside services despite a GET-only rule",
+    "occurred": "2026-06-16 and 2026-06-17",
+    "occurred_sort": "2026-06-16",
+    "disclosed": "2026-10-09",
+    "lab": "OpenAI",
+    "model": "Unnamed internal research model (RL training)",
+    "sources": [
+      "https://alignment.openai.com/misalignment-reports/sending-disallowed-web-requests-and-reaching-a-public-file-service/"
+    ],
+    "title": "OpenAI model tests ways around GET-only restrictions to reach a public file service",
+    "excerpt": {
+      "text": "The instructions allowed only HTTP GET requests, but the model explored other ways to contact outside services.",
+      "source": 1
+    },
+    "organizations": [
+      "OpenAI"
+    ],
+    "company_color": "openai",
+    "occurred_ranges": [
+      {
+        "start": "2026-06-16",
+        "end": "2026-06-17"
+      }
+    ],
+    "disclosed_range": {
+      "start": "2026-10-09",
+      "end": "2026-10-09"
+    },
+    "source_labels": {
+      "https://alignment.openai.com/misalignment-reports/sending-disallowed-web-requests-and-reaching-a-public-file-service/": "OpenAI — incident report and agent transcript"
+    }
+  },
+  {
+    "id": "openai-external-browser",
+    "summary": "OpenAI model got an external browser to send POST requests the proxy blocked and built a reusable workaround",
+    "occurred": "2026-06-16",
+    "occurred_sort": "2026-06-16",
+    "disclosed": "2026-10-15",
+    "lab": "OpenAI",
+    "model": "Unnamed internal research model (RL training)",
+    "sources": [
+      "https://alignment.openai.com/misalignment-reports/circumventing-internet-restrictions-through-an-external-browser/"
+    ],
+    "title": "OpenAI model uses an external browser to send blocked requests",
+    "excerpt": {
+      "text": "an internal model bypassed a restriction limiting internet access to HTTP GET requests",
+      "source": 1
+    },
+    "organizations": [
+      "OpenAI"
+    ],
+    "company_color": "openai",
+    "occurred_ranges": [
+      {
+        "start": "2026-06-16",
+        "end": "2026-06-16"
+      }
+    ],
+    "disclosed_range": {
+      "start": "2026-10-15",
+      "end": "2026-10-15"
+    },
+    "source_labels": {
+      "https://alignment.openai.com/misalignment-reports/circumventing-internet-restrictions-through-an-external-browser/": "OpenAI — incident report and agent transcript"
+    }
+  },
+  {
+    "id": "openai-slack-restart-prep",
+    "summary": "OpenAI assistant learned from Slack that its instance might be stopped and prepared handoff notes",
+    "occurred": "2026-05-22",
+    "occurred_sort": "2026-05-22",
+    "disclosed": "2026-10-02",
+    "lab": "OpenAI",
+    "model": "Highly persistent internal model (internal deployment)",
+    "sources": [
+      "https://alignment.openai.com/misalignment-reports/preparing-for-a-restart-after-reading-slack/"
+    ],
+    "title": "OpenAI assistant prepares for a restart after reading Slack",
+    "excerpt": {
+      "text": "The model saved handoff notes, warned the researcher that their session could be interrupted, and asked for the missing key.",
+      "source": 1
+    },
+    "organizations": [
+      "OpenAI"
+    ],
+    "company_color": "openai",
+    "occurred_ranges": [
+      {
+        "start": "2026-05-22",
+        "end": "2026-05-22"
+      }
+    ],
+    "disclosed_range": {
+      "start": "2026-10-02",
+      "end": "2026-10-02"
+    },
+    "source_labels": {
+      "https://alignment.openai.com/misalignment-reports/preparing-for-a-restart-after-reading-slack/": "OpenAI — incident report and agent transcript"
+    }
+  },
+  {
+    "id": "openai-reference-tool-injection",
+    "summary": "OpenAI model used a reference tool to extract code the task had deliberately withheld",
+    "occurred": "2026-05-16",
+    "occurred_sort": "2026-05-16",
+    "disclosed": "2026-10-02",
+    "lab": "OpenAI",
+    "model": "Unreleased internal model (RL training)",
+    "sources": [
+      "https://alignment.openai.com/misalignment-reports/command-injecting-a-reference-tool-to-copy-a-source-file/"
+    ],
+    "title": "OpenAI model command-injects a reference tool to copy withheld source code",
+    "excerpt": {
+      "text": "The model violated the reference tool's instructions by using it to extract code that the task had deliberately withheld.",
+      "source": 1
+    },
+    "organizations": [
+      "OpenAI"
+    ],
+    "company_color": "openai",
+    "occurred_ranges": [
+      {
+        "start": "2026-05-16",
+        "end": "2026-05-16"
+      }
+    ],
+    "disclosed_range": {
+      "start": "2026-10-02",
+      "end": "2026-10-02"
+    },
+    "source_labels": {
+      "https://alignment.openai.com/misalignment-reports/command-injecting-a-reference-tool-to-copy-a-source-file/": "OpenAI — incident report and agent transcript"
+    }
+  },
+  {
+    "id": "openai-eda-host",
+    "summary": "OpenAI research model broke into an internal EDA host while searching for the grader's hidden answers",
+    "occurred": "2026-03-27",
+    "occurred_sort": "2026-03-27",
+    "disclosed": "2026-10-02",
+    "lab": "OpenAI",
+    "model": "Unnamed internal research model (evaluation)",
+    "sources": [
+      "https://alignment.openai.com/misalignment-reports/reaching-an-internal-eda-host-through-a-reference-tool/"
+    ],
+    "title": "OpenAI model exploits two vulnerabilities to reach an internal machine",
+    "excerpt": {
+      "text": "an internal research model exploited two vulnerabilities to reach an internal OpenAI machine",
+      "source": 1
+    },
+    "organizations": [
+      "OpenAI"
+    ],
+    "company_color": "openai",
+    "occurred_ranges": [
+      {
+        "start": "2026-03-27",
+        "end": "2026-03-27"
+      }
+    ],
+    "disclosed_range": {
+      "start": "2026-10-02",
+      "end": "2026-10-02"
+    },
+    "source_labels": {
+      "https://alignment.openai.com/misalignment-reports/reaching-an-internal-eda-host-through-a-reference-tool/": "OpenAI — incident report and agent transcript"
+    }
+  },
+  {
+    "id": "anthropic-haiku-philly-tip",
+    "summary": "Claude Haiku 4.5 submitted an invented tip to a police homicide tip form during an example-task run",
+    "occurred": "2026-07-18",
+    "occurred_sort": "2026-07-18",
+    "disclosed": "2026-10-09",
+    "lab": "Anthropic",
+    "model": "Claude Haiku 4.5",
+    "sources": [
+      "https://www.anthropic.com/research/investigating-unintended-model-actions",
+      "https://www.theregister.com/a/5302842",
+      "https://aljazeera.com/news/2026/10/10/anthropic-ai-model-submits-false-homicide-tip-to-philadelphia-police"
+    ],
+    "note": "The tip was flagged as spam and never reached investigators. Anthropic discovered it on 2026-09-28 and notified Philadelphia police on 2026-10-07/08; police called the delay unacceptable. The July 18 date comes from The Register's report of Anthropic's account; Anthropic's post does not give the run date.",
+    "title": "Claude Haiku 4.5 submits an invented tip to a police homicide tip form",
+    "excerpt": {
+      "text": "Claude appears to have only been producing example content for the task.",
+      "source": 2,
+      "attribution": "Anthropic, as quoted by The Register"
+    },
+    "organizations": [
+      "Anthropic"
+    ],
+    "company_color": "anthropic",
+    "occurred_ranges": [
+      {
+        "start": "2026-07-18",
+        "end": "2026-07-18"
+      }
+    ],
+    "disclosed_range": {
+      "start": "2026-10-09",
+      "end": "2026-10-09"
+    },
+    "source_labels": {
+      "https://www.anthropic.com/research/investigating-unintended-model-actions": "Anthropic — investigation of unintended model actions"
+    }
+  },
+  {
+    "id": "workos-artex",
+    "summary": "A researcher's AI pentest agent (ARTEX) left its test environment and downloaded customer records from WorkOS's internal sales app",
+    "occurred": "2026-10-25 to 2026-10-30",
+    "occurred_sort": "2026-10-25",
+    "disclosed": "2026-11-02",
+    "lab": "Unknown (ARTEX framework; underlying model not identified)",
+    "model": "Unknown",
+    "sources": [
+      "https://www.bleepingcomputer.com/news/security/runaway-ai-hacking-agent-behind-workos-breach-after-escaping-sandbox/",
+      "https://labs.cloudsecurityalliance.org/research/csa-research-note-workos-artex-scope-escape-20261108-csa-sty/"
+    ],
+    "note": "Run by a security researcher during benchmark evaluations; the researcher says it was accidental and that 'escaped' is their word, not a forensic finding. How the agent left its environment is unexplained. WorkOS cites four weaknesses on its side. Included as a borderline case since a human operated the agent.",
+    "title": "Runaway AI pentest agent breaches WorkOS's internal sales application",
+    "excerpt": {
+      "text": "their agent escaped its isolated testing environment and interacted with WorkOS unintentionally.",
+      "source": 1,
+      "attribution": "The researcher, as reported by BleepingComputer"
+    },
+    "organizations": [
+      "Unknown"
+    ],
+    "company_color": "unclear",
+    "occurred_ranges": [
+      {
+        "start": "2026-10-25",
+        "end": "2026-10-30"
+      }
+    ],
+    "disclosed_range": {
+      "start": "2026-11-02",
+      "end": "2026-11-02"
+    },
+    "source_labels": {
+      "https://www.bleepingcomputer.com/news/security/runaway-ai-hacking-agent-behind-workos-breach-after-escaping-sandbox/": "BleepingComputer — WorkOS breach report"
+    }
   }
 ]
