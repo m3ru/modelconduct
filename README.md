@@ -56,6 +56,14 @@ Edit the relevant Markdown file, save, and refresh the browser.
 Directory descriptions live in `index.html`; keep these aligned with the
 contents of the public records when the research changes.
 
+## Preparedness page
+
+`preparedness/index.html` is a self-contained page (inline styles, scripts and
+chart data) brought over from a Claude artifact. It does not use `styles.css`
+or `app.js`. Its charts need D3 7.8.5, served from `assets/vendor/d3.min.js`.
+The incident figures use a snapshot written into the page, not
+`content/incidents.json`, so new incidents do not appear there automatically.
+
 ## Saved copy
 
 The homepage subtitle, shown right-aligned beside the directory and kept here so
