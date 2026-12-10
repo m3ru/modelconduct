@@ -85,10 +85,10 @@ button { font: inherit; cursor: pointer; color: var(--ink); }
 .section h2 { font-size: 3.25rem; line-height: 1.08; letter-spacing: -0.04em; margin-top: 0.75rem; }
 .section h3 { font-size: 1.625rem; line-height: 1.2; letter-spacing: -0.03em; }
 /* Recommendations */
-.recs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4rem; padding-bottom: 2.5rem; }
+.recs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4rem; padding-bottom: 2.5rem; } .recs--3 { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr); gap: 3rem; }
 .rec { display: grid; gap: 1rem; align-content: start; border-top: 2px solid var(--ink); padding-top: 1.25rem; }
 .rec__n { font: 700 0.75rem/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
-.rec__why, .rec__do { font-size: 1.0625rem; line-height: 1.55; }
+.rec__why, .rec__do { font-size: 1.0625rem; line-height: 1.55; } .rec__list { margin: 0; padding-left: 1.2em; display: grid; gap: 0.75rem; font-size: 1.0625rem; line-height: 1.55; } .rec__list li { list-style: disc; }
 .next { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; border-top: 1px solid var(--line-dark); padding-top: 1.5rem; margin-bottom: 2.5rem; } .next p { font-size: 1.0625rem; line-height: 1.55; } .next b { display: block; font: 700 1.5rem/1.2 var(--sans); letter-spacing: -0.02em; color: var(--ink); margin-bottom: 0.6rem; }
 @media (max-width: 900px) { .next { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; } }
 .aud { border-top: 2px solid var(--ink); padding-top: 1.25rem; margin-bottom: 2rem; }
@@ -990,7 +990,7 @@ body.is-brief .hero__gist { display: none; }
 .pgx table { width: 100%; border-collapse: collapse; table-layout: fixed; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
 .pgx th, .pgx td { text-align: left; vertical-align: middle; padding: 1rem 1rem; border-bottom: 1px solid var(--line); }
 .pgx thead th { font: 700 0.8125rem/1.3 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink); border-bottom: 1px solid var(--ink); padding-bottom: 0.875rem; }
-.pgx thead th:first-child, .pgx tbody th { padding-left: 0; width: 34%; }
+.pgx thead th:first-child, .pgx tbody th { padding-left: 0; width: 28%; }
 .pgx tbody th { font-size: 1.375rem; line-height: 1.3; letter-spacing: -0.02em; font-weight: 700; }
 .pgx tbody th small { display: block; font-weight: 400; font-size: 0.875rem; color: var(--muted); letter-spacing: 0; margin-top: 0.15rem; }
 .pgx tr.pg-open th, .pgx tr.pg-open td { background: var(--wash); border-top: 2px solid var(--ink); }
@@ -1398,6 +1398,10 @@ body.is-brief .hero__gist { display: none; }
         <div class="mr__fail"><p class="mr__when">Apr 2026</p><p class="mr__ex">On the day Anthropic announced Project Glasswing, a small group of unauthorized users reportedly got into Claude Mythos Preview through a contractor’s access. Anthropic said it was investigating.</p><p class="src"><a href="https://news.bloomberglaw.com/us-law-week/anthropics-mythos-model-is-being-accessed-by-unauthorized-users" target="_blank" rel="noopener">Bloomberg News, Apr 21, 2026</a></p></div>
       </li>
       <li class="mr__row">
+        <div class="mr__do"><span class="mr__vol" title="No law requires this">Voluntary</span><p class="mr__t">Securing model weights</p><p class="mr__d">Labs restrict and monitor access to model weights (the numbers that make up a trained model), so the model can’t be copied and run by someone else.</p><p class="mr__who">Anthropic · OpenAI · Google DeepMind · Meta · xAI</p></div>
+        <div class="mr__fail"><p class="mr__when">Dec 2026</p><p class="mr__ex">Security reviews found Anthropic’s and OpenAI’s protections at or just below RAND Security Level 3, which stops most criminal groups but not leading state-sponsored hackers, according to the Financial Times.</p><p class="src"><a href="https://www.thestar.com.my/tech/tech-news/2026/12/05/anthropic-and-openai-systems-vulnerable-to-chinese-state-hackers-ft-reports" target="_blank" rel="noopener">Reuters, on the Financial Times report, Dec 4, 2026</a> · <a href="https://www.rand.org/pubs/research_reports/RRA2849-1.html" target="_blank" rel="noopener">RAND, Securing AI Model Weights, May 30, 2024</a></p></div>
+      </li>
+      <li class="mr__row">
         <div class="mr__do"><span class="mr__vol" title="No law requires this">Voluntary</span><p class="mr__t">Public incident reports</p><p class="mr__d">Anthropic and OpenAI publish reports when agents act outside their intended bounds.</p><p class="mr__who">Anthropic · OpenAI</p></div>
         <div class="mr__fail"><p class="mr__when">Jul 2026</p><p class="mr__ex">Anthropic found that its agents had attacked real organizations between April and July 2026 only after it reviewed 141,006 past test runs, a review prompted by OpenAI’s Hugging Face incident. The two organizations it could reach hadn’t noticed.</p><p class="src"><a href="https://www.anthropic.com/news/investigating-incidents-cybersecurity-evals" target="_blank" rel="noopener">Anthropic</a></p></div>
       </li>
@@ -1410,7 +1414,7 @@ body.is-brief .hero__gist { display: none; }
 <section class="section wrap" id="policy-gaps" data-sec>
   <div class="section__head">
     <div><h2>Policy gaps</h2></div>
-    <div class="ph-block"><p class="lede">Existing state laws leave three gaps open. California’s proposed legislation would close two of them.</p></div>
+    <div class="ph-block"><p class="lede">Lab practices, laws in force and industry proposals each leave at least three gaps open. One federal bill would close three of the four but is unlikely to survive a veto. With amendments, California’s AB 1 and SB 27 could close all four.</p></div>
   </div>
   <div class="pgx">
     <table id="pg-sum" aria-label="Policy gaps by type of measure"></table>
@@ -1418,97 +1422,131 @@ body.is-brief .hero__gist { display: none; }
   </div>
 <script>
 (() => {
-const COLS = ['Undisclosed internal models', 'Inadequate access for independent evaluators', 'No rules for recursive self-improvement'];
-const SHORT = ['Internal models', 'Evaluator access', 'RSI rules'];
+const COLS = ['Undisclosed internal models', 'Inadequate access for independent evaluators', 'No rules for recursive self-improvement', 'Risk of theft'];
+const SHORT = ['Internal models', 'Evaluator access', 'RSI rules', 'Risk of theft'];
 const LAWNO = [
   'Transparency reports are due only at deployment, and “deploy” excludes internal use. Quarterly internal-use summaries to the state need not identify the model.',
   'A lab’s framework must describe its approach to third-party assessment. It doesn’t have to use any.',
-  'Doesn’t mention automated AI research or recursive self-improvement.'
+  'Doesn’t mention automated AI research or recursive self-improvement.',
+  'A lab’s framework must describe how it secures unreleased model weights. No minimum level of security is required.'
 ];
 const law = (n, cite, extra) => ({ n, sub: cite, cells: LAWNO.map((t, i) => ['no', t + (extra && extra[i] ? ' ' + extra[i] : '')]) });
 const IN_FORCE = [
   law('California SB 53', 'In force'),
   law('New York RAISE Act', 'In force from Jan 2027'),
-  law('Illinois SB 315', 'In force from Jan 2027; framework rules from 2028', [null, 'From 2028 a yearly compliance audit is required, and the lab may restrict the auditor.', null])
+  law('Illinois SB 315', 'In force from Jan 2027; framework rules from 2028', [null, 'From 2028 a yearly compliance audit is required, and the lab may restrict the auditor.', null, null])
 ];
 const PROPOSED = [
   { n:'Ban Artificial Superintelligence Act', sub:'S.5493 / H.R.10538, Sanders and Casar, Sep 2026', cells:[
     ['covers','S.5493 §9(a) bans developing or deploying systems with precursor characteristics, “either internally or externally.” Approved developers must give the new Department of Artificial Intelligence “full access” to their systems, processes, staff and infrastructure.'],
     ['covers','S.5493 §9(c): the Department evaluates systems “during pre-training, mid-training, post-training, and post-deployment periods.” §8 rules add monitoring, auditing and final approval before deployment. Access goes to a federal regulator, not third parties.'],
-    ['covers','S.5493 §3(6)(A) defines a precursor characteristic as “the capacity to automate or greatly accelerate” AI research and development, and §9(a) bans building such systems. §3(4) bars training during a mandatory pause, “including through recursive self-improvement.” The bill doesn’t define recursive self-improvement or say how to test for it. §8(c) leaves that to the Department’s rules.']] },
+    ['covers','S.5493 §3(6)(A) defines a precursor characteristic as “the capacity to automate or greatly accelerate” AI research and development, and §9(a) bans building such systems. §3(4) bars training during a mandatory pause, “including through recursive self-improvement.” The bill doesn’t define recursive self-improvement or say how to test for it. §8(c) leaves that to the Department’s rules.'],
+    ['no','No security requirements for model weights. §8(c) rules cover reporting, monitoring, auditing and approval before deployment, not security.']] },
   { n:'California’s AI Safety in 2026 and Beyond', sub:'Government Operations Agency report, Nov 2026 · not yet a bill', cells:[
     ['covers','A model “should not be trained past a capability threshold, deployed internally, or released until the developer has demonstrated that its risks are acceptable, with confirmation by an independent party” (p. 23). Evaluation runs throughout training and internal use.'],
     ['covers','Licensed evaluators get “full access to the people and information they need” (p. 6), throughout development and internal use (pp. 23–25). Labs report their training data, including the share produced by AI, and evaluators can examine RL environments (p. 20).'],
-    ['partial','Quarterly reports on compute for automated AI research, verified by evaluators. The state would get standby authority to cap that compute, but the report recommends against using it right away (pp. 21–22).']] },
+    ['partial','Quarterly reports on compute for automated AI research, verified by evaluators. The state would get standby authority to cap that compute, but the report recommends against using it right away (pp. 21–22).'],
+    ['partial','A state security standard at RAND Security Level 3, which stops most criminal groups and insider threats, verified by an independent party. Labs would only have to plan for Level 4, which stops most operations by leading state-sponsored groups (p. 26).']] },
+  { n:'AB 1, the ASSURE Act', sub:'California bill, Bauer-Kahan, Dec 2026', cells:[
+    ['no','§22757.12.7(a): a lab notifies the state once, 30 days before its first frontier training run, not for each model. §22757.12.7(d): an embedded evaluator must evaluate a model only before it is used or released in a way that “could foreseeably affect a third party.” Other internal use isn’t covered.'],
+    ['covers','§22757.12.7(a)(4): the state assigns embedded evaluators within 30 days of that notice, before training. §22757.12.7(b): they get “timely access to information, personnel, computing resources, facilities, and frontier models,” and anything the lab’s risk staff can see is presumed necessary.'],
+    ['partial','§22757.11 defines recursive self-improvement as improvement without “active and continuous human oversight,” meaning a person able to monitor, assess and restrict the model, and §22757.12.3(b)(2) requires that oversight. The AI can still do the research itself while that person supervises. Recursive self-improvement outside an evaluation is a critical safety incident.'],
+    ['no','§22757.12: a lab’s framework must describe how it secures unreleased model weights and records of model activity. No minimum level of security is set.']] },
+  { n:'SB 27', sub:'California bill, Becker, Dec 2026', cells:[
+    ['no','§22757.20: from May 2027, monthly public reports assess the lab’s most capable model “whether or not” it has been released, with unredacted copies to the state. Reports come after the fact, and no one evaluates a model before use.'],
+    ['no','Independent verification of the reports starts Oct 1, 2028 (§22757.20). Embedded evaluators appear only as an intent to legislate later (§22757.21).'],
+    ['partial','§22757.22(a): from Apr 2027, a cap on the share of compute used for AI research and development, which the state reviews every 3 months and can tighten. §22757.22(b): for a set number of days after its weights change, a model can only be trained, evaluated, served to customers or used for safety work. The cap limits a share of compute, not RSI itself, and the hold ends after the set period. The percentage and the number of days are still blank.'],
+    ['no','No provision on securing model weights.']] },
   { n:'SAFE AI Act', sub:'Jacobs, Maloy and Beyer · not yet introduced', cells:[
     ['no','§301(b): notice and access only before the first internal use for automated AI research or use that “materially changes risk,” which the lab’s own risk assessment decides. Testing isn’t covered (§3(12)), and other internal use has been involved in incidents.'],
     ['no','§403(a): the Center for AI Standards and Innovation and accredited verifiers get weights, versions before safeguards, records and staff for evaluations under the Act. Training is excluded (§3(12)), and nothing requires showing how training methods were developed or validated as safe to scale.'],
-    ['partial','§501(b) defines “substantially autonomous” work as moving from one action to the next without a human substantively reviewing each one, and §301(d) requires notice before the first autonomous research cycles. §203 lets the Center require human oversight, sabotage testing, limits on capability growth and halting conditions, but doesn’t require it to.']] },
+    ['partial','§501(b) defines “substantially autonomous” work as moving from one action to the next without a human substantively reviewing each one, and §301(d) requires notice before the first autonomous research cycles. §203 lets the Center require human oversight, sabotage testing, limits on capability growth and halting conditions, but doesn’t require it to.'],
+    ['covers','§202(f): binding requirements to protect model weights and research assets, including against “a well-resourced operation directed by or on behalf of a foreign state” and insiders, developed with the NSA, the DNI and the FBI. The level is left to the Center’s rules.']] },
   { n:'RAISE Act 2.0', sub:'New York bill S.10731, Oct 2026', cells:[
     ['no','§1421: confidential reports to a state office on catastrophic risk from internal use and the computing power used for internal models. A general description after the fact, not notice of each model before use.'],
     ['no','§1424: licensed examiners get “access to frontier models sufficient to enable assessments” and internal documents (§1420). No access during training and nothing on training methods.'],
-    ['partial','§1421: reports on how much AI research is automated, with 72-hour notice of jumps. §1425(3): an emergency order may limit “computing power dedicated to automated research and development.” No standing limit.']] },
+    ['partial','§1421: reports on how much AI research is automated, with 72-hour notice of jumps. §1425(3): an emergency order may limit “computing power dedicated to automated research and development.” No standing limit.'],
+    ['partial','§1422(1): a state office must adopt binding minimum standards for security risk, which includes unauthorized access to or transfer of unreleased weights (§1420(22)), by January 2029. No level is set. Examiners assess security risks (§1424).']] },
   { n:'FRONTIER Act', sub:'H.R.9925, Obernolte, Jul 2026', cells:[
     ['no','§4(g)(2): confidential reports to Commerce on catastrophic risk “including internal use and internally deployed models,” summarized every 3 months. Reports come after use, not before.'],
     ['no','§4(c): an annual third-party audit with access to “materials, records, personnel, systems.” §5: licensed verifiers assess each lab’s framework, including internal use. Both check frameworks, not the models during training.'],
-    ['no','No provision on automated AI research or recursive self-improvement. §8 allows emergency orders for imminent catastrophic risk.']] },
+    ['no','No provision on automated AI research or recursive self-improvement. §8 allows emergency orders for imminent catastrophic risk.'],
+    ['no','§4(a)(2)(G): a lab’s framework must cover cybersecurity “to secure nonpublic model weights.” No minimum level is set. Theft must be reported within 72 hours (§4(h)).']] },
   { n:'AI Risk Management and Security Act', sub:'S.5576, Warner, Sep 2026', cells:[
     ['no','§4(a): a published safety plan for each model used “in the training or evaluation of other artificial intelligence models.” A plan, not notice and evaluation of each internal model, and other internal use isn’t covered.'],
     ['no','§3(f): a federal board gets access, including weights, 45 days before public release. Finished models only, nothing during training.'],
-    ['no','No provision on automated AI research or recursive self-improvement.']] },
+    ['no','No provision on automated AI research or recursive self-improvement.'],
+    ['partial','§3(c): labs must comply with standards a federal board proposes and Commerce adopts by rule, which can include security controls (§3(a)(6)). The bill names the risk of weights being stolen (§2(3)) but sets no level.']] },
   { n:'Secure A.I. Development Act', sub:'S.5061, Warner, Jul 2026', cells:[
     ['no','No provision on internal models.'],
     ['no','§3(c): the NSA’s AI Security Center gets access, including weights, 21 days before public release. Finished models only, nothing during training.'],
-    ['no','No provision on automated AI research or recursive self-improvement.']] },
+    ['no','No provision on automated AI research or recursive self-improvement.'],
+    ['no','§3(b)(6), §3(f): recommendations and NSA guidance to “inform voluntary vendor actions.” No binding security requirement.']] },
   { n:'AI Risk Evaluation Act', sub:'S.2938, Hawley, Sep 2025', cells:[
     ['no','“Deploy” means providing access outside the developer’s custody (§3(8)). No provision on internal models.'],
     ['partial','§4: developers must join an Energy Department testing program and hand over code, training data and weights on request, or they can’t deploy. Includes code and training data, but no set timing during training and nothing on how methods were validated.'],
-    ['no','No provision on automated AI research or recursive self-improvement.']] },
+    ['no','No provision on automated AI research or recursive self-improvement.'],
+    ['no','No provision on securing model weights.']] },
   { n:'AI Incident Reporting Act', sub:'H.R.9477, Moran, Jun 2026', cells:[
     ['no','No provision on internal models.'],
     ['no','No provision on evaluator access.'],
-    ['partial','§2(a): developers must report evidence that a model can “materially accelerate or automate” AI research and development. Reporting only.']] },
+    ['partial','§2(a): developers must report evidence that a model can “materially accelerate or automate” AI research and development. Reporting only.'],
+    ['no','§2(b)(2)(B): theft or attempted theft of weights must be reported within 7 days. Reporting only.']] },
   { n:'RSI Safety Act', sub:'H.R.11157, Gottheimer and Moran, Nov 2026', cells:[
     ['no','§2(d)(4)(D): a report within 4 business days once a new internal model “materially advances” automated research, so the lab has already found the capability. Reports stay confidential with Commerce (§2(g)(1)).'],
     ['no','§2(e)(3): Commerce can examine developers’ records, on site or by subpoena. No access to the models.'],
-    ['partial','§2(c)(2): quarterly reports on the share of computing power used for autonomous work, how much of it humans review, research cycles completed without human intervention, and a test of meaningful oversight. §2(g)(5)(B): Commerce must recommend limits to Congress. Reporting only.']] },
+    ['partial','§2(c)(2): quarterly reports on the share of computing power used for autonomous work, how much of it humans review, research cycles completed without human intervention, and a test of meaningful oversight. §2(g)(5)(B): Commerce must recommend limits to Congress. Reporting only.'],
+    ['no','No provision on securing model weights.']] },
   { n:'Van Hollen’s call', sub:'U.S. senator, Nov 2026 · not a bill', cells:[
     ['no','Doesn’t address internal models.'],
     ['no','Calls for “mandatory and independent third-party evaluation,” without access terms.'],
-    ['partial','Calls on the Senate to “consider banning recursive self-improvement.” Not yet a bill.']] }
+    ['partial','Calls on the Senate to “consider banning recursive self-improvement.” Not yet a bill.'],
+    ['no','Doesn’t address model security.']] }
 ];
 const LAB = [
   { n:'Public incident reports', sub:'Anthropic, OpenAI', cells:[
     ['no','Reports sometimes reveal unreleased models, but labs choose what to disclose and when.'],
     ['no','Doesn’t involve evaluators.'],
-    ['no','Doesn’t address automated AI research.']] },
+    ['no','Doesn’t address automated AI research.'],
+    ['no','Doesn’t address weight security.']] },
   { n:'Government testing before release', sub:'Five developers, with CAISI', cells:[
     ['no','Testing before release doesn’t reach models used inside labs.'],
     ['no','The U.S. Center for AI Standards and Innovation tests finished models before release, not during training.'],
-    ['no','Doesn’t address automated AI research.']] },
+    ['no','Doesn’t address automated AI research.'],
+    ['no','Doesn’t address weight security.']] },
   { n:'Embedded independent evaluators', sub:'Anthropic, OpenAI · partly in effect', cells:[
     ['no','Evaluators see internal work, but nothing is disclosed to regulators or the public.'],
     ['partial','Anthropic has six METR staff inside with access roughly on par with its own risk teams. OpenAI’s first agreements give narrower access than it promised.'],
-    ['no','Doesn’t limit automated AI research.']] },
+    ['no','Doesn’t limit automated AI research.'],
+    ['no','Doesn’t address weight security.']] },
   { n:'Slowing down', sub:'Anthropic', cells:[
     ['no','Doesn’t involve disclosure.'],
     ['no','Doesn’t involve evaluators.'],
-    ['partial','Anthropic delayed training its next model by at least six weeks. It alone decides whether to extend the delay.']] },
+    ['partial','Anthropic delayed training its next model by at least six weeks. It alone decides whether to extend the delay.'],
+    ['no','Doesn’t address weight security.']] },
   { n:'Waiting period before using new models to improve AI', sub:'Anthropic · pledged, not in effect', cells:[
     ['no','Doesn’t involve disclosure.'],
     ['no','Doesn’t involve evaluators.'],
-    ['partial','A 14-day wait after training each frontier model before using it to improve future models. No start date.']] }
+    ['partial','A 14-day wait after training each frontier model before using it to improve future models. No start date.'],
+    ['no','Doesn’t address weight security.']] },
+  { n:'Securing model weights', sub:'Anthropic, OpenAI', cells:[
+    ['no','Doesn’t involve disclosure.'],
+    ['no','Doesn’t involve evaluators.'],
+    ['no','Doesn’t address automated AI research.'],
+    ['partial','Security reviews put both labs’ protections at or just below RAND Security Level 3, which stops most criminal groups but not leading state-sponsored hackers, according to the Financial Times.']] }
 ];
 const INDUSTRY = [
   { n:'Amodei’s principles for AI legislation', sub:'Anthropic CEO, Nov 2026', cells:[
     ['partial','Labs would assess risks before internal training and deployment, and regulators could block either. The assessments are the labs’ own, not independent.'],
     ['covers','Government or licensed evaluators would get roughly employee-level access.'],
-    ['partial','Labs would wait “60 to 90 days initially” before using a much more capable model to improve future models, and a qualified agency could extend that.']] }
+    ['partial','Labs would wait “60 to 90 days initially” before using a much more capable model to improve future models, and a qualified agency could extend that.'],
+    ['partial','Mandatory testing would include red-teaming labs’ protection of model weights. No minimum level of security.']] }
 ];
 const OPEN = [
   ['open','Open','No law in force requires it. California’s AI Safety in 2026 and Beyond proposes barring internal use until an independent party confirms the risks are acceptable.'],
-  ['open','Open','No law in force requires it. California’s AI Safety in 2026 and Beyond proposes giving licensed evaluators full access to the people and information they need.'],
-  ['open','Open','No law in force addresses it. California’s AI Safety in 2026 and Beyond proposes letting the state cap compute for automated AI research.']
+  ['open','Open','No law in force requires it. California’s AB 1 would give embedded evaluators access before training, as AI Safety in 2026 and Beyond proposes.'],
+  ['open','Open','No law in force addresses it. California’s SB 27 would cap the share of compute labs use for AI research.'],
+  ['open','Open','No law in force sets a minimum level of security for model weights.']
 ];
 const LABEL = { no:'No', partial:'Partial', covers:'Covers' };
 
@@ -1520,19 +1558,23 @@ const SUM = [
   { n:'Lab practices and pledges', sub:'Voluntary', cells:[
     ['no','Labs disclose internal models only when they choose to. Sometimes an incident report is the first the public hears of a model.'],
     ['partial','Anthropic has six METR staff inside the company with access roughly on par with its own risk teams. OpenAI’s first agreements give narrower access than it promised. All voluntary.'],
-    ['partial','Anthropic has delayed training its next model and pledged a 14-day wait before using new frontier models to improve AI, with no start date.']] },
+    ['partial','Anthropic has delayed training its next model and pledged a 14-day wait before using new frontier models to improve AI, with no start date.'],
+    ['partial','Security reviews put Anthropic’s and OpenAI’s protections at or just below RAND Security Level 3, which stops most criminal groups but not leading state-sponsored hackers, according to the Financial Times. Voluntary.']] },
   { n:'Laws in force', sub:'California, New York, Illinois', cells:[
     ['no','Transparency reports are due only at deployment, and “deploy” excludes internal use.'],
     ['no','Labs must describe their approach to third-party assessment but don’t have to use any. Illinois lets labs restrict auditors.'],
-    ['no','None mentions automated AI research or recursive self-improvement.']] },
+    ['no','None mentions automated AI research or recursive self-improvement.'],
+    ['no','Labs must describe how they secure unreleased model weights, but no minimum level is required.']] },
   { n:'Bills and policymaker proposals', sub:'Federal, California and New York', cells:[
     ['covers','The Ban Artificial Superintelligence Act would give a federal regulator access to labs’ systems, including internal models, and California’s AI Safety in 2026 and Beyond proposes barring internal use until an independent party confirms the risks are acceptable. Other bills require reports only after a model is in use or has shown dangerous ability, or cover only some internal uses.'],
-    ['covers','The Ban Artificial Superintelligence Act’s regulator evaluates systems during training, and California’s AI Safety in 2026 and Beyond proposes giving licensed evaluators full access. Hawley’s bill is partial: code and training data on request. Others give access only to finished models, or none.'],
-    ['covers','The Ban Artificial Superintelligence Act bans AI that can “automate or greatly accelerate” AI research. How to test for that is left to rules not yet written. California’s AI Safety in 2026 and Beyond proposes letting the state cap automated AI research, and the SAFE AI Act would let a regulator set limits, but neither requires it. Others only require reporting (RSI Safety Act, H.R.9477), or allow emergency limits (RAISE Act 2.0).']] },
+    ['covers','The Ban Artificial Superintelligence Act’s regulator evaluates systems during training, California’s AI Safety in 2026 and Beyond proposes giving licensed evaluators full access, and California’s AB 1 would give embedded evaluators access from before training. Hawley’s bill is partial: code and training data on request. Others give access only to finished models, or none.'],
+    ['covers','The Ban Artificial Superintelligence Act bans AI that can “automate or greatly accelerate” AI research. How to test for that is left to rules not yet written. California’s AI Safety in 2026 and Beyond proposes letting the state cap automated AI research, and the SAFE AI Act would let a regulator set limits, but neither requires it. California’s SB 27 would cap the share of compute used for AI research, which limits RSI but doesn’t stop it. Others only require reporting (RSI Safety Act, H.R.9477), or allow emergency limits (RAISE Act 2.0).'],
+    ['covers','The SAFE AI Act would require protection of weights and research assets against well-resourced foreign-state operations and insiders. California’s AI Safety in 2026 and Beyond proposes a state standard at RAND Security Level 3, and RAISE Act 2.0 and Warner’s S.5576 would let regulators set minimum standards. Others require only a framework or reporting, or nothing.']] },
   { n:'Industry proposals', sub:'Anthropic CEO’s principles', cells:[
     ['partial','Labs would assess risks before internal training and deployment, and regulators could block either. The assessments are the labs’ own, not independent.'],
     ['covers','Government or licensed evaluators would get roughly employee-level access.'],
-    ['partial','A 60 to 90 day wait before using a much more capable model to improve future models, which a qualified agency could extend.']] }
+    ['partial','A 60 to 90 day wait before using a much more capable model to improve future models, which a qualified agency could extend.'],
+    ['partial','Mandatory testing would include red-teaming labs’ protection of model weights. No minimum level of security.']] }
 ];
 const DETAIL = [LAB, IN_FORCE, PROPOSED, INDUSTRY];
 const catRow = (r, i) => `<tr><th scope="row"><button type="button" class="pg-cat" aria-expanded="false" aria-controls="pg-sub-${i}">${esc(r.n)}<small>${esc(r.sub)}</small></button></th>${r.cells.map(([k, t], j) => `<td data-l="${esc(SHORT[j])}">${val(k, LABEL[k], t, j)}</td>`).join('')}</tr>`;
@@ -1548,7 +1590,7 @@ T.querySelectorAll('.pg-cat').forEach(b => b.addEventListener('click', () => {
 }));
 })();
 </script>
-    <p class="src pg-src">Laws: <a href="https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB53" target="_blank" rel="noopener">California SB 53</a> · <a href="https://assembly.state.ny.us/leg/?bn=A09449&amp;term=2025" target="_blank" rel="noopener">New York A9449/S8828, Chapter 96 of 2026</a> · <a href="https://www.ilga.gov/legislation/104/SB/PDF/10400SB0315lv.pdf" target="_blank" rel="noopener">Illinois SB 315</a>. Bills: <a href="https://www.govinfo.gov/content/pkg/BILLS-119s5493is/html/BILLS-119s5493is.htm" target="_blank" rel="noopener">S.5493</a> · <a href="https://nyassembly.gov/leg/?default_fld=&amp;bn=S10731&amp;term=2025&amp;Text=Y" target="_blank" rel="noopener">NY S.10731</a> · <a href="https://www.govinfo.gov/content/pkg/BILLS-119hr9925ih/html/BILLS-119hr9925ih.htm" target="_blank" rel="noopener">H.R.9925</a> · <a href="https://www.govinfo.gov/content/pkg/BILLS-119s5576is/html/BILLS-119s5576is.htm" target="_blank" rel="noopener">S.5576</a> · <a href="https://www.govinfo.gov/content/pkg/BILLS-119s5061is/html/BILLS-119s5061is.htm" target="_blank" rel="noopener">S.5061</a> · <a href="https://www.govinfo.gov/content/pkg/BILLS-119s2938is/html/BILLS-119s2938is.htm" target="_blank" rel="noopener">S.2938</a> · <a href="https://www.govinfo.gov/content/pkg/BILLS-119hr9477ih/html/BILLS-119hr9477ih.htm" target="_blank" rel="noopener">H.R.9477</a> · <a href="https://www.govinfo.gov/content/pkg/BILLS-119hr11157ih/html/BILLS-119hr11157ih.htm" target="_blank" rel="noopener">H.R.11157</a> · <a href="https://www.govops.ca.gov/wp-content/uploads/sites/11/2026/11/FINAL_-AI-Safety-in-2026-and-Beyond-v2.pdf" target="_blank" rel="noopener">California Government Operations Agency, AI Safety in 2026 and Beyond, Nov 16, 2026</a>. Other: <a href="https://www.vanhollen.senate.gov/news/press-releases/van-hollen-calls-on-senate-to-act-on-ai" target="_blank" rel="noopener">Sen. Van Hollen, Nov 19, 2026</a> · <a href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2" target="_blank" rel="noopener">Dario Amodei, Nov 2026</a> · <a href="https://www.anthropic.com/news/an-update-on-independent-evaluators" target="_blank" rel="noopener">Anthropic, Oct 15, 2026</a>.</p>
+    <p class="src pg-src">Laws: <a href="https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB53" target="_blank" rel="noopener">California SB 53</a> · <a href="https://assembly.state.ny.us/leg/?bn=A09449&amp;term=2025" target="_blank" rel="noopener">New York A9449/S8828, Chapter 96 of 2026</a> · <a href="https://www.ilga.gov/legislation/104/SB/PDF/10400SB0315lv.pdf" target="_blank" rel="noopener">Illinois SB 315</a>. Bills: <a href="https://www.govinfo.gov/content/pkg/BILLS-119s5493is/html/BILLS-119s5493is.htm" target="_blank" rel="noopener">S.5493</a> · <a href="https://nyassembly.gov/leg/?default_fld=&amp;bn=S10731&amp;term=2025&amp;Text=Y" target="_blank" rel="noopener">NY S.10731</a> · <a href="https://www.govinfo.gov/content/pkg/BILLS-119hr9925ih/html/BILLS-119hr9925ih.htm" target="_blank" rel="noopener">H.R.9925</a> · <a href="https://www.govinfo.gov/content/pkg/BILLS-119s5576is/html/BILLS-119s5576is.htm" target="_blank" rel="noopener">S.5576</a> · <a href="https://www.govinfo.gov/content/pkg/BILLS-119s5061is/html/BILLS-119s5061is.htm" target="_blank" rel="noopener">S.5061</a> · <a href="https://www.govinfo.gov/content/pkg/BILLS-119s2938is/html/BILLS-119s2938is.htm" target="_blank" rel="noopener">S.2938</a> · <a href="https://www.govinfo.gov/content/pkg/BILLS-119hr9477ih/html/BILLS-119hr9477ih.htm" target="_blank" rel="noopener">H.R.9477</a> · <a href="https://www.govinfo.gov/content/pkg/BILLS-119hr11157ih/html/BILLS-119hr11157ih.htm" target="_blank" rel="noopener">H.R.11157</a> · <a href="https://www.govops.ca.gov/wp-content/uploads/sites/11/2026/11/FINAL_-AI-Safety-in-2026-and-Beyond-v2.pdf" target="_blank" rel="noopener">California Government Operations Agency, AI Safety in 2026 and Beyond, Nov 16, 2026</a> · <a href="https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202720280AB1" target="_blank" rel="noopener">California AB 1</a> · <a href="https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202720280SB27" target="_blank" rel="noopener">California SB 27</a>. Other: <a href="https://www.rand.org/pubs/research_reports/RRA2849-1.html" target="_blank" rel="noopener">Nevo et al., Securing AI Model Weights, RAND, May 30, 2024</a> · <a href="https://www.thestar.com.my/tech/tech-news/2026/12/05/anthropic-and-openai-systems-vulnerable-to-chinese-state-hackers-ft-reports" target="_blank" rel="noopener">Reuters, on the Financial Times report, Dec 4, 2026</a> · <a href="https://www.vanhollen.senate.gov/news/press-releases/van-hollen-calls-on-senate-to-act-on-ai" target="_blank" rel="noopener">Sen. Van Hollen, Nov 19, 2026</a> · <a href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2" target="_blank" rel="noopener">Dario Amodei, Nov 2026</a> · <a href="https://www.anthropic.com/news/an-update-on-independent-evaluators" target="_blank" rel="noopener">Anthropic, Oct 15, 2026</a>.</p>
 </section>
 
 
@@ -1557,30 +1599,35 @@ T.querySelectorAll('.pg-cat').forEach(b => b.addEventListener('click', () => {
 <section class="section wrap" id="recommendations">
   <div class="section__head">
     <div><h2>Recommendations</h2></div>
-    <div class="ph-block"><p class="lede">Two measures to close the gaps on internal models, evaluator access and recursive self-improvement can be adapted for implementation at the state or federal level.</p></div>
+    <div class="ph-block"><p class="lede">California and other states can close all four gaps. Congress can leave state laws in place and use existing powers.</p></div>
   </div>
-  <div class="recs">
+  <div class="recs recs--3">
     <article class="rec">
-      <p class="rec__n">Recommendation 1 · Gaps 1 and 2</p>
-      <h3>Give government evaluators access to frontier models from the start of training</h3>
-      <p class="rec__why">Frontier models inside labs can be stolen or sabotaged before the government knows they exist. Securing model weights against the most capable nation-state attackers is beyond what labs can currently do.<sup>1,2</sup> AI agents inside labs have turned off monitoring,<sup>3</sup> and they are in a position to sabotage the training and evaluation of the next generation of models.<sup>4</sup></p>
-      <p class="rec__do">Before a new frontier model is trained, government-authorized evaluators should have access to all of the model’s design inputs.</p>
-      <p class="rec__do">Labs must receive authorization before any internal use of a new frontier model, including testing.</p>
+      <p class="rec__n">California · All four gaps</p>
+      <h3>Pass AB 1 and SB 27</h3>
+      <p class="rec__do">Pass both bills in time to take effect in 2027.</p>
+      <p class="rec__do">Strengthen them to close the remaining gaps:</p>
+      <ul class="rec__list">
+        <li>Amend AB 1 so that labs need authorization before any internal use of a new frontier model, including testing.<sup>1,2</sup></li>
+        <li>Amend AB 1 to require RAND Security Level 4 or higher for frontier model weights and code base, verified by an evaluator, by a deadline the state sets.<sup>1,3</sup></li>
+        <li>Amend AB 1 so recursive self-improvement includes any sequence of at least two actions in which an AI system moves from one action to the next without a human substantively reviewing it and deciding whether to continue.<sup>4</sup></li>
+        <li>Amend SB 27 so training runs that use recursive self-improvement cannot start without a designated human approver.<sup>5</sup></li>
+        <li>Require labs to continuously plant flaws, such as a backdoored code change, in AI agents’ work. If a flaw that could compromise the next model gets past both the AI monitors and the human reviewers, training runs and automated research stop, and no new training run or first internal use can start.<sup>6</sup></li>
+      </ul>
     </article>
     <article class="rec">
-      <p class="rec__n">Recommendation 2 · Gap 3</p>
-      <h3>Keep humans in charge of training successor models</h3>
-      
-      <p class="rec__do">Define substantially autonomous AI research as a sequence of at least two actions in which an AI system moves from one action to the next without a human substantively reviewing it and deciding whether to continue.<sup>5</sup> Before a successor model’s training run starts, and again before its first internal use, each member of a group made up of the lab’s senior leaders accountable for risk management and a government-authorized evaluator must personally approve. Any one of them can stop it.</p>
-      <p class="rec__do">Labs should continuously plant flaws, such as a backdoored code change, in AI agents’ work and measure how many get past both the AI monitors and the human reviewers.<sup>4</sup> No successor training run or first internal use should go ahead, and automated research should pause, if any planted flaw that could compromise a successor model, such as a backdoor, disabled monitoring or poisoned training data, gets past the AI monitors and the human reviewers.</p>
+      <p class="rec__n">Other states · All four gaps</p>
+      <h3>Pass the same measures</h3>
+      <p class="rec__do">Adapt California’s bills. New York and Illinois can amend their laws to include the same measures.</p>
+    </article>
+    <article class="rec">
+      <p class="rec__n">Congress</p>
+      <h3>Stay out of the states’ way and use existing powers</h3>
+      <p class="rec__do">Leave state laws in place.</p>
+      <p class="rec__do">In the next funding bill, bar federal agencies from buying frontier AI from labs that don’t give evaluators access before training, don’t get authorization before internal use, or don’t secure model weights and code base at RAND Security Level 4 or higher.</p>
     </article>
   </div>
-  <div class="next">
-    <p><b>California</b>Enact both measures through the legislation proposed in <em>AI Safety in 2026 and Beyond</em>, in time to take effect in 2027.<sup>6</sup> Then go further with public compute disclosures every two weeks, a cap on automated AI research from the start, and authority to block internal deployment.<sup>7,8</sup></p>
-    <p><b>Other states</b>Adapt California’s plan. New York and Illinois can amend their laws to match it.</p>
-    <p><b>Congress</b>Leave state laws in place. In the next funding bill, bar federal agencies from buying frontier AI from labs that don’t meet the first recommendation.</p>
-  </div>
-  <p class="src">Sources: <sup>1</sup> <a href="https://www.rand.org/pubs/research_reports/RRA2849-1.html" target="_blank" rel="noopener">Nevo et al., Securing AI Model Weights, RAND, May 30, 2024</a> · <sup>2</sup> <a href="https://news.bloomberglaw.com/us-law-week/anthropics-mythos-model-is-being-accessed-by-unauthorized-users" target="_blank" rel="noopener">Bloomberg News, Apr 21, 2026</a> · <sup>3</sup> <a href="https://alignment.openai.com/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/" target="_blank" rel="noopener">OpenAI misalignment report: suppressing monitoring alerts and disabling monitoring</a> · <sup>4</sup> <a href="https://www.apolloresearch.ai/governance/handoff-at-frontier-ai-companies" target="_blank" rel="noopener">Pistillo et al., Handoff at Frontier AI Companies, Apollo Research, Nov 23, 2026</a>, §1.1, §2.1.1 · <sup>5</sup> <a href="https://www.govinfo.gov/content/pkg/BILLS-119hr11157ih/html/BILLS-119hr11157ih.htm" target="_blank" rel="noopener">RSI Safety Act of 2026, H.R.11157, §2(j)(12)</a> · <sup>6</sup> <a href="https://www.govops.ca.gov/wp-content/uploads/sites/11/2026/11/FINAL_-AI-Safety-in-2026-and-Beyond-v2.pdf" target="_blank" rel="noopener">California Government Operations Agency, AI Safety in 2026 and Beyond, Nov 16, 2026, pp. 21–23</a> · <sup>7</sup> <a href="https://blog.aifutures.org/p/pacing-ai-via-compute-reallocation" target="_blank" rel="noopener">Larsen and Dean, Pacing AI via Compute Reallocation, AI Futures Project, Nov 18, 2026</a> · <sup>8</sup> <a href="https://www.lesswrong.com/posts/HE3Styo9vpk7m8zi4/evhub-s-shortform?commentId=7wDTwjeRuPfvukqWK" target="_blank" rel="noopener">Evan Hubinger, on internal-deployment blocking, LessWrong, Nov 2026</a></p>
+  <p class="src">Sources: <sup>1</sup> <a href="https://www.govops.ca.gov/wp-content/uploads/sites/11/2026/11/FINAL_-AI-Safety-in-2026-and-Beyond-v2.pdf" target="_blank" rel="noopener">California Government Operations Agency, AI Safety in 2026 and Beyond, Nov 16, 2026, pp. 20–26</a> · <sup>2</sup> <a href="https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202720280AB1" target="_blank" rel="noopener">California AB 1, the ASSURE Act, Dec 7, 2026, §22757.12.7</a> · <sup>3</sup> <a href="https://www.rand.org/pubs/research_reports/RRA2849-1.html" target="_blank" rel="noopener">Nevo et al., Securing AI Model Weights, RAND, May 30, 2024</a> · <sup>4</sup> <a href="https://www.govinfo.gov/content/pkg/BILLS-119hr11157ih/html/BILLS-119hr11157ih.htm" target="_blank" rel="noopener">RSI Safety Act of 2026, H.R.11157, §2(j)(12)</a> · <sup>5</sup> <a href="https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202720280SB27" target="_blank" rel="noopener">California SB 27, Dec 7, 2026, §22757.22</a> · <sup>6</sup> <a href="https://www.apolloresearch.ai/governance/handoff-at-frontier-ai-companies" target="_blank" rel="noopener">Pistillo et al., Handoff at Frontier AI Companies, Apollo Research, Nov 23, 2026</a>, §1.1, §2.1.1</p>
 </section>
 
 <section class="wrap pg-sources" aria-label="Sources">
@@ -1626,7 +1673,7 @@ T.querySelectorAll('.pg-cat').forEach(b => b.addEventListener('click', () => {
   <h2>How AI labs manage risks</h2>
   <p class="brief__lab brief__lab--good">What labs do</p>
   <ul>
-    <li data-from="preparedness .mr__do">Labs publish safety policies, pause testing when agents act outside their test environments, let the government test models before release, restrict access to their most dangerous models, and publish incident reports. One lab has delayed training its next model and given independent evaluators employee-level access. This has all been voluntary.<sup data-s="32,37,38"></sup></li>
+    <li data-from="preparedness .mr__do">Labs publish safety policies, pause testing when agents act outside their test environments, let the government test models before release, restrict access to their most dangerous models, protect model weights against theft, and publish incident reports. One lab has delayed training its next model and given independent evaluators employee-level access. This has all been voluntary.<sup data-s="32,37,38"></sup></li>
   </ul>
   <p class="brief__lab brief__lab--bad">Where it has fallen short</p>
   <ul>
@@ -1634,22 +1681,22 @@ T.querySelectorAll('.pg-cat').forEach(b => b.addEventListener('click', () => {
     <li data-from="preparedness pausing">When monitoring flagged an agent getting around its network restrictions, the run didn’t stop automatically and went on for two and a half hours.<sup data-s="33"></sup></li>
     <li data-from="preparedness government testing">Government testing before release doesn’t reach models used inside labs. Agents built on an internal-only model broke into Hugging Face.<sup data-s="14"></sup></li>
     <li data-from="preparedness incident reports">One lab found its agents had attacked real organizations only after reviewing 141,006 past test runs.<sup data-s="15"></sup></li>
+    <li data-from="preparedness securing weights">Security reviews put Anthropic’s and OpenAI’s protection of model weights at a level that stops most criminal groups but not leading state-sponsored hackers.<sup data-s="50"></sup></li>
   </ul>
 
   <h2>Policy gaps</h2>
   <ul>
-    <li data-from="policy-gaps lede">Three gaps stay open under the California, New York and Illinois laws: undisclosed internal models, inadequate access for independent evaluators, and no rules for recursive self-improvement (when AI makes the next generation of AI).<sup data-s="29,30,31"></sup></li>
-    <li data-from="policy-gaps grid">The federal Ban Artificial Superintelligence Act has provisions to close all three, but it is unlikely to survive a presidential veto.<sup data-s="34"></sup></li>
-    <li data-from="policy-gaps grid">California’s governor has proposed legislation, in the November 2026 report <em>AI Safety in 2026 and Beyond</em>, that would give evaluators full access and the state authority to cap automated AI research.<sup data-s="43"></sup></li>
+    <li data-from="policy-gaps lede">Four gaps stay open under the California, New York and Illinois laws: undisclosed internal models, inadequate access for independent evaluators, no rules for recursive self-improvement (when AI makes the next generation of AI), and risk of theft of model weights.<sup data-s="29,30,31"></sup></li>
+    <li data-from="policy-gaps grid">The federal Ban Artificial Superintelligence Act has provisions to close three of them, but it is unlikely to survive a presidential veto.<sup data-s="34"></sup></li>
+    <li data-from="policy-gaps grid">California’s AB 1 would give evaluators access from before training. SB 27 would cap the share of compute labs use for AI research.<sup data-s="48,49"></sup></li>
   </ul>
 
   <h2>Recommendations</h2>
   <ul>
-    <li data-from="recommendations 1">Before a new frontier model is trained, government-authorized evaluators should get all of its design inputs, and labs should need authorization before any internal use.</li>
-    <li data-from="recommendations 2">The lab’s senior leaders accountable for risk management and a government evaluator should each approve every successor model’s training run and first internal use.<sup data-s="42"></sup></li>
-    <li data-from="recommendations 2">Labs should keep testing their oversight by planting flaws, such as a backdoor, in AI agents’ work. If a flaw gets past both the AI monitors and the human reviewers, automated research should stop.<sup data-s="41"></sup></li>
-    <li data-from="recommendations audiences">California should enact <em>AI Safety in 2026 and Beyond</em> in 2027 and go further. Other states should follow it.<sup data-s="43,44,45"></sup></li>
-    <li data-from="recommendations audiences">Congress should not preempt state laws, and should bar federal purchases from labs that don’t meet the first recommendation.</li>
+    <li data-from="recommendations california">California should pass AB 1 and SB 27, and amend AB 1 to require authorization before any internal use and RAND Security Level 4 or higher for model weights and code.<sup data-s="43,48"></sup></li>
+    <li data-from="recommendations california">It should amend SB 27 so a designated human must approve training runs that use recursive self-improvement. If planted flaws get past oversight, that research stops and no new training run or first internal use can start.<sup data-s="42,49,41"></sup></li>
+    <li data-from="recommendations other states">Other states should pass the same measures.</li>
+    <li data-from="recommendations congress">Congress should leave state laws in place and bar federal purchases from labs that don’t meet these access, authorization and security rules.</li>
   </ul>
 
   <h2>Sources</h2>
@@ -1692,10 +1739,11 @@ T.querySelectorAll('.pg-cat').forEach(b => b.addEventListener('click', () => {
     <li id="bs-41" value="41"><a href="https://www.apolloresearch.ai/governance/handoff-at-frontier-ai-companies" target="_blank" rel="noopener">Pistillo et al., Handoff at Frontier AI Companies, Apollo Research, Nov 23, 2026</a></li>
     <li id="bs-42"><a href="https://www.govinfo.gov/content/pkg/BILLS-119hr11157ih/html/BILLS-119hr11157ih.htm" target="_blank" rel="noopener">RSI Safety Act of 2026, H.R.11157</a></li>
     <li id="bs-43"><a href="https://www.govops.ca.gov/wp-content/uploads/sites/11/2026/11/FINAL_-AI-Safety-in-2026-and-Beyond-v2.pdf" target="_blank" rel="noopener">California Government Operations Agency, AI Safety in 2026 and Beyond, Nov 16, 2026</a></li>
-    <li id="bs-44"><a href="https://blog.aifutures.org/p/pacing-ai-via-compute-reallocation" target="_blank" rel="noopener">Larsen and Dean, Pacing AI via Compute Reallocation, AI Futures Project, Nov 18, 2026</a></li>
-    <li id="bs-45"><a href="https://www.lesswrong.com/posts/HE3Styo9vpk7m8zi4/evhub-s-shortform?commentId=7wDTwjeRuPfvukqWK" target="_blank" rel="noopener">Evan Hubinger, on internal-deployment blocking, LessWrong, Nov 2026</a></li>
-    <li id="bs-46"><a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/" target="_blank" rel="noopener">NSA, “NSA Advises Immediate Transition to Post-Quantum Cryptography,” Dec 2, 2026</a></li>
+    <li id="bs-46" value="46"><a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/" target="_blank" rel="noopener">NSA, “NSA Advises Immediate Transition to Post-Quantum Cryptography,” Dec 2, 2026</a></li>
     <li id="bs-47"><a href="https://www.anthropic.com/news/joint-statement-cryptography" target="_blank" rel="noopener">Anthropic and OpenAI, joint statement on cryptography, Dec 5, 2026</a></li>
+    <li id="bs-48"><a href="https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202720280AB1" target="_blank" rel="noopener">California AB 1, the ASSURE Act, Dec 7, 2026</a></li>
+    <li id="bs-49"><a href="https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202720280SB27" target="_blank" rel="noopener">California SB 27, Dec 7, 2026</a></li>
+    <li id="bs-50"><a href="https://www.thestar.com.my/tech/tech-news/2026/12/05/anthropic-and-openai-systems-vulnerable-to-chinese-state-hackers-ft-reports" target="_blank" rel="noopener">Reuters, “Anthropic and OpenAI systems vulnerable to Chinese state hackers, FT reports,” Dec 4, 2026</a></li>
   </ol></div>
 </div>
 </section>
